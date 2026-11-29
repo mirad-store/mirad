@@ -104,7 +104,7 @@ function productCard(p) {
   <article class="p-card">
     <a href="${ROOT}product.html?id=${p.id}" class="p-img">
       ${badge}
-      <img src="${p.image}" alt="${p.name}" loading="lazy">
+      <img src="${ROOT}${p.image}" alt="${p.name}" loading="lazy">
     </a>
     <div class="p-body">
       <span class="p-cat">${catName(p.cat)}</span>
@@ -187,6 +187,17 @@ function renderProductPage() {
         🛡️ <b>ضمان الجودة والرضا 100%</b> &nbsp;·&nbsp; ✅ دفع عند الاستلام &nbsp;·&nbsp; 🚚 شحن يبدأ من 50 ج.م حسب محافظتك &nbsp;·&nbsp; 🔄 استرجاع خلال 14 يوم
       </div>
     </div>`;
+
+  const qtyInput = document.getElementById("dQtyInput");
+  if (qtyInput) {
+    const sanitizeQty = () => {
+      const val = parseInt(qtyInput.value, 10);
+      if (isNaN(val) || val < 1) qtyInput.value = 1;
+    };
+    qtyInput.addEventListener("input", sanitizeQty);
+    qtyInput.addEventListener("change", sanitizeQty);
+  }
+
   if (p.variants) {
     wrap.querySelectorAll('input[name="variant"]').forEach(r =>
       r.addEventListener("change", e => {
@@ -194,6 +205,13 @@ function renderProductPage() {
       })
     );
   }
+}
+
+function dQty(delta) {
+  const inp = document.getElementById("dQtyInput");
+  if (!inp) return;
+  const current = parseInt(inp.value, 10) || 1;
+  inp.value = Math.max(1, current + delta);
 }
 
 function currentDetail(id) {
@@ -231,11 +249,18 @@ function renderCartPage() {
 
   if (!cart.length) {
     box.innerHTML = `<div class="empty-page"><p>🛒 سلتك فاضية دلوقتي</p><a class="btn" href="${ROOT}shop.html">ابدأ التسوق</a></div>`;
-    document.getElementById("cartSummaryBox").innerHTML = "";
+    const sBox = document.getElementById("cartSummaryBox");
+    if (sBox) {
+      sBox.innerHTML = "";
+      sBox.style.display = "none";
+    }
     const f = document.getElementById("checkoutForm");
     if (f) f.style.display = "none";
     return;
   }
+
+  const sBox = document.getElementById("cartSummaryBox");
+  if (sBox) sBox.style.display = "block";
 
   box.innerHTML = cart.map(i => {
     const p = getProduct(i.id);
@@ -338,6 +363,24 @@ function checkoutWA(ev) {
   toast(pay === "تحويل مقدم"
     ? "جارِ فتح واتساب… ارفق سكرين شوت التحويل في نفس الرسالة 📸"
     : "جارِ فتح واتساب… أرسل الرسالة لتأكيد الطلب ✅");
+
+  // حفظ الطلب في Firestore
+  if (window.firebaseSaveOrder) {
+      window.firebaseSaveOrder({
+          name, phone, governorate: city, town, address, landmark: landm, 
+          payMethod: pay, transferRef: ref, notes, 
+          items: cart.map(i => ({ id: i.id, name: getProduct(i.id).name, size: i.size, price: i.price, qty: i.qty })),
+          total: total + ship,
+          status: "جديد",
+          date: new Date().toLocaleString('ar-EG')
+      });
+  }
+
+  // تفريغ السلة وتحديث الواجهة لتجنب تكرار الطلب بالخطأ
+  saveCart([]);
+  if (location.pathname.includes("cart")) {
+    renderCartPage();
+  }
 }
 
 function copyNum(btn) {
@@ -405,4 +448,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   renderProducts("#featured", p => p.featured, 8);
   renderProducts("#shopGrid");
+
+  // إغلاق قائمة الموبايل تلقائياً عند الضغط على أي رابط بداخلها
+  const nav = document.getElementById("mainNav");
+  if (nav) {
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+      });
+    });
+  }
 });
