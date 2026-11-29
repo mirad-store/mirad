@@ -20,7 +20,7 @@
       </a>
       <nav class="main-nav" id="mainNav">
         <a href="index.html">الرئيسية</a>
-        <a href="shop.html" class="active">المنتجات</a>
+        <a href="shop.html">المنتجات</a>
         <a href="about.html">من نحن</a>
         <a href="contact.html">تواصل معنا</a>
       </nav>
@@ -34,7 +34,7 @@
   <section class="page-head">
     <div class="container">
       <h1>سلة المشتريات 🛒</h1>
-      <div class="crumbs">راجع طلبك واكمل بيانات الشحن — وهنبعت الأوردر على واتساب مباشرة</div>
+      <div class="crumbs">سلتك جاهزة؟ راجعي طلبك، سيبي بياناتك، وإحنا هنوصلهولك لحد عندك</div>
     </div>
   </section>
 
@@ -43,7 +43,7 @@
       <div class="cart-layout">
         <div id="cartBox"></div>
 
-        <aside id="cartSummaryBox"></aside>
+        <aside id="cartSummaryBox" style="display:none"></aside>
       </div>
 
       <!-- بيانات الشحن -->
@@ -135,8 +135,8 @@
         <div class="f-logo"><img src="images/logo-mirad.jpg" alt="ميراد"><span>ميراد · Mirad</span></div>
         <p>متجرك المتخصص في الأعشاب الطبيعية للعناية بالشعر والبشرة — جودة مصرية تليق بجمالك.</p>
         <div class="socials">
-          <a href="https://www.facebook.com" target="_blank" title="فيسبوك">f</a>
-          <a href="https://www.instagram.com" target="_blank" title="إنستجرام">◎</a>
+          <a href="https://www.facebook.com/share/1FjuwmupKT/" target="_blank" title="فيسبوك">f</a>
+          <a href="https://www.instagram.com/mirad___eg/" target="_blank" title="إنستجرام">◎</a>
           <a href="https://wa.me/201107125799" target="_blank" title="واتساب">✆</a>
         </div>
       </div>
@@ -171,6 +171,7 @@
 
   <script src="js/products.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/firebase-store.js" type="module"></script>
   <script>
     // إظهار فورم الشحن لو السلة فيها حاجة
     document.addEventListener("DOMContentLoaded", () => {
