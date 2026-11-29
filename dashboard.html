@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - متجر ميراد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d5a27;
+            --secondary: #c5a059;
+            --bg: #f4f7f6;
+            --text: #333;
+            --white: #ffffff;
+            --danger: #d9534f;
+            --success: #5cb85c;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .stat-card h3 { margin: 0 0 10px 0; font-size: 1rem; color: #666; }
+        .stat-card p { margin: 0; font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background: #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+        .content-section {
+            display: none;
+            background: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .content-section.active { display: block; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+        th { background-color: #f9f9f9; }
+        
+        .status-select {
+            padding: 5px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-wa { background-color: #25d366; color: white; }
+        .btn-add { background-color: var(--primary); color: white; margin-bottom: 15px; }
+        .btn-danger { background-color: var(--danger); color: white; }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            table { font-size: 0.85rem; }
+            th, td { padding: 8px; }
+            .btn { padding: 6px 10px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div style="font-size: 1.2rem; font-weight: 700;">لوحة تحكم ميراد</div>
+        <button id="logoutBtn" class="btn btn-danger">خروج</button>
+    </header>
+
+    <div class="container">
+        <!-- الإحصائيات -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>إجمالي الطلبات</h3>
+                <p id="statTotalOrders">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>طلبات جديدة</h3>
+                <p id="statNewOrders">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>إجمالي المبيعات</h3>
+                <p id="statTotalSales">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>نسبة المرتجع</h3>
+                <p id="statReturnRate">0%</p>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('orders')">📦 إدارة الطلبات</button>
+            <button class="tab-btn" onclick="switchTab('products')">🌿 المنتجات والمخزون</button>
+        </div>
+
+        <!-- تبويب الطلبات -->
+        <div id="ordersSection" class="content-section active">
+            <div class="filter-row">
+                <span>تصفية حسب الحالة:</span>
+                <select id="orderFilter" onchange="loadOrders()">
+                    <option value="الكل">الكل</option>
+                    <option value="جديد">جديد</option>
+                    <option value="تم التأكيد">تم التأكيد</option>
+                    <option value="قيد الشحن">قيد الشحن</option>
+                    <option value="تم التسليم">تم التسليم</option>
+                    <option value="مرتجع">مرتجع</option>
+                </select>
+            </div>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>التاريخ</th>
+                            <th>العميل</th>
+                            <th>المحافظة</th>
+                            <th>الإجمالي</th>
+                            <th>الحالة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <!-- سيتم تعبئتها بواسطة JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- تبويب المنتجات -->
+        <div id="productsSection" class="content-section">
+            <h3>إضافة منتج جديد</h3>
+            <form id="addProductForm" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px;">
+                <div class="form-group">
+                    <label>اسم المنتج</label>
+                    <input type="text" id="pName" required>
+                </div>
+                <div class="form-group">
+                    <label>السعر</label>
+                    <input type="number" id="pPrice" required>
+                </div>
+                <div class="form-group">
+                    <label>الكمية بالمخزون</label>
+                    <input type="number" id="pStock" required>
+                </div>
+                <div class="form-group">
+                    <label>رابط الصورة</label>
+                    <input type="text" id="pImage" required>
+                </div>
+                <div class="form-group" style="display: flex; align-items: flex-end;">
+                    <button type="submit" class="btn btn-add" style="width: 100%;">إضافة المنتج</button>
+                </div>
+            </form>
+
+            <h3>قائمة المنتجات</h3>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المنتج</th>
+                            <th>السعر</th>
+                            <th>المخزون</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <!-- سيتم تعبئتها بواسطة JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth, db } from './firebase-config.js';
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        import { collection, onSnapshot, query, orderBy, doc, updateDoc, addDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        // حماية الصفحة
+        onAuthStateChanged(auth, (user) => {
+            if (!user) window.location.href = 'login.html';
+        });
+
+        document.getElementById('logoutBtn').onclick = () => signOut(auth);
+
+        // التبديل بين التبويبات
+        window.switchTab = (tab) => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            
+            if (tab === 'orders') {
+                document.getElementById('ordersSection').classList.add('active');
+                event.target.classList.add('active');
+            } else {
+                document.getElementById('productsSection').classList.add('active');
+                event.target.classList.add('active');
+            }
+        };
+
+        // إدارة الطلبات
+        let ordersUnsubscribe;
+        function loadOrders() {
+            if (ordersUnsubscribe) ordersUnsubscribe();
+            
+            const filterValue = document.getElementById('orderFilter').value;
+            const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+            
+            ordersUnsubscribe = onSnapshot(q, (snapshot) => {
+                const body = document.getElementById('ordersTableBody');
+                body.innerHTML = '';
+                
+                let totalOrders = 0;
+                let newOrders = 0;
+                let totalSales = 0;
+                let returns = 0;
+
+                snapshot.forEach(d => {
+                    const order = d.data();
+                    const orderId = d.id;
+                    
+                    totalOrders++;
+                    if (order.status === 'جديد') newOrders++;
+                    if (order.status === 'تم التسليم') totalSales += order.total;
+                    if (order.status === 'مرتجع') returns++;
+
+                    if (filterValue !== 'الكل' && order.status !== filterValue) return;
+
+                    const date = order.createdAt?.toDate ? order.createdAt.toDate().toLocaleDateString('ar-EG') : '...';
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${date}</td>
+                        <td>${order.name}<br><small>${order.phone}</small></td>
+                        <td>${order.governorate}</td>
+                        <td>${order.total} ج.م</td>
+                        <td>
+                            <select class="status-select" onchange="updateStatus('${orderId}', this.value)">
+                                <option value="جديد" ${order.status === 'جديد' ? 'selected' : ''}>جديد</option>
+                                <option value="تم التأكيد" ${order.status === 'تم التأكيد' ? 'selected' : ''}>تم التأكيد</option>
+                                <option value="قيد الشحن" ${order.status === 'قيد الشحن' ? 'selected' : ''}>قيد الشحن</option>
+                                <option value="تم التسليم" ${order.status === 'تم التسليم' ? 'selected' : ''}>تم التسليم</option>
+                                <option value="مرتجع" ${order.status === 'مرتجع' ? 'selected' : ''}>مرتجع</option>
+                            </select>
+                        </td>
+                        <td>
+                            <button class="btn btn-wa" onclick="openWA('${order.phone}', '${order.name}', '${order.items?.map(i => i.name + ' x' + i.qty).join(', ')}', ${order.total}, '${order.governorate}', '${order.address}')">واتساب</button>
+                        </td>
+                    `;
+                    body.appendChild(row);
+                });
+
+                document.getElementById('statTotalOrders').textContent = totalOrders;
+                document.getElementById('statNewOrders').textContent = newOrders;
+                document.getElementById('statTotalSales').textContent = totalSales + ' ج.م';
+                document.getElementById('statReturnRate').textContent = totalOrders > 0 ? Math.round((returns / totalOrders) * 100) + '%' : '0%';
+            });
+        }
+
+        window.updateStatus = async (id, newStatus) => {
+            try {
+                await updateDoc(doc(db, "orders", id), { status: newStatus });
+            } catch (error) { alert('خطأ في تحديث الحالة'); }
+        };
+
+        window.openWA = (phone, name, items, total, city, address) => {
+            const msg = `مرحباً ${name} 👋\nمعاك متجر ميراد بنأكد مع حضرتك طلبك:\n📦 المنتجات: ${items}\n💰 الإجمالي: ${total} ج.م\n📍 العنوان: ${city}، ${address}\nهل البيانات صحيحة؟`;
+            window.open(`https://wa.me/2${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+        };
+
+        // إدارة المنتجات
+        onSnapshot(collection(db, "products"), (snapshot) => {
+            const body = document.getElementById('productsTableBody');
+            body.innerHTML = '';
+            snapshot.forEach(d => {
+                const p = d.data();
+                const pid = d.id;
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><img src="../${p.image}" width="30" height="30" style="vertical-align:middle; margin-left:8px"> ${p.name}</td>
+                    <td><input type="number" value="${p.price}" onchange="updateProduct('${pid}', 'price', this.value)" style="width:70px"> ج.م</td>
+                    <td><input type="number" value="${p.stock}" onchange="updateProduct('${pid}', 'stock', this.value)" style="width:50px"></td>
+                    <td>
+                        <button class="btn btn-danger" onclick="deleteProduct('${pid}')">حذف</button>
+                    </td>
+                `;
+                body.appendChild(row);
+            });
+        });
+
+        document.getElementById('addProductForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const newP = {
+                name: document.getElementById('pName').value,
+                price: parseFloat(document.getElementById('pPrice').value),
+                stock: parseInt(document.getElementById('pStock').value),
+                image: document.getElementById('pImage').value,
+                createdAt: serverTimestamp()
+            };
+            try {
+                await addDoc(collection(db, "products"), newP);
+                e.target.reset();
+            } catch (e) { alert('خطأ في الإضافة'); }
+        };
+
+        window.updateProduct = async (id, field, val) => {
+            const data = {};
+            data[field] = field === 'name' ? val : parseFloat(val);
+            await updateDoc(doc(db, "products", id), data);
+        };
+
+        window.deleteProduct = async (id) => {
+            if (confirm('هل أنت متأكد من حذف هذا المنتج؟')) {
+                await deleteDoc(doc(db, "products", id));
+            }
+        };
+
+        loadOrders();
+        window.loadOrders = loadOrders;
+    </script>
+</body>
+</html>
