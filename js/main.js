@@ -1,13 +1,14 @@
 /* ================= منطق الموقع — ميراد ================= */
 
-const WA_NUMBER   = STORE.whatsapp;
 const CART_KEY    = "mirad_cart_v1";
 const money       = n => n.toLocaleString("en-US") + " ج.م";
 const catName     = id => (CATEGORIES.find(c => c.id === id) || {}).name || "";
 const getProduct  = id => PRODUCTS.find(p => p.id === id);
 const minPrice    = p => p.variants ? Math.min(...p.variants.map(v => v.price)) : p.price;
 const maxPrice    = p => p.variants ? Math.max(...p.variants.map(v => v.price)) : p.price;
-const waLink      = txt => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}`;
+const miradSettings = () => window.MIRAD_SETTINGS || {};
+const storeWhatsapp = () => String(miradSettings().whatsapp || STORE.whatsapp).replace(/\D/g, "");
+const waLink      = txt => `https://wa.me/${storeWhatsapp()}?text=${encodeURIComponent(txt)}`;
 const ROOT        = location.pathname.includes("/products/") ? "../" : "";
 
 /* ---------- المحافظات والشحن ---------- */
@@ -19,9 +20,16 @@ const GOVERNORATES = [
   "البحر الأحمر", "مطروح", "شمال سيناء", "جنوب سيناء", "الوادي الجديد",
 ];
 
+function freeOverLimit() {
+  const value = Number(miradSettings().freeOver);
+  return Number.isFinite(value) ? value : SHIPPING.freeOver;
+}
+
 function shippingFor(city, subtotal) {
-  if (SHIPPING.freeOver > 0 && subtotal >= SHIPPING.freeOver) return 0;
-  return SHIPPING_PRICES[city] ?? SHIPPING.fallback;
+  const freeOver = freeOverLimit();
+  if (freeOver > 0 && subtotal >= freeOver) return 0;
+  const fallback = Number(miradSettings().shippingFallback);
+  return SHIPPING_PRICES[city] ?? (Number.isFinite(fallback) ? fallback : SHIPPING.fallback);
 }
 
 /* ---------- السلة (localStorage) ---------- */
@@ -100,6 +108,7 @@ function productCard(p) {
   const old = p.oldPrice ? `<span class="old-price">${money(p.oldPrice)}</span>` : "";
   const badge = p.badge ? `<span class="badge">${p.badge}</span>` : "";
   const priceTxt = p.variants ? `يبدأ من ${money(minPrice(p))}` : money(p.price);
+  const desc = p.desc || "";
   return `
   <article class="p-card">
     <a href="${ROOT}product.html?id=${p.id}" class="p-img">
@@ -109,7 +118,7 @@ function productCard(p) {
     <div class="p-body">
       <span class="p-cat">${catName(p.cat)}</span>
       <h3><a href="${ROOT}product.html?id=${p.id}">${p.name}</a></h3>
-      <p class="p-desc">${p.desc.length > 78 ? p.desc.slice(0, 78) + "…" : p.desc}</p>
+      <p class="p-desc">${desc.length > 78 ? desc.slice(0, 78) + "…" : desc}</p>
       <div class="p-foot">
         <div class="p-price">${priceTxt} ${old}</div>
         <div class="p-actions">
@@ -169,7 +178,7 @@ function renderProductPage() {
       <span class="p-cat">${catName(p.cat)}</span>
       <h1>${p.name}</h1>
       <div class="detail-price"><span id="dPrice">${money(minPrice(p))}</span> ${old}</div>
-      <p class="detail-desc">${p.desc}</p>
+      <p class="detail-desc">${p.desc || ""}</p>
       ${variants ? `<div class="variants" id="dVariants">${variants}</div>` : ""}
       <div class="qty-row">
         <span>الكمية:</span>
@@ -284,11 +293,12 @@ function renderCartPage() {
 
   const total = cartTotal();
   const city  = document.getElementById("fCity") ? document.getElementById("fCity").value : "";
-  const free  = SHIPPING.freeOver > 0 && total >= SHIPPING.freeOver;
+  const freeOver = freeOverLimit();
+  const free  = freeOver > 0 && total >= freeOver;
   const ship  = shippingFor(city, total);
-  const freeNote = SHIPPING.freeOver > 0
+  const freeNote = freeOver > 0
     ? (free ? `<div class="free-note">🎉 مبروك! شحنك مجاني</div>`
-            : `<div class="free-note">أضف ${money(SHIPPING.freeOver - total)} المزيد واحصل على شحن مجاني 🚚</div>`)
+            : `<div class="free-note">أضف ${money(freeOver - total)} المزيد واحصل على شحن مجاني 🚚</div>`)
     : "";
 
   document.getElementById("cartSummaryBox").innerHTML = `
@@ -331,7 +341,6 @@ function checkoutWA(ev) {
   if (!agreed) return toast("اعلم على مربع تأكيد صحة البيانات ✍️");
 
   const total = cartTotal();
-  const free  = SHIPPING.freeOver > 0 && total >= SHIPPING.freeOver;
   const ship  = shippingFor(city, total);
 
   let msg = `طلب جديد — متجر ميراد\n━━━━━━━━━\n`;
@@ -420,12 +429,18 @@ function populateCities() {
   });
 }
 
-/* ---------- نموذج تواصل → واتساب ---------- */
+/* ---------- نموذج تواصل → حفظ في Firebase + واتساب ---------- */
 function contactWA(ev) {
   ev.preventDefault();
   const name = document.getElementById("cName").value.trim();
   const body = document.getElementById("cMsg").value.trim();
   if (!body) return toast("اكتب رسالتك أولاً 🙂");
+
+  // حفظ الرسالة في Firestore (لو الموديول محمّل) — من غير ما نستنى عشان واتساب يفتح فورًا
+  if (window.saveContactMessage) {
+    window.saveContactMessage({ name: name, message: body });
+  }
+
   const msg = `مرحباً ميراد 👋\n${name ? "أنا " + name + "\n" : ""}${body}`;
   window.open(waLink(msg), "_blank");
 }
@@ -434,6 +449,11 @@ function contactWA(ev) {
 function toggleMenu() {
   document.getElementById("mainNav").classList.toggle("open");
 }
+
+/* ---------- إعادة الرسم عند وصول إعدادات المتجر من Firestore ---------- */
+document.addEventListener("mirad:settings", () => {
+  if (location.pathname.includes("cart")) renderCartPage();
+});
 
 /* ---------- عند تحميل أي صفحة ---------- */
 document.addEventListener("DOMContentLoaded", () => {
