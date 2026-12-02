@@ -1,5 +1,5 @@
 /* ============================================================
-   تعليقات العملاء — Supabase (بدون سيرفر خلفي)
+   تعليقات العملاء — Firebase Firestore (بدون سيرفر خلفي)
    ------------------------------------------------------------
    📌 القراءة: التعليقات المعتمدة فقط (approved = true)
    📌 الكتابة: أي زائر يضيف تعليق بقيمة approved = false
@@ -7,8 +7,11 @@
    🛡️ الحماية: كل النصوص تُعرض بـ textContent (ضد XSS)
    ============================================================ */
 
-const REVIEWS_API = "https://jkhifxghplbtqjemkqht.supabase.co/rest/v1/reviews";
-const REVIEWS_KEY = "sb_publishable_uX0YrW-iQczI10TA8lD-ig_pUXP5ypS";
+import { db } from "../admin/firebase-config.js";
+import {
+  collection, addDoc, query, where, limit, onSnapshot, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
 const REVIEWS_LIMIT = 50;
 
 const rvForm    = document.getElementById("reviewForm");
@@ -29,26 +32,6 @@ function setRvMsg(text, isError) {
   rvMsgEl.textContent = text || "";
   rvMsgEl.classList.toggle("err", !!isError);
   rvMsgEl.classList.toggle("ok", !isError && !!text);
-}
-
-/* ---------- جلب التعليقات المعتمدة ---------- */
-async function loadReviews() {
-  if (!rvList) return;
-  try {
-    const res = await fetch(
-      REVIEWS_API +
-        "?select=name,comment,country,governorate,created_at" +
-        "&approved=eq.true" +
-        "&order=created_at.desc" +
-        "&limit=" + REVIEWS_LIMIT,
-      { headers: { apikey: REVIEWS_KEY, Accept: "application/json" }, cache: "no-store" }
-    );
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const rows = await res.json();
-    renderReviews(Array.isArray(rows) ? rows : []);
-  } catch (err) {
-    console.error("تعذر تحميل التعليقات:", err);
-  }
 }
 
 /* ---------- عرض التعليقات بأمان (بدون HTML خام) ---------- */
@@ -104,6 +87,38 @@ function renderReviews(rows) {
   });
 }
 
+/* ---------- جلب التعليقات المعتمدة (تحديث لحظي) ---------- */
+function loadReviews() {
+  if (!rvList) return;
+
+  const q = query(
+    collection(db, "reviews"),
+    where("approved", "==", true),
+    limit(REVIEWS_LIMIT)
+  );
+
+  onSnapshot(
+    q,
+    function (snap) {
+      const rows = [];
+      snap.forEach(function (d) { rows.push(d.data()); });
+      rows.sort(function (a, b) {
+        const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+        const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+        return tb - ta;
+      });
+      renderReviews(rows);
+    },
+    function (err) {
+      console.error("تعذر تحميل التعليقات:", err);
+      if (rvStatic && (!rvList.children || rvList.children.length === 0)) {
+        rvStatic.hidden = false;
+        rvList.hidden = true;
+      }
+    }
+  );
+}
+
 /* ---------- إرسال تعليق جديد ---------- */
 if (rvForm) {
   rvForm.addEventListener("submit", async function (e) {
@@ -133,30 +148,20 @@ if (rvForm) {
     setRvMsg("");
 
     try {
-      const res = await fetch(REVIEWS_API, {
-        method: "POST",
-        headers: {
-          apikey: REVIEWS_KEY,
-          Authorization: "Bearer " + REVIEWS_KEY,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal"
-        },
-        body: JSON.stringify({
-          name: name,
-          comment: comment,
-          country: country || null,
-          governorate: gov || null,
-          approved: false
-        })
+      await addDoc(collection(db, "reviews"), {
+        name: name,
+        comment: comment,
+        country: country,
+        governorate: gov,
+        approved: false,
+        createdAt: serverTimestamp()
       });
-      if (!res.ok) throw new Error("HTTP " + res.status);
 
       rvForm.reset();
-      setRvMsg("تم إرسال تعليقك، هيظهر بعد المراجعة", false);
-      loadReviews();
+      setRvMsg("تسلم إيدك! تم إرسال تعليقك وهيظهر على طول بعد المراجعة 💚", false);
     } catch (err) {
       console.error("تعذر إرسال التعليق:", err);
-      setRvMsg("حصلت مشكلة في الإرسال، جربي تاني بعد شوية.", true);
+      setRvMsg("حصلت مشكلة بسيطة في الاتصال، معلش جربي تبعتي تاني بعد ثواني 🙏", true);
     } finally {
       rvBusy = false;
       rvSubmit.disabled = false;
@@ -165,11 +170,5 @@ if (rvForm) {
   });
 }
 
-/* ---------- التحديث التلقائي للزوار ---------- */
-if (rvList) {
-  loadReviews();
-  setInterval(loadReviews, 60000);
-  document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) loadReviews();
-  });
-}
+/* ---------- التشغيل ---------- */
+if (rvList) loadReviews();
