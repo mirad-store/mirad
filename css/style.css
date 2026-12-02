@@ -10,6 +10,7 @@
 html{scroll-behavior:smooth}
 body{
   font-family:'Cairo',system-ui,sans-serif;
+  font-display: swap;
   background:var(--beige); color:var(--ink); line-height:1.7;
 }
 img{max-width:100%;display:block}
@@ -72,6 +73,7 @@ h1,h2,h3{font-weight:800;line-height:1.35}
 .hero .eyebrow{color:var(--gold);font-weight:700}
 .hero h1{font-size:42px;color:var(--green-dark);margin:8px 0 14px}
 .hero h1 span{color:var(--gold)}
+.hero h1 span.txt{color:inherit}
 .hero p.lead{color:var(--muted);font-size:18px;max-width:520px}
 .hero-cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
 .hero-stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
@@ -110,7 +112,7 @@ h1,h2,h3{font-weight:800;line-height:1.35}
   font-size:17px;line-height:2.1;
 }
 .manifesto .rule{
-  width:72px;height:3px;background:var(--gold);border-radius:99px;margin-top:26px;
+  width:72px;height:3px;background:var(--gold);border-radius:99px;margin-top:26px;margin-inline:auto;
 }
 @media (max-width:760px){
   .manifesto{padding:46px 18px 40px}
@@ -391,7 +393,9 @@ h1,h2,h3{font-weight:800;line-height:1.35}
   .features-in{grid-template-columns:1fr 1fr;gap:10px}
   .feature{font-size:13px}
   .cart-item{grid-template-columns:64px 1fr;grid-auto-rows:auto;row-gap:10px}
-  .cart-item .stepper{justify-self:start}
+  .cart-item .stepper{justify-self:start;grid-column:2}
+  .cart-item .ci-total{grid-column:2;text-align:start;min-width:auto}
+  .cart-item .ci-remove{grid-column:2;justify-self:end;align-self:center}
   .cart-item img{width:64px;height:64px}
   .values-grid{grid-template-columns:1fr}
   .footer-in{grid-template-columns:1fr}
