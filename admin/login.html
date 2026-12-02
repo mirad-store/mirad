@@ -105,17 +105,52 @@
         const loginForm = document.getElementById('loginForm');
         const message = document.getElementById('message');
 
+        // رسائل الخطأ الواضحة لحالات تسجيل الدخول الشائعة
+        function loginErrorMessage(code, fallbackMsg) {
+            switch (code) {
+                case 'auth/invalid-credential':
+                case 'auth/user-not-found':
+                case 'auth/wrong-password':
+                    return 'البريد الإلكتروني أو كلمة المرور غير صحيحة. يرجى التحقق والمحاولة مجدداً.';
+                case 'auth/invalid-email':
+                    return 'صيغة البريد الإلكتروني غير صالحة.';
+                case 'auth/user-disabled':
+                    return 'هذا الحساب تم إيقافه. تواصل مع الدعم.';
+                case 'auth/too-many-requests':
+                    return 'تمت محاولة عديدة. يرجى الانتظار قليلاً ثم المحاولة مجدداً.';
+                case 'auth/network-request-failed':
+                    return 'تعذرت الاتصال بالشبكة. تحقق من اتصالك ثم حاول مجدداً.';
+                case 'auth/operation-not-allowed':
+                case 'auth/admin-restricted-operation':
+                    return 'ميزة البريد وكلمة المرور غير مفعلة في Firebase. فعّلها من Firebase Console.';
+                case 'auth/configuration-not-found':
+                    return 'تعذر العثور على إعدادات خدمة المصادقة. تحقق من صحة المشروع.';
+                default:
+                    return fallbackMsg || 'حدث خطأ غير متوقع أثناء تسجيل الدخول. حاول مرة أخرى.';
+            }
+        }
+
         loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const email = (emailInput.value || '').trim();
+            const password = (passwordInput.value || '').trim();
+
+            if (!email || !password) {
+                message.textContent = 'أدخل البريد الإلكتروني وكلمة المرور.';
+                return;
+            }
 
             try {
                 await signInWithEmailAndPassword(auth, email, password);
+                message.textContent = '';
                 window.location.href = 'dashboard.html';
             } catch (error) {
-                console.error(error);
-                message.textContent = 'خطأ في تسجيل الدخول. تأكد من البيانات.';
+                const code = (error && error.code) ? error.code : 'unknown';
+                const detail = (error && error.message) ? error.message : 'unknown';
+                console.error('تعذر تسجيل الدخول - code:', code, 'message:', detail);
+                message.textContent = loginErrorMessage(code, 'خطأ في تسجيل الدخول. تأكد من البيانات.');
             }
         });
     </script>
