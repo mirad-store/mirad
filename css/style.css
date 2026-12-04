@@ -154,6 +154,107 @@ h1,h2,h3{font-weight:800;line-height:1.35}
 .filter-btn:hover{border-color:var(--green)}
 .filter-btn.active{background:var(--green-dark);color:#fff;border-color:var(--green-dark)}
 
+/* ---------- الباكدجات والعروض المجمعة ---------- */
+.bundles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px}
+.bundle-card{
+  background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 18px rgba(31,77,58,.08);
+  transition:.25s;display:flex;flex-direction:column;border:1px solid #eee5d8;
+}
+.bundle-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.bundle-img{position:relative;background:#f2eee6}
+.bundle-img img{width:100%;aspect-ratio:1.35/1;object-fit:cover}
+.bundle-free-badge{
+  position:absolute;top:12px;inset-inline-start:12px;z-index:2;
+  background:var(--green-dark);color:#fff;font-size:12px;font-weight:800;
+  padding:5px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(31,77,58,.28);
+}
+.bundle-body{padding:18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.bundle-body h3{font-size:19px;color:var(--green-dark)}
+.bundle-desc{font-size:13.5px;color:var(--muted);line-height:1.8}
+.bundle-contents{
+  list-style:none;background:var(--beige);border:1px dashed #e2d7c4;border-radius:12px;
+  padding:10px 14px;font-size:13px;color:var(--ink);display:flex;flex-direction:column;gap:4px;
+}
+.bundle-contents li::before{content:"•";color:var(--gold);font-weight:800;margin-inline-end:6px}
+.bundle-contents li span{color:var(--muted);font-size:12.5px}
+.bundle-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+.bundle-price{font-weight:800;color:var(--green-dark);font-size:19px;display:flex;flex-direction:column}
+.bundle-price .old-price{font-size:13px}
+.bundle-stock{font-size:12px;font-weight:700;color:#b7791f;background:#fff8e1;border-radius:8px;padding:4px 10px;align-self:flex-start}
+.bundle-card .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+
+/* ---------- شارة هدية الباكدج ---------- */
+.bundle-gift-badge{
+  position:absolute;top:12px;inset-inline-end:12px;z-index:2;
+  background:var(--gold);color:#fff;font-size:12px;font-weight:800;
+  padding:5px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(31,77,58,.28);
+}
+
+/* ---------- نافذة اختيار هدية العميل داخل الباكدج ---------- */
+.bundle-gift-overlay{
+  position:fixed;inset:0;z-index:300;background:rgba(18,38,30,.5);
+  display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.bundle-gift-card{
+  background:#fff;border-radius:20px;padding:24px;width:100%;max-width:420px;
+  border:1px solid #e8e2d4;box-shadow:0 20px 50px rgba(0,0,0,.28);
+}
+.bundle-gift-card h3{font-size:20px;color:var(--green-dark);margin-bottom:6px}
+.bundle-gift-sub{font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.8}
+.bundle-gift-list{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.bundle-gift-opt{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--beige);border:2px solid #e2d7c4;border-radius:12px;
+  padding:13px 16px;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:700;
+  color:var(--ink);transition:.2s;text-align:start;
+}
+.bundle-gift-opt:hover{border-color:var(--green);background:var(--green-soft)}
+.bundle-gift-opt .bg-name{color:var(--green-dark)}
+.bundle-gift-opt .bg-qty{color:var(--gold);font-weight:800}
+.bundle-gift-empty{
+  background:var(--beige);border:1px dashed #e2d7c4;border-radius:12px;
+  padding:14px;text-align:center;color:var(--muted);font-size:13.5px;
+}
+.bundle-gift-cancel{
+  width:100%;padding:11px;border:none;border-radius:12px;cursor:pointer;
+  background:var(--green-soft);color:var(--green-dark);font-family:inherit;
+  font-weight:700;font-size:14px;
+}
+
+/* ---------- هدية داخل السلة ---------- */
+.ci-gift{
+  margin-top:6px;font-size:12.5px;font-weight:700;color:var(--gold);
+  background:var(--beige);border-radius:8px;padding:6px 10px;display:inline-block;
+}
+
+/* ---------- كود الخصم في السلة ---------- */
+.coupon-box{border-top:1px dashed #e3e6e1;margin-top:12px;padding-top:12px}
+.coupon-title{font-size:13px;font-weight:800;color:var(--green-dark);margin-bottom:7px}
+.coupon-row{display:flex;gap:8px;align-items:center}
+.coupon-row input{
+  flex:1;min-width:0;padding:9px 12px;border:2px solid #e2e6e0;border-radius:10px;
+  font-family:inherit;font-size:13.5px;background:var(--beige);
+}
+.coupon-row input:focus{outline:none;border-color:var(--green);background:#fff}
+.coupon-row .btn{white-space:nowrap;padding:9px 16px}
+.coupon-applied{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--green-soft);color:var(--green-dark);border-radius:10px;
+  padding:9px 12px;font-size:13px;font-weight:700;
+}
+.coupon-remove{
+  border:none;background:#fff;color:#b0492f;border-radius:8px;padding:5px 10px;
+  font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;
+}
+.s-row.discount{color:#b0492f}
+.s-row.discount b{color:#b0492f}
+.ci-contents{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.6}
+.ci-free{
+  display:inline-block;background:var(--green-soft);color:var(--green-dark);
+  border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;margin-inline-start:6px;
+}
+
+
 /* ---------- بانر شحن مجاني ---------- */
 .banner{
   background:linear-gradient(135deg,var(--green-dark),var(--green));
@@ -205,7 +306,8 @@ h1,h2,h3{font-weight:800;line-height:1.35}
 .detail-info h1{font-size:28px;color:var(--green-dark);margin:6px 0}
 .detail-price{font-size:24px;font-weight:800;color:var(--green-dark);display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .detail-desc{color:var(--muted);font-size:15.5px}
-.variants{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.weight-title{font-size:13px;font-weight:700;color:var(--green-dark);margin-top:16px}
+.variants{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 18px}
 .chip{cursor:pointer}
 .chip input{display:none}
 .chip span{
@@ -401,3 +503,21 @@ h1,h2,h3{font-weight:800;line-height:1.35}
   .footer-in{grid-template-columns:1fr}
   .section-head h2{font-size:24px}
 }
+
+/* ===== Cart extras: free-shipping progress / upsell / coupon ===== */
+.ship-progress{height:10px;background:#efe7df;border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.ship-progress-bar{height:100%;background:linear-gradient(90deg,#C9A86A,#6B3F2A);border-radius:999px;transition:width .25s ease}
+.coupon-box{margin-top:12px;padding-top:12px;border-top:1px dashed #ddd}
+.coupon-title{font-weight:700;margin-bottom:8px;color:#6B3F2A}
+.coupon-row{display:flex;gap:8px}
+.coupon-row input{flex:1;padding:10px 12px;border:1px solid #ddd;border-radius:10px;font-family:inherit}
+.coupon-applied{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f7f3ee;border:1px solid #eadfce;border-radius:10px;padding:10px 12px}
+.coupon-remove{background:none;border:none;color:#b42318;cursor:pointer;font-family:inherit;font-weight:700}
+.upsell-box{margin-top:16px;background:#fff;border:1px solid #eadfce;border-radius:14px;padding:14px}
+.upsell-box h4{margin:0 0 10px;color:#6B3F2A;font-size:16px}
+.upsell-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px dashed #eee}
+.upsell-item:first-of-type{border-top:none;padding-top:0}
+.upsell-item .meta{display:flex;align-items:center;gap:10px}
+.upsell-item img{width:54px;height:54px;object-fit:cover;border-radius:10px;border:1px solid #eee}
+.upsell-item .name{font-weight:700;font-size:14px}
+.upsell-item .price{color:#6B3F2A;font-weight:700;font-size:13px}
