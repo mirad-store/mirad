@@ -155,6 +155,34 @@
         .checkbox-group input { width: auto; }
         .form-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
+        /* ===== رفع الصور إلى GitHub ===== */
+        .gh-upload {
+            background: #fff; border: 1px solid var(--line); border-radius: 12px;
+            padding: 12px 14px;
+        }
+        .gh-upload-head {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 10px; flex-wrap: wrap; margin-bottom: 8px;
+        }
+        .gh-upload-head label { margin: 0; }
+        .gh-upload-repo {
+            font-size: 11.5px; font-weight: 700; color: var(--primary);
+            background: var(--soft); border-radius: 20px; padding: 3px 10px;
+        }
+        .gh-upload-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 10px;
+        }
+        .gh-upload-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+        .gh-upload-status { font-size: 12.5px; line-height: 1.7; margin: 10px 0 0; color: var(--muted); }
+        .gh-upload-status.err { color: var(--danger); font-weight: 700; }
+        .gh-upload-status.ok { color: var(--success); font-weight: 700; }
+        .gh-upload-warn {
+            background: #fff8e1; border: 1px dashed var(--gold); color: #7a5a12;
+            border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.7;
+            margin: 10px 0 0;
+        }
+
         /* ===== محرر الأوزان / الأحجام ===== */
         .weights-editor {
             background: #fff; border: 1px solid var(--line); border-radius: 12px;
@@ -582,6 +610,40 @@
                 <div class="form-group"><label>سعر التكلفة (Cost Price) — سري</label><input id="pCost" type="number" min="0" step="0.5" placeholder="لا يظهر للعميل نهائيًا"></div>
                 <div class="form-group"><label>المخزون *</label><input id="pStock" type="number" min="0" required></div>
                 <div class="form-group"><label>رابط الصورة *</label><input id="pImage" type="text" placeholder="images/example.jpg" required></div>
+
+                <div class="form-group full">
+                    <div class="gh-upload">
+                        <div class="gh-upload-head">
+                            <label for="pImageFile">⬆️ رفع صورة مباشرة إلى GitHub (اختياري)</label>
+                            <span class="gh-upload-repo">mirad-store/mirad · main</span>
+                        </div>
+                        <div class="gh-upload-grid">
+                            <div>
+                                <label for="ghToken">GitHub Personal Access Token</label>
+                                <input id="ghToken" type="password" autocomplete="off" dir="ltr" placeholder="github_pat_... أو ghp_...">
+                            </div>
+                            <div>
+                                <label for="ghFolder">مجلد الرفع</label>
+                                <select id="ghFolder">
+                                    <option value="images/" selected>images/</option>
+                                    <option value="images/web/">images/web/</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="pImageFile">ملف الصورة من الجهاز</label>
+                                <input id="pImageFile" type="file" accept="image/*">
+                            </div>
+                        </div>
+                        <div class="gh-upload-actions">
+                            <button type="button" class="btn btn-add btn-sm" id="ghUploadBtn" onclick="uploadProductImageToGitHub()">رفع الصورة الآن</button>
+                            <button type="button" class="btn btn-sm" onclick="saveGitHubToken('session')">حفظ التوكن للجلسة</button>
+                            <button type="button" class="btn btn-sm" onclick="saveGitHubToken('local')">حفظ في المتصفح</button>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="clearGitHubToken()">مسح التوكن</button>
+                        </div>
+                        <p class="gh-upload-status" id="ghUploadStatus" aria-live="polite">التوكن يُستخدم فقط لطلب GitHub API ولا يُحفظ في Firestore أو الكود. بعد الرفع يُكتب مسار الصورة تلقائيًا في حقل «رابط الصورة» أعلاه.</p>
+                        <p class="gh-upload-warn">⚠️ لا تضع التوكن في الكود المصدري ولا ترفعه إلى Git. يُفضّل توكن Fine-grained بصلاحية «Contents: Read and write» على مستودع mirad فقط. الحفظ في المتصفح (localStorage) يبقى على جهازك حتى تمسحه.</p>
+                    </div>
+                </div>
                 <div class="form-group"><label>القسم</label>
                     <select id="pCat">
                         <option value="hair">العناية بالشعر</option>
@@ -1225,6 +1287,162 @@
             if (/^https?:\/\//i.test(src)) return src;
             return src.replace(/^\.\.?\//, '');
         }
+
+        /* ================= رفع الصور إلى GitHub ================= */
+        const GH_REPO = { owner: 'mirad-store', repo: 'mirad', branch: 'main' };
+        const GH_TOKEN_KEY = 'mirad_gh_token';
+
+        function showGhStatus(message, isError, isOk) {
+            const el = $('ghUploadStatus');
+            if (!el) { if (isError) alert(message); return; }
+            el.textContent = message;
+            el.className = 'gh-upload-status' + (isError ? ' err' : (isOk ? ' ok' : ''));
+            if (isError) showToast(message, true);
+        }
+
+        function readStoredGitHubToken() {
+            try {
+                return sessionStorage.getItem(GH_TOKEN_KEY) || localStorage.getItem(GH_TOKEN_KEY) || '';
+            } catch (e) { return ''; }
+        }
+
+        window.saveGitHubToken = (where) => {
+            const token = ($('ghToken').value || '').trim();
+            if (!token) { showGhStatus('اكتب GitHub Token أولاً قبل الحفظ.', true); return; }
+            try {
+                if (where === 'local') {
+                    localStorage.setItem(GH_TOKEN_KEY, token);
+                    sessionStorage.removeItem(GH_TOKEN_KEY);
+                    showGhStatus('تم حفظ التوكن في هذا المتصفح (localStorage). امسحه قبل استخدام جهاز مشترك.', false, true);
+                } else {
+                    sessionStorage.setItem(GH_TOKEN_KEY, token);
+                    localStorage.removeItem(GH_TOKEN_KEY);
+                    showGhStatus('تم حفظ التوكن لهذه الجلسة فقط (sessionStorage).', false, true);
+                }
+            } catch (e) {
+                showGhStatus('تعذر حفظ التوكن: ' + (e.message || e), true);
+            }
+        };
+
+        window.clearGitHubToken = () => {
+            try {
+                sessionStorage.removeItem(GH_TOKEN_KEY);
+                localStorage.removeItem(GH_TOKEN_KEY);
+            } catch (e) { /* تجاهل */ }
+            const field = $('ghToken');
+            if (field) field.value = '';
+            showGhStatus('تم مسح التوكن من هذا المتصفح.', false, true);
+        };
+
+        function ghSafeFileName(name) {
+            const m = String(name || '').match(/\.([A-Za-z0-9]+)$/);
+            const ext = (m ? m[1] : 'jpg').toLowerCase();
+            let base = String(name || '').replace(/\.[^.]+$/, '').trim()
+                .replace(/\s+/g, '-')
+                .replace(/[^A-Za-z0-9_-]+/g, '-')
+                .replace(/-+/g, '-')
+                .replace(/^-|-$/g, '')
+                .toLowerCase();
+            if (!base) base = 'upload-' + Date.now();
+            return base + '.' + ext;
+        }
+
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const bytes = new Uint8Array(reader.result);
+                    let binary = '';
+                    const chunk = 0x8000;
+                    for (let i = 0; i < bytes.length; i += chunk) {
+                        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+                    }
+                    resolve(btoa(binary));
+                };
+                reader.onerror = () => reject(reader.error || new Error('تعذر قراءة الملف'));
+                reader.readAsArrayBuffer(file);
+            });
+        }
+
+        function ghErrorHint(status, apiMessage) {
+            const base = apiMessage ? (' — ' + apiMessage) : '';
+            if (status === 401) return 'التوكن غير صالح أو منتهي الصلاحية' + base;
+            if (status === 403) return 'لا توجد صلاحية كتابة أو تم تجاوز حد الطلبات' + base;
+            if (status === 404) return 'المستودع أو الفرع غير موجود، أو التوكن لا يرى المستودع' + base;
+            if (status === 409) return 'تعارض في تحديث الملف، أعد المحاولة' + base;
+            if (status === 422) return 'الملف موجود بالفعل أو البيانات غير صالحة' + base;
+            return 'فشل الرفع (' + status + ')' + base;
+        }
+
+        window.uploadProductImageToGitHub = async () => {
+            const token = ($('ghToken').value || '').trim();
+            const fileInput = $('pImageFile');
+            const file = fileInput && fileInput.files && fileInput.files[0];
+            const folder = (($('ghFolder').value || 'images/').replace(/^\/+|\/+$/g, '') + '/');
+
+            if (!token) { showGhStatus('أدخل GitHub Personal Access Token أولاً.', true); return; }
+            if (!file) { showGhStatus('اختر ملف صورة من الجهاز أولاً.', true); return; }
+            if (!/^image\//i.test(file.type || '')) { showGhStatus('الملف المختار ليس صورة صالحة.', true); return; }
+            if (file.size > 25 * 1024 * 1024) { showGhStatus('حجم الصورة أكبر من 25MB. صغّرها قبل الرفع.', true); return; }
+
+            const path = folder + ghSafeFileName(file.name);
+            const apiUrl = 'https://api.github.com/repos/' + GH_REPO.owner + '/' + GH_REPO.repo +
+                '/contents/' + path.split('/').map(encodeURIComponent).join('/');
+            const headers = {
+                'Authorization': 'Bearer ' + token,
+                'Accept': 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28',
+                'Content-Type': 'application/json'
+            };
+            const body = {
+                message: 'Upload ' + path + ' from Mirad admin dashboard',
+                content: '',
+                branch: GH_REPO.branch
+            };
+            const btn = $('ghUploadBtn');
+            if (btn) btn.disabled = true;
+            try {
+                showGhStatus('جارٍ قراءة الملف...', false);
+                body.content = await fileToBase64(file);
+
+                showGhStatus('جارٍ الرفع إلى GitHub...', false);
+                let res = await fetch(apiUrl, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
+                let data = await res.json().catch(() => ({}));
+
+                if (res.status === 422) {
+                    const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(GH_REPO.branch), { headers: headers });
+                    const existing = await getRes.json().catch(() => ({}));
+                    if (getRes.ok && existing.sha) {
+                        const okToReplace = confirm('الملف ' + path + ' موجود بالفعل على GitHub. هل تريد استبداله بالنسخة الجديدة؟');
+                        if (!okToReplace) { showGhStatus('تم إلغاء الاستبدال. لم يُرفع الملف.', false); return; }
+                        body.sha = existing.sha;
+                        body.message = 'Update ' + path + ' from Mirad admin dashboard';
+                        res = await fetch(apiUrl, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
+                        data = await res.json().catch(() => ({}));
+                    }
+                }
+
+                if (!res.ok) {
+                    showGhStatus(ghErrorHint(res.status, data.message), true);
+                    return;
+                }
+
+                const finalPath = (data.content && data.content.path) ? data.content.path : path;
+                $('pImage').value = finalPath;
+                if (fileInput) fileInput.value = '';
+                showGhStatus('تم رفع الصورة بنجاح ✅ (' + finalPath + '). قد يظهر الرابط على الموقع بعد نشر GitHub Pages بدقيقة تقريبًا.', false, true);
+                showToast('تم رفع الصورة إلى GitHub ✅');
+            } catch (e) {
+                showGhStatus('فشل الاتصال بـ GitHub: ' + (e.message || e), true);
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        };
+
+        (function initGitHubTokenField() {
+            const field = $('ghToken');
+            if (field) field.value = readStoredGitHubToken();
+        })();
 
         /* ================= إعدادات وبيانات افتراضية ================= */
         const GOVERNORATES = [
