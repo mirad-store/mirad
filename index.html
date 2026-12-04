@@ -34,6 +34,7 @@
       <nav class="main-nav" id="mainNav">
         <a href="index.html" class="active">الرئيسية</a>
         <a href="shop.html">المنتجات</a>
+        <a href="bundles.html">الباكدجات</a>
         <a href="about.html">من نحن</a>
         <a href="contact.html">تواصل معنا</a>
       </nav>
@@ -102,6 +103,21 @@
     </div>
   </section>
 
+  <!-- الباكدجات والعروض المجمعة -->
+  <section class="section" style="padding-top:0" data-bundles-section hidden>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">عروض مجمعة</span>
+        <h2>باكدجات ميراد</h2>
+        <p>روتين متكامل بكميات وأسعار أوفر — اختاري الباكدج المناسب لشعرك واستمتعي بشحن مجاني على الباكدجات المحددة.</p>
+      </div>
+      <div class="bundles-grid" data-bundles data-limit="6"></div>
+      <div style="text-align:center;margin-top:30px">
+        <a href="shop.html#bundles" class="btn btn-outline">شاهدي كل الباكدجات ←</a>
+      </div>
+    </div>
+  </section>
+
   <!-- خطوات الاستخدام -->
   <section class="section" style="padding-top:0">
     <div class="container">
@@ -149,24 +165,6 @@
         <h2 data-content="home_reviews_title">بيقولوا إيه عن ميراد؟ 💚</h2>
         <p data-content="home_reviews_sub">تجارب حقيقية من عملائنا — وشاركينا تجربتك في الأسفل.</p>
       </div>
-      <div class="reviews-grid" id="featuredReviews">
-        <div class="review">
-          <div class="stars">★★★★★</div>
-          <p>خلطة الجذور دي جابت نتيجة معايا حلوة أوي مبسوطة منها والفراغات بدأت تنبت بعد أسبوعين والنتيجة تحفة بجد تسلم إيدك يا ميراد وشكرا بجد على مجهودك في المتابعة معايا</p>
-          <div class="who"><span class="av">م</span><div><b>مريم محمد</b><span>مصر الجديدة، القاهرة</span></div></div>
-        </div>
-        <div class="review">
-          <div class="stars">★★★★★</div>
-          <p>بجد المشاط البني دا خلي شعري ناعم ومفرود والصراحة جربته كذا مرة ملقيتوش بنفس الجودة دي شكرا بجد ميراد</p>
-          <div class="who"><span class="av">ن</span><div><b>نهى عاشور</b><span>سموحة، الإسكندرية</span></div></div>
-        </div>
-        <div class="review">
-          <div class="stars">★★★★★</div>
-          <p>الحناء الأسواني أول تجربة ليا وكان اللون نحاسي والجودة أديها 10 من 10 والمتابعة مليووون</p>
-          <div class="who"><span class="av">م</span><div><b>منه إيهاب جلال</b><span>المحلة، الغربية</span></div></div>
-        </div>
-      </div>
-
       <!-- فورم إضافة تعليق -->
       <div class="review-form-card">
         <h3>شاركينا تجربتك</h3>
@@ -201,6 +199,7 @@
       <div class="live-reviews">
         <h3>أحدث التعليقات</h3>
         <div class="reviews-grid" id="liveReviews" aria-live="polite" hidden></div>
+        <p class="reviews-empty" id="reviewsEmpty" role="status" aria-live="polite" hidden>لا توجد تعليقات منشورة حالياً — شاركينا تجربتك!</p>
       </div>
     </div>
   </section>

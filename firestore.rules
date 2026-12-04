@@ -18,5 +18,94 @@ service cloud.firestore {
       // allow read/update/delete only for authenticated users (admin)
       allow read, update, delete: if request.auth != null;
     }
+
+    //GROUP: reviews (تعليقات العملاء)
+    match /reviews/{reviewId} {
+      // الزائر يقرأ التعليقات المعتمدة فقط، والأدمن يقرأ الكل
+      allow read: if request.auth != null || resource.data.approved == true;
+
+      // أي زائر يضيف تعليق غير معتمد فقط (لا يمكنه تمرير approved = true)
+      allow create: if request.resource.data.approved == false
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() >= 3
+        && request.resource.data.comment.size() <= 1000;
+
+      // الاعتماد / إلغاء الاعتماد / الحذف للأدمن فقط
+      allow update, delete: if request.auth != null;
+    }
+
+    //GROUP: messages (رسائل التواصل)
+    match /messages/{messageId} {
+      // أي زائر يبعت رسالة، والأدمن فقط يقرأها
+      allow create: if request.resource.data.read == false
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 1
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 60;
+
+      allow read, update, delete: if request.auth != null;
+    }
+
+    //GROUP: site_content (نصوص الموقع)
+    match /site_content/{docId} {
+      // كل الزوار يقرأون النصوص، والأدمن فقط يكتبها
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    //GROUP: bundles (الباكدجات / العروض المجمعة)
+    match /bundles/{bundleId} {
+      // الباكدجات تظهر للجميع في المتجر
+      allow read: if true;
+
+      // الأدمن يكتب/يعدل/يحذف، والزائر يستطيع فقط خصم المخزون عند إتمام الطلب
+      allow create, delete: if request.auth != null;
+      allow update: if request.auth != null
+        || (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock'])
+          && request.resource.data.stock is number
+          && request.resource.data.stock >= 0
+          && request.resource.data.stock <= resource.data.stock
+        );
+    }
+
+    //GROUP: settings (إعدادات الشحن وغيرها)
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    //GROUP: coupons (أكواد الخصم)
+    match /coupons/{couponId} {
+      // الزائر يستطيع قراءة كود واحد فقط للتحقق منه (get)، والأدمن يستطيع عرض القائمة
+      allow get: if true;
+      allow list: if request.auth != null;
+
+      allow create, delete: if request.auth != null;
+
+      // الزائر يزيد عداد الاستخدام مرة واحدة فقط عند إتمام الطلب
+      allow update: if request.auth != null
+        || (
+          resource.data.active == true
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedCount'])
+          && request.resource.data.usedCount == resource.data.usedCount + 1
+        );
+    }
+
+    //GROUP: expenses (المصروفات التشغيلية) — للأدمن فقط
+    match /expenses/{expenseId} {
+      allow read, write: if request.auth != null;
+    }
+
+    //GROUP: costs (أسعار التكلفة السرية) — للأدمن فقط
+    match /costs/{costId} {
+      allow read, write: if request.auth != null;
+    }
   }
 }
