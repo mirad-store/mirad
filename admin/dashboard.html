@@ -155,6 +155,40 @@
         .checkbox-group input { width: auto; }
         .form-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
+        /* ===== محرر الأوزان / الأحجام ===== */
+        .weights-editor {
+            background: #fff; border: 1px solid var(--line); border-radius: 12px;
+            padding: 12px 14px;
+        }
+        .weights-editor-head {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 10px; flex-wrap: wrap; margin-bottom: 6px;
+        }
+        .weights-editor-head label { margin: 0; }
+        .weights-list { display: flex; flex-direction: column; gap: 8px; }
+        .weight-row {
+            display: grid; grid-template-columns: 1.2fr .7fr .7fr .7fr 38px;
+            gap: 8px; align-items: end; background: var(--beige);
+            border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px;
+        }
+        .weight-row .wg { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+        .weight-row .wg label { font-size: 11.5px; color: var(--muted); font-weight: 700; margin: 0; }
+        .weight-row .wg input {
+            width: 100%; padding: 7px 9px; border: 1px solid var(--line);
+            border-radius: 7px; font-family: inherit; background: #fff; color: var(--text);
+        }
+        .weight-remove {
+            width: 34px; height: 34px; border: none; border-radius: 8px;
+            background: #fdecea; color: var(--danger); font-size: 18px;
+            font-weight: 800; cursor: pointer; line-height: 1;
+        }
+        .weight-remove:hover { background: var(--danger); color: #fff; }
+        .weights-empty { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+        @media (max-width: 600px) {
+            .weight-row { grid-template-columns: 1fr 1fr; }
+            .weight-remove { grid-column: 1 / -1; width: 100%; height: 32px; }
+        }
+
         .content-group {
             border: 1px solid var(--line); border-radius: 12px;
             padding: 14px 16px 6px; margin: 0 0 16px; background: var(--beige);
@@ -186,6 +220,10 @@
         }
         .pos-product.out { opacity: .55; }
         .pos-product small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+        .pos-product .pos-weight-select {
+            width: auto; max-width: 100%; margin: 6px 0 0; padding: 4px 7px;
+            font-size: 12px; border-radius: 7px; background: #fff;
+        }
         .pos-cart-list { display: flex; flex-direction: column; gap: 8px; min-height: 60px; }
         .pos-line {
             display: flex; align-items: center; gap: 8px; background: #fff;
@@ -285,6 +323,92 @@
         .admin-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
         .admin-toast.err { background: var(--danger); }
 
+        /* ===== فلترة الإحصائيات بالتاريخ ===== */
+        .date-bar {
+            display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+            background: #fff; border: 1px solid var(--line); border-radius: 12px;
+            padding: 10px 12px; margin: 14px 0 4px;
+            box-shadow: 0 2px 10px rgba(31,77,58,.05);
+        }
+        .date-presets { display: flex; gap: 6px; flex-wrap: wrap; }
+        .date-btn {
+            padding: 7px 13px; border: 1px solid var(--line); border-radius: 8px;
+            background: var(--soft); color: var(--primary); font-family: inherit;
+            font-weight: 700; font-size: 12.5px; cursor: pointer;
+        }
+        .date-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .date-pick { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
+        .date-pick input {
+            padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px;
+            font-family: inherit; background: #fff; color: var(--text);
+        }
+        .stat-card p.negative { color: var(--danger); }
+
+        /* ===== محرر محتويات الباكدج ===== */
+        .bundle-content-row {
+            display: grid; grid-template-columns: 1.5fr 1fr .55fr 38px;
+            gap: 8px; align-items: end; background: var(--beige);
+            border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px;
+        }
+        .bundle-content-row .wg { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+        .bundle-content-row .wg label { font-size: 11.5px; color: var(--muted); font-weight: 700; margin: 0; }
+        .bundle-content-row .wg input {
+            width: 100%; padding: 7px 9px; border: 1px solid var(--line);
+            border-radius: 7px; font-family: inherit; background: #fff; color: var(--text);
+        }
+        .bundle-content-remove {
+            width: 34px; height: 34px; border: none; border-radius: 8px;
+            background: #fdecea; color: var(--danger); font-size: 18px;
+            font-weight: 800; cursor: pointer; line-height: 1;
+        }
+        .bundle-content-remove:hover { background: var(--danger); color: #fff; }
+        @media (max-width: 600px) {
+            .bundle-content-row { grid-template-columns: 1fr 1fr; }
+            .bundle-content-remove { grid-column: 1 / -1; width: 100%; height: 32px; }
+        }
+
+        /* ===== محرر قائمة الهدايا ===== */
+        .gift-row {
+            display: grid; grid-template-columns: 1.5fr .55fr 38px;
+            gap: 8px; align-items: end; background: var(--beige);
+            border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px;
+        }
+        .gift-row .wg { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+        .gift-row .wg label { font-size: 11.5px; color: var(--muted); font-weight: 700; margin: 0; }
+        .gift-row .wg input {
+            width: 100%; padding: 7px 9px; border: 1px solid var(--line);
+            border-radius: 7px; font-family: inherit; background: #fff; color: var(--text);
+        }
+        .gift-remove {
+            width: 34px; height: 34px; border: none; border-radius: 8px;
+            background: #fdecea; color: var(--danger); font-size: 18px;
+            font-weight: 800; cursor: pointer; line-height: 1;
+        }
+        .gift-remove:hover { background: var(--danger); color: #fff; }
+
+        /* ===== أسعار الشحن ===== */
+        .shipping-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+            gap: 9px;
+        }
+        .ship-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            background: var(--beige); border: 1px solid var(--line); border-radius: 10px;
+            padding: 8px 10px;
+        }
+        .ship-row label { font-size: 12.5px; font-weight: 700; color: var(--text); }
+        .ship-row input {
+            width: 92px; padding: 6px 8px; border: 1px solid var(--line);
+            border-radius: 7px; font-family: inherit; background: #fff; color: var(--text);
+            text-align: center;
+        }
+
+        /* ===== أكواد الخصم / المصروفات ===== */
+        .pill-free { background: #d4edda; color: #155724; }
+        .pill-inactive { background: #e2e3e5; color: #383d41; }
+        .money-neg { color: var(--danger); font-weight: 800; }
+        .money-pos { color: var(--success); font-weight: 800; }
+
         @media (max-width: 900px) {
             .pos-grid { grid-template-columns: 1fr; }
             .pos-customer { grid-template-columns: 1fr; }
@@ -319,10 +443,27 @@
             <a class="quick-btn" href="../index.html" target="_blank" rel="noopener">🌐 فتح الموقع</a>
         </div>
 
+        <div class="date-bar">
+            <div class="date-presets">
+                <button type="button" class="date-btn active" data-range="all" onclick="setDateFilter('all', this)">الكل</button>
+                <button type="button" class="date-btn" data-range="today" onclick="setDateFilter('today', this)">اليوم</button>
+                <button type="button" class="date-btn" data-range="7" onclick="setDateFilter('7', this)">آخر 7 أيام</button>
+                <button type="button" class="date-btn" data-range="month" onclick="setDateFilter('month', this)">هذا الشهر</button>
+            </div>
+            <div class="date-pick">
+                <label for="statsDate">اختيار يوم محدد:</label>
+                <input type="date" id="statsDate" min="2026-11-09" onchange="setDateFilter('day')">
+                <button type="button" class="btn btn-sm" onclick="clearDateFilter()">إعادة تعيين</button>
+                <button type="button" class="btn btn-sm" onclick="downloadBackupJSON()">💾 نسخ احتياطي (Backup JSON)</button>
+            </div>
+            <span id="dateFilterLabel" class="count-hint"></span>
+        </div>
+
         <div class="stats-grid">
             <div class="stat-card"><h3>إجمالي الطلبات</h3><p id="statTotalOrders">0</p></div>
             <div class="stat-card"><h3>طلبات جديدة</h3><p id="statNewOrders">0</p></div>
             <div class="stat-card"><h3>إجمالي المبيعات</h3><p id="statTotalSales">0</p></div>
+            <div class="stat-card"><h3>صافي الربح</h3><p id="statNetProfit">0</p></div>
             <div class="stat-card"><h3>نسبة المرتجع</h3><p id="statReturnRate">0%</p></div>
             <div class="stat-card"><h3>منتجات منخفضة</h3><p id="statLowStock">0</p></div>
         </div>
@@ -331,6 +472,11 @@
             <button class="tab-btn active" data-tab="pos" onclick="switchTab('pos', this)">🧾 الكاشير السريع</button>
             <button class="tab-btn" data-tab="orders" onclick="switchTab('orders', this)">📦 الطلبات</button>
             <button class="tab-btn" data-tab="products" onclick="switchTab('products', this)">🌿 المنتجات والمخزون</button>
+            <button class="tab-btn" data-tab="bundles" onclick="switchTab('bundles', this)">🎁 الباكدجات</button>
+            <button class="tab-btn" data-tab="shipping" onclick="switchTab('shipping', this)">🚚 أسعار الشحن</button>
+            <button class="tab-btn" data-tab="coupons" onclick="switchTab('coupons', this)">🎟️ أكواد الخصم</button>
+            <button class="tab-btn" data-tab="customers" onclick="switchTab('customers', this)">👥 العملاء</button>
+            <button class="tab-btn" data-tab="expenses" onclick="switchTab('expenses', this)">💸 المصروفات</button>
             <button class="tab-btn" data-tab="reviews" onclick="switchTab('reviews', this)">💬 التعليقات <span id="pendingReviewsBadge" class="badge" hidden></span></button>
             <button class="tab-btn" data-tab="messages" onclick="switchTab('messages', this)">✉️ الرسائل <span id="unreadMessagesBadge" class="badge" hidden></span></button>
             <button class="tab-btn" data-tab="content" onclick="switchTab('content', this)">✏️ نصوص الموقع</button>
@@ -342,6 +488,8 @@
             <p class="hint">أنشئ طلبًا يدويًا أو لعملاء المحل. يتم خصم الكميات من المخزون داخل Transaction آمنة عند تأكيد الطلب.</p>
             <div class="pos-grid">
                 <div class="pos-panel">
+                    <h3>الباكدجات المتاحة</h3>
+                    <div id="posBundleList" class="pos-list" style="max-height:230px;margin-bottom:14px"></div>
                     <h3>المنتجات المتاحة</h3>
                     <input id="posSearch" type="search" placeholder="ابحث باسم المنتج..." oninput="renderPosProducts()">
                     <div id="posProductList" class="pos-list"></div>
@@ -351,9 +499,16 @@
                     <div id="posCart" class="pos-cart-list"></div>
                     <div class="pos-totals">
                         <div><span>المجموع</span><b id="posSubtotal">0 ج.م</b></div>
+                        <div><span>كود الخصم</span>
+                            <div style="display:flex;gap:6px;align-items:center">
+                                <input id="posCouponCode" type="text" placeholder="كود الخصم" style="width:120px">
+                                <button type="button" class="btn btn-sm" onclick="applyPosCoupon()">تطبيق</button>
+                            </div>
+                        </div>
                         <div><span>خصم</span><input id="posDiscount" type="number" min="0" value="0" oninput="renderPosTotals()"></div>
                         <div><span>شحن</span><input id="posShipping" type="number" min="0" value="0" oninput="renderPosTotals()"></div>
                         <div class="pos-grand"><span>الإجمالي</span><b id="posTotal">0 ج.م</b></div>
+                        <small id="posCouponMsg" class="hint" style="display:block;margin-top:6px"></small>
                     </div>
                     <h3>بيانات العميل</h3>
                     <div class="pos-customer">
@@ -384,11 +539,15 @@
                 <select id="orderFilter" onchange="renderOrders()">
                     <option value="الكل">الكل</option>
                     <option value="جديد">جديد</option>
-                    <option value="تم التأكيد">تم التأكيد</option>
-                    <option value="قيد الشحن">قيد الشحن</option>
+                    <option value="قيد التجهيز">قيد التجهيز</option>
+                    <option value="تم الشحن">تم الشحن</option>
                     <option value="تم التسليم">تم التسليم</option>
+                    <option value="ملغي">ملغي</option>
                     <option value="مرتجع">مرتجع</option>
+                    <option value="ready_to_ship">الطلبات الجاهزة للشحن (قيد التجهيز)</option>
                 </select>
+                <button type="button" class="btn btn-approve btn-sm" onclick="exportOrdersCSV()">⬇️ تصدير Excel / CSV</button>
+                <button type="button" class="btn btn-sm" onclick="printReadyShippingLabels()">🖨️ طباعة بوليصات الجاهزة للشحن</button>
                 <span id="ordersCount" class="count-hint"></span>
             </div>
             <div class="table-wrap">
@@ -401,6 +560,7 @@
                             <th>الأصناف</th>
                             <th>الإجمالي</th>
                             <th>الحالة</th>
+                            <th>ملاحظات داخلية</th>
                             <th>إجراءات</th>
                         </tr>
                     </thead>
@@ -417,8 +577,9 @@
             <form id="productForm" class="grid-form">
                 <input type="hidden" id="pEditId">
                 <div class="form-group"><label>اسم المنتج *</label><input id="pName" type="text" required></div>
-                <div class="form-group"><label>السعر *</label><input id="pPrice" type="number" min="0" step="0.5" required></div>
+                <div class="form-group"><label>السعر الأساسي *</label><input id="pPrice" type="number" min="0" step="0.5" required></div>
                 <div class="form-group"><label>السعر قبل الخصم</label><input id="pOldPrice" type="number" min="0" step="0.5"></div>
+                <div class="form-group"><label>سعر التكلفة (Cost Price) — سري</label><input id="pCost" type="number" min="0" step="0.5" placeholder="لا يظهر للعميل نهائيًا"></div>
                 <div class="form-group"><label>المخزون *</label><input id="pStock" type="number" min="0" required></div>
                 <div class="form-group"><label>رابط الصورة *</label><input id="pImage" type="text" placeholder="images/example.jpg" required></div>
                 <div class="form-group"><label>القسم</label>
@@ -430,7 +591,26 @@
                 <div class="form-group"><label>شارة (اختياري)</label><input id="pBadge" type="text" placeholder="الأكثر مبيعاً"></div>
                 <div class="form-group checkbox-group"><label><input type="checkbox" id="pFeatured"> منتج مميز (يظهر في الرئيسية)</label></div>
                 <div class="form-group checkbox-group"><label><input type="checkbox" id="pAvailable" checked> متاح للبيع (يظهر في الموقع)</label></div>
+                <div class="form-group checkbox-group"><label><input type="checkbox" id="pGiftPercentEnabled"> هدية / مكافأة بنسبة مئوية (%)</label></div>
+                <div class="form-group"><label>قيمة النسبة %</label><input id="pGiftPercent" type="number" min="0" step="0.5" value="10"></div>
+                <div class="form-group"><label>ملاحظة الهدية (اختياري)</label><input id="pGiftPercentNote" type="text" placeholder="هدية بنسبة X% من قيمة المنتج"></div>
                 <div class="form-group full"><label>الوصف</label><textarea id="pDesc" rows="3" placeholder="وصف المنتج..."></textarea></div>
+
+                <div class="form-group full">
+                    <div class="weights-editor">
+                        <div class="weights-editor-head">
+                            <label>الأوزان والأسعار المتاحة (اختياري)</label>
+                            <button type="button" class="btn btn-sm" onclick="addWeightRow()">+ إضافة وزن</button>
+                        </div>
+                        <p class="hint" style="margin:0 0 10px">
+                            لو أضفت أوزان، هيظهر للعميل اختيار الوزن في صفحة المنتج ويتغير السعر تلقائيًا.
+                            لو ما أضفتش أوزان، هيشتغل المنتج بالسعر الأساسي كالمعتاد.
+                        </p>
+                        <div id="weightsList" class="weights-list"></div>
+                        <p id="weightsEmpty" class="weights-empty">لا توجد أوزان مضافة — سيُستخدم السعر الأساسي.</p>
+                    </div>
+                </div>
+
                 <div class="form-actions full">
                     <button type="submit" class="btn btn-add" id="productSubmit">إضافة المنتج</button>
                     <button type="button" class="btn" id="productCancel" hidden onclick="resetProductForm()">إلغاء التعديل</button>
@@ -459,6 +639,7 @@
                         <tr>
                             <th>المنتج</th>
                             <th>السعر</th>
+                            <th>التكلفة</th>
                             <th>المخزون</th>
                             <th>القسم</th>
                             <th>مميز</th>
@@ -467,6 +648,226 @@
                         </tr>
                     </thead>
                     <tbody id="productsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== الباكدجات / العروض المجمعة ===== -->
+        <div id="bundlesSection" class="content-section">
+            <h3 class="section-title">🎁 الباكدجات والعروض المجمعة</h3>
+            <p class="hint">أنشئ باكدجات متكاملة وحدد محتوياتها وأوزانها، مع خيار شحن مجاني لكل باكدج. الباكدجات الموقوفة لا تظهر في المتجر.</p>
+
+            <div class="filter-row">
+                <button type="button" class="btn" onclick="seedDefaultBundles()">⬇️ تحميل الباكدجات الافتراضية (6)</button>
+                <span id="bundlesCount" class="count-hint"></span>
+            </div>
+
+            <form id="bundleForm" class="grid-form">
+                <input type="hidden" id="bEditId">
+                <div class="form-group"><label>اسم الباكدج *</label><input id="bName" type="text" required></div>
+                <div class="form-group"><label>السعر *</label><input id="bPrice" type="number" min="0" step="0.5" required></div>
+                <div class="form-group"><label>السعر قبل الخصم</label><input id="bOldPrice" type="number" min="0" step="0.5"></div>
+                <div class="form-group"><label>سعر التكلفة (Cost Price) — سري</label><input id="bCost" type="number" min="0" step="0.5" placeholder="لا يظهر للعميل نهائيًا"></div>
+                <div class="form-group"><label>الكمية / المخزون *</label><input id="bStock" type="number" min="0" step="1" value="0" required></div>
+                <div class="form-group"><label>صورة الباكدج *</label><input id="bImage" type="text" placeholder="images/example.jpg" required></div>
+                <div class="form-group checkbox-group"><label><input type="checkbox" id="bFreeShipping"> شحن مجاني لهذا الباكدج</label></div>
+                <div class="form-group checkbox-group"><label><input type="checkbox" id="bHasGift"> 🎁 هدية من اختيار العميل (قائمة الهدايا)</label></div>
+                <div class="form-group checkbox-group"><label><input type="checkbox" id="bGiftPercentEnabled"> هدية / مكافأة بنسبة مئوية (%)</label></div>
+                <div class="form-group"><label>قيمة النسبة %</label><input id="bGiftPercent" type="number" min="0" step="0.5" value="10"></div>
+                <div class="form-group"><label>ملاحظة الهدية (اختياري)</label><input id="bGiftPercentNote" type="text" placeholder="هدية بنسبة X% من قيمة الباكدج"></div>
+                <div class="form-group checkbox-group"><label><input type="checkbox" id="bActive" checked> مفعّل ويظهر في المتجر</label></div>
+                <div class="form-group full"><label>الوصف / المرفقات</label><textarea id="bDesc" rows="4" placeholder="وصف الباكدج والمرفقات..."></textarea></div>
+
+                <div class="form-group full">
+                    <div class="weights-editor">
+                        <div class="weights-editor-head">
+                            <label>محتويات الباكدج (المنتج + الوزن + الكمية)</label>
+                            <button type="button" class="btn btn-sm" onclick="addBundleContentRow()">+ إضافة محتوى</button>
+                        </div>
+                        <p class="hint" style="margin:0 0 10px">مثال: سدر — 200 جم — 1. تظهر هذه المحتويات للعميل داخل كارت الباكدج وفي السلة.</p>
+                        <div id="bundleContentsList" class="weights-list"></div>
+                        <p id="bundleContentsEmpty" class="weights-empty">لا توجد محتويات مضافة بعد.</p>
+                    </div>
+                </div>
+
+                <div class="form-group full">
+                    <div class="weights-editor">
+                        <div class="weights-editor-head">
+                            <label>قائمة الهدايا (المنتج + الكمية) — تُظهر عند تفعيل «هدية من اختيار العميل»</label>
+                            <button type="button" class="btn btn-sm" onclick="addGiftRow()">+ إضافة هدية</button>
+                        </div>
+                        <p class="hint" style="margin:0 0 10px">عند تفعيل خيار الهدية، يطلب المتجر من العميل اختيار هدية من هذه القائمة قبل إضافة الباكدج للسلة.</p>
+                        <div id="giftsList" class="weights-list"></div>
+                        <p id="giftsEmpty" class="weights-empty">لا توجد هدايا مضافة.</p>
+                    </div>
+                </div>
+
+                <div class="form-actions full">
+                    <button type="submit" class="btn btn-add" id="bundleSubmit">إضافة الباكدج</button>
+                    <button type="button" class="btn" id="bundleCancel" hidden onclick="resetBundleForm()">إلغاء التعديل</button>
+                </div>
+            </form>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الباكدج</th>
+                            <th>السعر</th>
+                            <th>المحتويات</th>
+                            <th>المخزون</th>
+                            <th>شحن مجاني</th>
+                            <th>الهدية</th>
+                            <th>الحالة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bundlesTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== أسعار الشحن ===== -->
+        <div id="shippingSection" class="content-section">
+            <h3 class="section-title">🚚 أسعار الشحن بالمحافظات</h3>
+            <p class="hint">عدّل سعر الشحن لكل محافظة، وحدد حد الشحن المجاني. القيم دي هي اللي هتظهر في صفحة إتمام الطلب، ومعاها fallback للقيم الافتراضية في الكود.</p>
+
+            <form id="shippingForm">
+                <div class="grid-form" style="margin-bottom:14px">
+                    <div class="form-group"><label>سعر الشحن الاحتياطي (ج.م)</label><input id="shipFallback" type="number" min="0" step="1" value="100"></div>
+                    <div class="form-group"><label>حد الشحن المجاني (ج.م)</label><input id="shipFreeOver" type="number" min="0" step="1" value="1000"></div>
+                    <div class="form-group checkbox-group"><label><input type="checkbox" id="shipFreeEnabled" checked> تفعيل الشحن المجاني عند تجاوز الحد</label></div>
+                </div>
+
+                <div id="shippingRows" class="shipping-grid"></div>
+
+                <div class="form-actions" style="margin-top:16px">
+                    <button type="submit" class="btn btn-add">حفظ أسعار الشحن</button>
+                    <button type="button" class="btn" onclick="resetShippingDefaults()">استعادة القيم الافتراضية</button>
+                    <span id="shippingMsg" class="hint"></span>
+                </div>
+            </form>
+        </div>
+
+        <!-- ===== أكواد الخصم ===== -->
+        <div id="couponsSection" class="content-section">
+            <h3 class="section-title">🎟️ أكواد الخصم</h3>
+            <p class="hint">أنشئ أكواد خصم بنسبة أو مبلغ ثابت، وحدد عدد الاستخدامات وتاريخ الانتهاء. يمكنك أيضاً منح شحن مجاني مع الكود.</p>
+
+            <form id="couponForm" class="grid-form">
+                <input type="hidden" id="cEditId">
+                <div class="form-group"><label>اسم الكود *</label><input id="cCode" type="text" placeholder="MIRAD3112" required></div>
+                <div class="form-group"><label>نوع الخصم *</label>
+                    <select id="cType">
+                        <option value="percent">نسبة مئوية %</option>
+                        <option value="fixed">مبلغ ثابت ج.م</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>قيمة الخصم *</label><input id="cValue" type="number" min="0" step="0.5" value="0" required></div>
+                <div class="form-group"><label>الحد الأقصى للاستخدام (0 = غير محدود)</label><input id="cMaxUses" type="number" min="0" step="1" value="0"></div>
+                <div class="form-group"><label>تاريخ الانتهاء (اختياري)</label><input id="cExpiresAt" type="date"></div>
+                <div class="form-group"><label>عدد الاستخدامات الفعلي</label><input id="cUsedCount" type="number" disabled value="0"></div>
+                <div class="form-group checkbox-group"><label><input type="checkbox" id="cActive" checked> الكود مفعّل</label></div>
+                <div class="form-group checkbox-group"><label><input type="checkbox" id="cFreeShipping"> شحن مجاني مع هذا الكود</label></div>
+                <div class="form-actions full">
+                    <button type="submit" class="btn btn-add" id="couponSubmit">إضافة الكود</button>
+                    <button type="button" class="btn" id="couponCancel" hidden onclick="resetCouponForm()">إلغاء التعديل</button>
+                </div>
+            </form>
+
+            <div class="filter-row">
+                <button type="button" class="btn" onclick="seedDefaultCoupon()">⬇️ إضافة الكود الافتراضي mirad3112</button>
+                <span id="couponsCount" class="count-hint"></span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الكود</th>
+                            <th>الخصم</th>
+                            <th>الاستخدام</th>
+                            <th>الانتهاء</th>
+                            <th>شحن مجاني</th>
+                            <th>الحالة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="couponsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== العملاء ===== -->
+        <div id="customersSection" class="content-section">
+            <h3 class="section-title">👥 العملاء</h3>
+            <p class="hint">يتم تجميع العملاء تلقائياً من الطلبات المسجلة. العملاء المتكررون لهم أكثر من طلب واحد.</p>
+            <div class="filter-row">
+                <input id="customerSearch" class="search-input" type="search" placeholder="بحث بالاسم أو رقم الموبايل..." oninput="renderCustomers()">
+                <span id="customersCount" class="count-hint"></span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>العميل</th>
+                            <th>الموبايل</th>
+                            <th>المحافظة</th>
+                            <th>عدد الطلبات</th>
+                            <th>إجمالي المدفوع</th>
+                            <th>آخر طلب</th>
+                            <th>النوع</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== المصروفات ===== -->
+        <div id="expensesSection" class="content-section">
+            <h3 class="section-title">💸 المصروفات التشغيلية</h3>
+            <p class="hint">سجّل مصروفات الإعلانات والعلب والاستيكرات والتغليف وأي مصروف آخر. تُخصم من صافي الربح في الفترة المحددة.</p>
+
+            <form id="expenseForm" class="grid-form">
+                <input type="hidden" id="eEditId">
+                <div class="form-group"><label>عنوان المصروف *</label>
+                    <input id="eTitle" type="text" list="expenseTitles" placeholder="إعلانات / علب / استيكرات / تغليف / أخرى" required>
+                    <datalist id="expenseTitles">
+                        <option value="إعلانات"></option>
+                        <option value="علب"></option>
+                        <option value="استيكرات"></option>
+                        <option value="تغليف"></option>
+                        <option value="أخرى"></option>
+                    </datalist>
+                </div>
+                <div class="form-group"><label>المبلغ (ج.م) *</label><input id="eAmount" type="number" min="0" step="0.5" required></div>
+                <div class="form-group"><label>التاريخ *</label><input id="eDate" type="date" required></div>
+                <div class="form-group full"><label>ملاحظات</label><input id="eNotes" type="text" placeholder="ملاحظات إضافية..."></div>
+                <div class="form-actions full">
+                    <button type="submit" class="btn btn-add" id="expenseSubmit">إضافة المصروف</button>
+                    <button type="button" class="btn" id="expenseCancel" hidden onclick="resetExpenseForm()">إلغاء التعديل</button>
+                </div>
+            </form>
+
+            <div class="filter-row">
+                <span id="expensesCount" class="count-hint"></span>
+                <span id="expensesTotal" class="count-hint"></span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>التاريخ</th>
+                            <th>المصروف</th>
+                            <th>المبلغ</th>
+                            <th>ملاحظات</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expensesTableBody"></tbody>
                 </table>
             </div>
         </div>
@@ -540,9 +941,10 @@
             <input type="hidden" id="qmId">
             <div class="form-group"><label for="qmName">اسم المنتج</label><input id="qmName" type="text"></div>
             <div class="quick-grid">
-                <div class="form-group"><label for="qmPrice">السعر (ج.م)</label><input id="qmPrice" type="number" min="0" step="0.5"></div>
+                <div class="form-group"><label for="qmPrice">السعر الأساسي (ج.م)</label><input id="qmPrice" type="number" min="0" step="0.5"></div>
                 <div class="form-group"><label for="qmStock">الكمية المتاحة</label><input id="qmStock" type="number" min="0"></div>
             </div>
+            <p id="qmWeightsHint" class="hint" hidden></p>
             <div class="form-group">
                 <label for="qmCat">القسم</label>
                 <select id="qmCat">
@@ -593,7 +995,7 @@
         import {
             collection, onSnapshot, query, orderBy, doc, getDoc, getDocs,
             addDoc, updateDoc, deleteDoc, serverTimestamp, runTransaction,
-            writeBatch
+            writeBatch, setDoc
         } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
         import { SITE_CONTENT_GROUPS } from '../js/site-content-config.js';
 
@@ -612,6 +1014,189 @@
             if (!ts) return '';
             const d = ts.toDate ? ts.toDate() : new Date(ts);
             return isNaN(d.getTime()) ? '' : d.toLocaleString('ar-EG');
+        }
+
+        /* ================= أدوات التاريخ والفلترة ================= */
+        function pad2(n) { return String(n).padStart(2, '0'); }
+
+        function dateKey(d) {
+            if (!d) return '';
+            return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+        }
+
+        function todayKey() { return dateKey(new Date()); }
+
+        function parseDateValue(value) {
+            if (!value) return null;
+            if (value instanceof Date) return isNaN(value.getTime()) ? null : value;
+            if (typeof value.toDate === 'function') {
+                const d = value.toDate();
+                return isNaN(d.getTime()) ? null : d;
+            }
+            if (typeof value.seconds === 'number') return new Date(value.seconds * 1000);
+            const str = String(value).trim();
+            // تاريخ فقط YYYY-MM-DD -> منتصف الليل محلياً
+            if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+                const [y, m, d] = str.split('-').map(Number);
+                return new Date(y, m - 1, d);
+            }
+            const d = new Date(str);
+            return isNaN(d.getTime()) ? null : d;
+        }
+
+        function orderDate(order) {
+            if (!order) return null;
+            return parseDateValue(order.createdAt)
+                || parseDateValue(order.dateISO)
+                || parseDateValue(order.date);
+        }
+
+        function expenseDate(expense) {
+            if (!expense) return null;
+            return parseDateValue(expense.date) || parseDateValue(expense.createdAt);
+        }
+
+        let dateFilter = { mode: 'all', date: '' };
+
+        function updateDateFilterLabel() {
+            const el = $('dateFilterLabel');
+            if (!el) return;
+            if (dateFilter.mode === 'all') el.textContent = 'كل الفترات';
+            else if (dateFilter.mode === 'today') el.textContent = 'اليوم: ' + new Date().toLocaleDateString('ar-EG');
+            else if (dateFilter.mode === 'day') {
+                const d = parseDateValue(dateFilter.date);
+                el.textContent = d ? 'اليوم المحدد: ' + d.toLocaleDateString('ar-EG') : 'يوم محدد';
+            }
+            else if (dateFilter.mode === '7') el.textContent = 'آخر 7 أيام';
+            else if (dateFilter.mode === 'month') el.textContent = 'هذا الشهر';
+        }
+
+        function inDateFilter(d) {
+            if (!d) return dateFilter.mode === 'all';
+            if (dateFilter.mode === 'all') return true;
+            const key = dateKey(d);
+            if (dateFilter.mode === 'today' || dateFilter.mode === 'day') return key === dateFilter.date;
+            if (dateFilter.mode === '7') {
+                const start = new Date();
+                start.setHours(0, 0, 0, 0);
+                start.setDate(start.getDate() - 6);
+                return d >= start;
+            }
+            if (dateFilter.mode === 'month') {
+                const now = new Date();
+                return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+            }
+            return true;
+        }
+
+        window.setDateFilter = (mode, btn) => {
+            if (mode === 'day') {
+                const value = $('statsDate') ? $('statsDate').value : '';
+                if (!value) { showToast('اختر تاريخاً أولاً', true); return; }
+                dateFilter = { mode: 'day', date: value };
+                document.querySelectorAll('.date-btn').forEach(b => b.classList.remove('active'));
+            } else if (mode === 'all') {
+                dateFilter = { mode: 'all', date: '' };
+                if ($('statsDate')) $('statsDate').value = '';
+                document.querySelectorAll('.date-btn').forEach(b => b.classList.remove('active'));
+                if (btn) btn.classList.add('active');
+            } else {
+                dateFilter = { mode, date: mode === 'today' ? todayKey() : '' };
+                if ($('statsDate')) $('statsDate').value = '';
+                document.querySelectorAll('.date-btn').forEach(b => b.classList.remove('active'));
+                if (btn) btn.classList.add('active');
+            }
+            updateDateFilterLabel();
+            renderStats();
+            renderOrders();
+            if (typeof renderExpensesAdmin === 'function') renderExpensesAdmin();
+        };
+
+        window.clearDateFilter = () => {
+            dateFilter = { mode: 'all', date: '' };
+            if ($('statsDate')) $('statsDate').value = '';
+            document.querySelectorAll('.date-btn').forEach(b => b.classList.remove('active'));
+            const allBtn = document.querySelector('.date-btn[data-range="all"]');
+            if (allBtn) allBtn.classList.add('active');
+            updateDateFilterLabel();
+            renderStats();
+            renderOrders();
+            if (typeof renderExpensesAdmin === 'function') renderExpensesAdmin();
+        };
+
+        function filteredOrdersByDate() {
+            return ordersCache.filter(o => inDateFilter(orderDate(o)));
+        }
+
+        function filteredExpensesByDate() {
+            return expensesCache.filter(e => inDateFilter(expenseDate(e)));
+        }
+
+        /* ================= التكلفة والأرباح ================= */
+        let costsCache = {};
+
+        function costFor(kind, id) {
+            if (!id) return 0;
+            const key = (kind === 'bundle' ? 'b_' : 'p_') + id;
+            const entry = costsCache[key];
+            return entry ? Math.max(0, Number(entry.cost) || 0) : 0;
+        }
+
+        function itemCost(item) {
+            if (!item) return 0;
+            if (item.type === 'bundle' || item.bundleId) {
+                return costFor('bundle', item.bundleId || String(item.id || '').replace(/^bundle:/, ''));
+            }
+            return costFor('product', item.id);
+        }
+
+        function orderCost(order) {
+            return (order && Array.isArray(order.items) ? order.items : [])
+                .reduce((sum, item) => sum + itemCost(item) * (Number(item.qty) || 0), 0);
+        }
+
+        function orderSubtotal(order) {
+            if (!order) return 0;
+            if (order.subtotal != null) return Number(order.subtotal) || 0;
+            return (order.items || []).reduce(
+                (sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 0), 0
+            );
+        }
+
+        function orderDiscount(order) {
+            return order && order.discount != null ? Math.max(0, Number(order.discount) || 0) : 0;
+        }
+
+        function orderShipping(order) {
+            if (!order) return 0;
+            if (order.shipping != null) return Math.max(0, Number(order.shipping) || 0);
+            const subtotal = orderSubtotal(order);
+            const total = Number(order.total) || 0;
+            return total >= subtotal ? total - subtotal + orderDiscount(order) : 0;
+        }
+
+        function normalizeOrderStatus(status) {
+            const s = String(status || '').trim();
+            if (s === 'تم التأكيد') return 'قيد التجهيز';
+            if (s === 'قيد الشحن') return 'تم الشحن';
+            if (s === 'ملغى') return 'ملغي';
+            if (['جديد', 'قيد التجهيز', 'تم الشحن', 'تم التسليم', 'ملغي', 'مرتجع'].includes(s)) return s;
+            return s || 'جديد';
+        }
+
+        function isExcludedOrderStatus(status) {
+            const s = normalizeOrderStatus(status);
+            return s === 'مرتجع' || s === 'ملغي';
+        }
+
+        function couponExpired(c) {
+            if (!c || !c.expiresAt) return false;
+            const end = new Date(c.expiresAt + 'T23:59:59');
+            return !isNaN(end.getTime()) && end.getTime() < Date.now();
+        }
+
+        function orderProfit(order) {
+            return (Number(order.total) || 0) - orderCost(order);
         }
 
         function catLabel(cat) {
@@ -639,6 +1224,304 @@
             if (!src) return '';
             if (/^https?:\/\//i.test(src)) return src;
             return src.replace(/^\.\.?\//, '');
+        }
+
+        /* ================= إعدادات وبيانات افتراضية ================= */
+        const GOVERNORATES = [
+            "القليوبية", "القاهرة", "الجيزة", "الإسكندرية",
+            "الشرقية", "الدقهلية", "الغربية", "المنوفية", "البحيرة", "كفر الشيخ",
+            "دمياط", "بورسعيد", "الإسماعيلية", "السويس", "الفيوم", "بنى سويف",
+            "المنيا", "أسيوط", "سوهاج", "قنا", "الأقصر", "الأسوان",
+            "البحر الأحمر", "مطروح", "شمال سيناء", "جنوب سيناء", "الوادي الجديد"
+        ];
+
+        const SITE_START_DATE = '2026-11-09';
+        const DEFAULT_SHIPPING_FALLBACK = 100;
+        const DEFAULT_FREE_OVER = 1000;
+        const COUPON_CODE_DEFAULT = 'mirad3112';
+
+        const DEFAULT_BUNDLES = [
+            {
+                seedId: 'bundle-luxury-4',
+                sortOrder: 1,
+                name: 'باكدج الفخامة (4 منتجات)',
+                desc: 'روتين متكامل يجمع بين التغذية والعناية بالشعر. مع كل منتج كارت طريقة الاستخدام بالتفصيل + كارت متابعة ونصائح + كارت خصم 10% على الطلب القادم + هدية من اختيارك.',
+                price: 1130,
+                oldPrice: null,
+                stock: 50,
+                image: 'images/sidr.jpg',
+                freeShipping: true,
+                hasGiftChoice: true,
+                gifts: [
+                    { name: 'عشبة السدر', qty: 1 }
+                ],
+                active: true,
+                contents: [
+                    { name: 'سدر', weight: '200 جم', qty: 1 },
+                    { name: 'حناء', weight: '200 جم', qty: 1 },
+                    { name: 'مشاط بني', weight: '200 جم', qty: 1 },
+                    { name: 'تاج الأعشاب', weight: '100 جم', qty: 1 }
+                ]
+            },
+            {
+                seedId: 'bundle-luxury-6',
+                sortOrder: 2,
+                name: 'باكدج الفخامة (6 منتجات)',
+                desc: 'روتين متكامل لشعرك يجمع بين التغذية والعناية في باكدج واحدة. مع كل منتج كارت طريقة الاستخدام بالتفصيل + كارت متابعة ونصائح + كارت خصم 10% على الطلب القادم.',
+                price: 1340,
+                oldPrice: null,
+                stock: 50,
+                image: 'images/henna.jpg',
+                freeShipping: true,
+                hasGiftChoice: false,
+                gifts: [],
+                active: true,
+                contents: [
+                    { name: 'سدر', weight: '200 جم', qty: 1 },
+                    { name: 'حناء', weight: '200 جم', qty: 1 },
+                    { name: 'مشاط بني', weight: '200 جم', qty: 1 },
+                    { name: 'تاج الأعشاب', weight: '100 جم', qty: 1 },
+                    { name: 'زيت وهيبة', weight: '30 مل', qty: 1 },
+                    { name: 'جذور', weight: '10 جم', qty: 1 }
+                ]
+            },
+            {
+                seedId: 'bundle-dalal-7',
+                sortOrder: 3,
+                name: 'باكدج الدلال (7 منتجات)',
+                desc: 'اختيار مثالي لأول خطوة في روتين العناية الطبيعي من الجذور للأطراف. مع كل منتج كارت طريقة الاستخدام بالتفصيل + كارت متابعة ونصائح.',
+                price: 1170,
+                oldPrice: null,
+                stock: 50,
+                image: 'images/mashat-brown.jpg',
+                freeShipping: false,
+                hasGiftChoice: false,
+                gifts: [],
+                active: true,
+                contents: [
+                    { name: 'سدر', weight: '125 جم', qty: 1 },
+                    { name: 'حناء', weight: '125 جم', qty: 1 },
+                    { name: 'مشاط بني', weight: '125 جم', qty: 1 },
+                    { name: 'تاج الأعشاب', weight: '100 جم', qty: 1 },
+                    { name: 'زيت وهيبة', weight: '30 مل', qty: 1 },
+                    { name: 'جذور', weight: '10 جم', qty: 1 },
+                    { name: 'مشاط أخضر', weight: '125 جم', qty: 1 }
+                ]
+            },
+            {
+                seedId: 'bundle-dalal-4',
+                sortOrder: 4,
+                name: 'باكدج الدلال (4 منتجات)',
+                desc: 'اختيار مثالي لأول خطوة في روتين العناية الطبيعي من الجذور للأطراف. مع كل منتج كارت طريقة الاستخدام بالتفصيل + كارت متابعة ونصائح.',
+                price: 770,
+                oldPrice: null,
+                stock: 50,
+                image: 'images/sidr.jpg',
+                freeShipping: false,
+                hasGiftChoice: false,
+                gifts: [],
+                active: true,
+                contents: [
+                    { name: 'سدر', weight: '125 جم', qty: 1 },
+                    { name: 'حناء', weight: '125 جم', qty: 1 },
+                    { name: 'مشاط بني', weight: '125 جم', qty: 1 },
+                    { name: 'تاج الأعشاب', weight: '100 جم', qty: 1 }
+                ]
+            },
+            {
+                seedId: 'bundle-queen',
+                sortOrder: 5,
+                name: 'باكدج الملكة',
+                desc: 'روتين كامل وكميات أكبر لفترة أطول من العناية بالشعر. مع كل منتج كارت طريقة الاستخدام + كارت متابعة ونصائح + كارت خصم 10% على الطلب القادم + هدية من اختيارك. (الكمية محدودة جدًا، آخر دفعات باللوجو القديم).',
+                price: 1665,
+                oldPrice: null,
+                stock: 10,
+                image: 'images/henna.jpg',
+                freeShipping: true,
+                hasGiftChoice: true,
+                gifts: [
+                    { name: 'الحناء الأسواني', qty: 1 }
+                ],
+                active: true,
+                contents: [
+                    { name: 'سدر', weight: '300 جم', qty: 1 },
+                    { name: 'حناء', weight: '300 جم', qty: 1 },
+                    { name: 'مشاط بني', weight: '300 جم', qty: 1 },
+                    { name: 'تاج الأعشاب', weight: '200 جم', qty: 1 }
+                ]
+            },
+            {
+                seedId: 'bundle-nino',
+                sortOrder: 6,
+                name: 'باكدج نينو',
+                desc: 'تجربة متكاملة للشعر الطبيعي بدون شراء كميات كبيرة، مناسب للشعر المجهد أو الخفيف والباحثات عن روتين عشبي متكامل. مع كارت طريقة الاستخدام والتفاصيل + نصائح للعناية بالشعر. (الكمية محدودة جدًا).',
+                price: 635,
+                oldPrice: null,
+                stock: 15,
+                image: 'images/mashat-green.jpg',
+                freeShipping: false,
+                hasGiftChoice: false,
+                gifts: [],
+                active: true,
+                contents: [
+                    { name: 'سدر', weight: '65 جم', qty: 1 },
+                    { name: 'حنة', weight: '65 جم', qty: 1 },
+                    { name: 'مشاط بني', weight: '65 جم', qty: 1 },
+                    { name: 'مشاط أخضر', weight: '65 جم', qty: 1 },
+                    { name: 'جذور', weight: '10 جم', qty: 1 },
+                    { name: 'زيت وهيبة', weight: '30 مل', qty: 1 },
+                    { name: 'تاج أعشاب', weight: '50 جم', qty: 1 }
+                ]
+            }
+        ];
+
+        const DEFAULT_COUPON = {
+            code: COUPON_CODE_DEFAULT,
+            type: 'percent',
+            value: 10,
+            maxUses: 0,
+            usedCount: 0,
+            expiresAt: null,
+            active: true,
+            freeShipping: false
+        };
+
+        /* ================= الأوزان / الأحجام ================= */
+        function normalizeWeight(weight) {
+            if (!weight || typeof weight !== 'object') return null;
+            const label = String(weight.label ?? weight.size ?? '').trim();
+            const priceRaw = weight.price;
+            const price = Number(priceRaw);
+            if (!label || priceRaw === '' || priceRaw == null || !Number.isFinite(price) || price < 0) return null;
+
+            const oldRaw = weight.oldPrice;
+            const oldPrice = oldRaw === '' || oldRaw == null ? null : Number(oldRaw);
+            const stockRaw = weight.stock;
+            const stock = stockRaw === '' || stockRaw == null ? null : Number(stockRaw);
+            return {
+                label,
+                price,
+                oldPrice: Number.isFinite(oldPrice) && oldPrice >= 0 ? oldPrice : null,
+                stock: Number.isFinite(stock) && stock >= 0 ? Math.floor(stock) : null
+            };
+        }
+
+        function productWeights(p) {
+            if (!p) return [];
+            if (Array.isArray(p.weights)) return p.weights.map(normalizeWeight).filter(Boolean);
+            if (Array.isArray(p.variants)) {
+                return p.variants
+                    .map(v => normalizeWeight({ label: v.size, price: v.price, oldPrice: v.oldPrice }))
+                    .filter(Boolean);
+            }
+            return [];
+        }
+
+        function updateWeightsEmpty() {
+            const list = $('weightsList');
+            const empty = $('weightsEmpty');
+            if (!list || !empty) return;
+            empty.hidden = list.children.length > 0;
+        }
+
+        function addWeightRow(weight) {
+            const list = $('weightsList');
+            if (!list) return;
+            const w = weight || {};
+            const row = document.createElement('div');
+            row.className = 'weight-row';
+            row.innerHTML = `
+                <div class="wg">
+                    <label>اسم الوزن / الحجم</label>
+                    <input type="text" class="w-label" placeholder="مثال: 125 جم" value="${escapeHtml(w.label || '')}">
+                </div>
+                <div class="wg">
+                    <label>السعر (ج.م)</label>
+                    <input type="number" min="0" step="0.5" class="w-price" placeholder="185" value="${w.price != null ? escapeHtml(String(w.price)) : ''}">
+                </div>
+                <div class="wg">
+                    <label>السعر قبل الخصم (اختياري)</label>
+                    <input type="number" min="0" step="0.5" class="w-oldprice" placeholder="اختياري" value="${w.oldPrice != null ? escapeHtml(String(w.oldPrice)) : ''}">
+                </div>
+                <div class="wg">
+                    <label>مخزون الوزن (اختياري)</label>
+                    <input type="number" min="0" step="1" class="w-stock" placeholder="مثال: 10" value="${w.stock != null ? escapeHtml(String(w.stock)) : ''}">
+                </div>
+                <button type="button" class="weight-remove" title="حذف الوزن" onclick="removeWeightRow(this)">×</button>`;
+            list.appendChild(row);
+            updateWeightsEmpty();
+            if (!w.label) {
+                const input = row.querySelector('.w-label');
+                if (input) input.focus();
+            }
+        }
+        window.addWeightRow = addWeightRow;
+
+        window.removeWeightRow = (btn) => {
+            const row = btn ? btn.closest('.weight-row') : null;
+            if (row) row.remove();
+            updateWeightsEmpty();
+        };
+
+        function setWeightsForm(weights) {
+            const list = $('weightsList');
+            if (!list) return;
+            list.innerHTML = '';
+            (weights || []).forEach(w => addWeightRow(w));
+            updateWeightsEmpty();
+        }
+
+        function readWeightsFromForm() {
+            const rows = Array.from(document.querySelectorAll('#weightsList .weight-row'));
+            const weights = [];
+            const seen = new Set();
+
+            for (const row of rows) {
+                const labelEl = row.querySelector('.w-label');
+                const priceEl = row.querySelector('.w-price');
+                const oldEl = row.querySelector('.w-oldprice');
+                const stockEl = row.querySelector('.w-stock');
+                const label = (labelEl ? labelEl.value : '').trim();
+                const priceRaw = (priceEl ? priceEl.value : '').trim();
+                const oldRaw = (oldEl ? oldEl.value : '').trim();
+                const stockRaw = (stockEl ? stockEl.value : '').trim();
+
+                if (!label && !priceRaw && !stockRaw) continue;
+                if (!label || !priceRaw) {
+                    showToast('اكمل اسم الوزن والسعر أو احذف الصف الفاضي', true);
+                    return null;
+                }
+
+                const price = Number(priceRaw);
+                if (!Number.isFinite(price) || price < 0) {
+                    showToast('سعر الوزن غير صحيح: ' + label, true);
+                    return null;
+                }
+
+                const oldPrice = oldRaw === '' ? null : Number(oldRaw);
+                if (oldPrice !== null && (!Number.isFinite(oldPrice) || oldPrice < 0)) {
+                    showToast('السعر قبل الخصم غير صحيح: ' + label, true);
+                    return null;
+                }
+
+                const stock = stockRaw === '' ? null : Number(stockRaw);
+                if (stock !== null && (!Number.isFinite(stock) || stock < 0)) {
+                    showToast('مخزون الوزن غير صحيح: ' + label, true);
+                    return null;
+                }
+
+                const key = label.replace(/\s+/g, ' ').toLowerCase();
+                if (seen.has(key)) {
+                    showToast('لا يمكن تكرار نفس اسم الوزن: ' + label, true);
+                    return null;
+                }
+                seen.add(key);
+                const rowData = { label, price, oldPrice };
+                if (stock !== null) rowData.stock = Math.floor(stock);
+                weights.push(rowData);
+            }
+
+            return weights;
         }
 
         /* ================= تنبيه / نسخ / نوافذ ================= */
@@ -705,8 +1588,13 @@
             started = true;
             listenOrders();
             listenProducts();
+            listenBundles();
+            listenCoupons();
+            listenExpenses();
+            listenCosts();
             listenReviews();
             listenMessages();
+            loadShippingSettings();
             loadSiteContent();
         }
 
@@ -748,10 +1636,27 @@
                     ordersCache = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
                     ordersById = {};
                     ordersCache.forEach(o => { ordersById[o.id] = o; });
+
+                    const dateInput = $('statsDate');
+                    if (dateInput) {
+                        // можно выбирать любой день начиная с даты создания сайта
+                        dateInput.min = SITE_START_DATE;
+                    }
+
                     renderOrders();
+                    renderCustomers();
                 },
                 (err) => console.error('تعذر تحميل الطلبات:', err)
             );
+        }
+
+        function contentsLabel(contents) {
+            return (Array.isArray(contents) ? contents : []).map(c => {
+                const name = String(c.name || '').trim();
+                const weight = String(c.weight || c.size || '').trim();
+                const qty = Number(c.qty) || 1;
+                return [name, weight].filter(Boolean).join(' ') + (qty > 1 ? ` × ${qty}` : '');
+            }).filter(Boolean).join(' + ');
         }
 
         function itemsLabel(order) {
@@ -759,8 +1664,63 @@
             if (!items.length) return '—';
             return items.map(i => {
                 const size = (i.size && i.size !== 'حجم واحد' && i.size !== '—') ? ' (' + i.size + ')' : '';
-                return `${i.name || 'منتج'}${size} × ${i.qty || 0}`;
+                const unit = i.price != null ? ` — ${money(i.price)} للوحدة` : '';
+                const contents = (i.type === 'bundle' && i.contents) ? ` — ${contentsLabel(i.contents)}` : '';
+                const gift = (i.type === 'bundle' && (i.gift || i.selectedGift)) ? ` — هدية: ${i.gift || i.selectedGift}` : '';
+                const pctGift = i.giftPercentEnabled ? ` — هدية ${Number(i.giftPercent) || 0}%${Number(i.giftValue) > 0 ? ' (قيمة ' + money((Number(i.giftValue) || 0) * (i.qty || 0)) + ')' : ''}` : '';
+                return `${i.name || 'منتج'}${size}${contents}${gift}${pctGift} × ${i.qty || 0}${unit}`;
             }).join('، ');
+        }
+
+        function itemPlainLine(item, index) {
+            const size = (item.size && item.size !== 'حجم واحد' && item.size !== '—') ? ' - ' + item.size : '';
+            const contents = (item.type === 'bundle' && item.contents)
+                ? ' - المحتويات: ' + contentsLabel(item.contents)
+                : '';
+            const gift = (item.type === 'bundle' && (item.gift || item.selectedGift)) ? ' - الهدية: ' + (item.gift || item.selectedGift) : '';
+            const pctGift = item.giftPercentEnabled ? ' - هدية ' + (Number(item.giftPercent) || 0) + '%' + (Number(item.giftValue) > 0 ? ' (قيمة ' + money((Number(item.giftValue) || 0) * (Number(item.qty) || 0)) + ')' : '') : '';
+            const lineTotal = (Number(item.price) || 0) * (Number(item.qty) || 0);
+            return `${index + 1}. ${item.name || 'منتج'}${size}${contents} × ${Number(item.qty) || 0} = ${money(lineTotal)}${gift ? '\n' + gift : ''}${pctGift ? '\n' + pctGift : ''}`;
+        }
+
+        function normalizeWaPhone(raw) {
+            let phone = String(raw || '').replace(/\D/g, '');
+            if (phone.startsWith('00')) phone = phone.slice(2);
+            if (phone.startsWith('0')) phone = '20' + phone.slice(1);
+            else if (!phone.startsWith('20') && phone.length === 10 && phone.startsWith('1')) phone = '20' + phone;
+            return phone;
+        }
+
+        function phoneKey(raw) {
+            const p = normalizeWaPhone(raw);
+            return p || String(raw || '').replace(/\D/g, '');
+        }
+
+        function customerHistory(phone) {
+            const key = phoneKey(phone);
+            if (!key) return { count: 0, hasBad: false, hasReturn: false, hasCancel: false };
+            const list = ordersCache.filter(o => phoneKey(o.phone) === key);
+            const hasReturn = list.some(o => normalizeOrderStatus(o.status) === 'مرتجع');
+            const hasCancel = list.some(o => normalizeOrderStatus(o.status) === 'ملغي');
+            return { count: list.length, hasBad: hasReturn || hasCancel, hasReturn, hasCancel };
+        }
+
+        function getDisplayedOrders() {
+            const filter = $('orderFilter') ? $('orderFilter').value : 'الكل';
+            const term = ($('orderSearch') ? $('orderSearch').value : '').trim().toLowerCase();
+            return filteredOrdersByDate().filter(o => {
+                const st = normalizeOrderStatus(o.status);
+                if (filter === 'ready_to_ship') {
+                    if (st !== 'قيد التجهيز') return false;
+                } else if (filter !== 'الكل' && st !== filter) {
+                    return false;
+                }
+                if (term) {
+                    const hay = `${o.name || ''} ${o.phone || ''} ${o.id || ''}`.toLowerCase();
+                    if (!hay.includes(term)) return false;
+                }
+                return true;
+            });
         }
 
         function renderOrders() {
@@ -768,45 +1728,47 @@
             if (!body) return;
             body.innerHTML = '';
 
-            const filter = $('orderFilter').value;
-            const term = ($('orderSearch') ? $('orderSearch').value : '').trim().toLowerCase();
-            let totalOrders = 0, newOrders = 0, totalSales = 0, returns = 0, shown = 0;
+            const list = getDisplayedOrders();
 
-            ordersCache.forEach(o => {
-                totalOrders++;
-                if (o.status === 'جديد') newOrders++;
-                if (o.status === 'تم التسليم') totalSales += Number(o.total) || 0;
-                if (o.status === 'مرتجع') returns++;
-
-                if (filter !== 'الكل' && o.status !== filter) return;
-                if (term) {
-                    const hay = `${o.name || ''} ${o.phone || ''} ${o.id || ''}`.toLowerCase();
-                    if (!hay.includes(term)) return;
-                }
-                shown++;
-
+            list.forEach(o => {
                 const date = fmtDateTime(o.createdAt) || o.date || '...';
+                const status = normalizeOrderStatus(o.status);
+                const hist = customerHistory(o.phone);
+                const badges = [];
+                if (hist.count > 1) badges.push('<span style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:#eef7ee;color:#1f5a25;font-size:11px;font-weight:700">عميل متكرر</span>');
+                if (hist.hasBad) badges.push('<span style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:#fff1f0;color:#b42318;font-size:11px;font-weight:700">تنبيه: له مرتجع/إلغاء سابق</span>');
+                const note = String(o.adminNote || '').trim();
                 const row = document.createElement('tr');
                 row.innerHTML = `
-                    <td class="cell-nowrap">${escapeHtml(date)}</td>
-                    <td>${escapeHtml(o.name || '—')}<br><small>${escapeHtml(o.phone || '')}</small></td>
+                    <td class="cell-nowrap">${escapeHtml(date)}<br><small class="count-hint">#${escapeHtml(String(o.id || '').slice(0, 8))}</small></td>
+                    <td>
+                        <div>${escapeHtml(o.name || '—')}</div>
+                        <small>${escapeHtml(o.phone || '')}</small>
+                        <div style="display:flex;gap:4px;flex-wrap:wrap">${badges.join('')}</div>
+                    </td>
                     <td>${escapeHtml(o.governorate || '—')}</td>
                     <td class="cell-text">${escapeHtml(itemsLabel(o))}</td>
                     <td class="cell-nowrap">${money(o.total)}</td>
                     <td>
                         <select class="status-select" onchange="updateStatus('${o.id}', this.value)">
-                            <option value="جديد" ${o.status === 'جديد' ? 'selected' : ''}>جديد</option>
-                            <option value="تم التأكيد" ${o.status === 'تم التأكيد' ? 'selected' : ''}>تم التأكيد</option>
-                            <option value="قيد الشحن" ${o.status === 'قيد الشحن' ? 'selected' : ''}>قيد الشحن</option>
-                            <option value="تم التسليم" ${o.status === 'تم التسليم' ? 'selected' : ''}>تم التسليم</option>
-                            <option value="مرتجع" ${o.status === 'مرتجع' ? 'selected' : ''}>مرتجع</option>
+                            <option value="جديد" ${status === 'جديد' ? 'selected' : ''}>جديد</option>
+                            <option value="قيد التجهيز" ${status === 'قيد التجهيز' ? 'selected' : ''}>قيد التجهيز</option>
+                            <option value="تم الشحن" ${status === 'تم الشحن' ? 'selected' : ''}>تم الشحن</option>
+                            <option value="تم التسليم" ${status === 'تم التسليم' ? 'selected' : ''}>تم التسليم</option>
+                            <option value="ملغي" ${status === 'ملغي' ? 'selected' : ''}>ملغي</option>
+                            <option value="مرتجع" ${status === 'مرتجع' ? 'selected' : ''}>مرتجع</option>
                         </select>
+                    </td>
+                    <td class="cell-text">
+                        <div style="font-size:12px;white-space:pre-wrap">${note ? escapeHtml(note) : '<span class="muted">—</span>'}</div>
+                        <button class="btn btn-sm" style="margin-top:6px" onclick="editOrderNote('${o.id}')">📝 ملاحظة</button>
                     </td>
                     <td>
                         <div class="row-actions">
                             <button class="btn btn-wa btn-sm" onclick="openWA('${o.id}')">واتساب</button>
                             <button class="btn btn-sm" onclick="copyShipping('${o.id}')">📋 نسخ الشحن</button>
-                            <button class="btn btn-sm" onclick="printInvoice('${o.id}')">🧾 PDF</button>
+                            <button class="btn btn-sm" onclick="printShippingLabel('${o.id}')">🚚 بوليصة شحن</button>
+                            <button class="btn btn-sm" onclick="printInvoice('${o.id}')">🧾 فاتورة</button>
                             <button class="btn btn-danger btn-sm" onclick="deleteOrder('${o.id}')">حذف</button>
                         </div>
                     </td>
@@ -814,22 +1776,327 @@
                 body.appendChild(row);
             });
 
-            $('statTotalOrders').textContent = totalOrders;
-            $('statNewOrders').textContent = newOrders;
-            $('statTotalSales').textContent = money(totalSales);
-            $('statReturnRate').textContent = totalOrders > 0 ? Math.round((returns / totalOrders) * 100) + '%' : '0%';
-
             const countEl = $('ordersCount');
-            if (countEl) countEl.textContent = `عرض ${shown} من ${totalOrders} طلب`;
+            if (countEl) countEl.textContent = `عرض ${list.length} من ${filteredOrdersByDate().length} طلب`;
+            renderStats();
         }
         window.renderOrders = renderOrders;
 
+        function renderStats() {
+            const list = filteredOrdersByDate();
+            const valid = list.filter(o => !isExcludedOrderStatus(o.status));
+            const totalOrders = list.length;
+            const newOrders = list.filter(o => normalizeOrderStatus(o.status) === 'جديد').length;
+            const totalSales = valid.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+            const totalCost = valid.reduce((sum, o) => sum + orderCost(o), 0);
+            const totalExpenses = filteredExpensesByDate().reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+            const returns = list.filter(o => normalizeOrderStatus(o.status) === 'مرتجع').length;
+            const netProfit = totalSales - totalCost - totalExpenses;
+
+            const set = (id, value) => { const el = $(id); if (el) el.textContent = value; };
+            set('statTotalOrders', totalOrders);
+            set('statNewOrders', newOrders);
+            set('statTotalSales', money(totalSales));
+            set('statReturnRate', totalOrders > 0 ? Math.round((returns / totalOrders) * 100) + '%' : '0%');
+
+            const profitEl = $('statNetProfit');
+            if (profitEl) {
+                profitEl.textContent = money(netProfit);
+                profitEl.classList.toggle('negative', netProfit < 0);
+            }
+        }
+
+        window.editOrderNote = async (id) => {
+            const o = ordersById[id];
+            if (!o) return;
+            const current = String(o.adminNote || '');
+            const next = prompt('ملاحظة داخلية للإدارة (لا تظهر للعميل):', current);
+            if (next === null) return;
+            try {
+                await updateDoc(doc(db, 'orders', id), { adminNote: String(next).trim(), adminNoteUpdatedAt: serverTimestamp() });
+                showToast('تم حفظ الملاحظة الداخلية ✅');
+            } catch (e) {
+                console.error(e);
+                showToast('تعذر حفظ الملاحظة', true);
+            }
+        };
+
+        window.downloadBackupJSON = async () => {
+            try {
+                const [productsSnap, bundlesSnap, couponsSnap, expensesSnap, ordersSnap, shippingSnap] = await Promise.all([
+                    getDocs(collection(db, 'products')),
+                    getDocs(collection(db, 'bundles')),
+                    getDocs(collection(db, 'coupons')),
+                    getDocs(collection(db, 'expenses')),
+                    getDocs(query(collection(db, 'orders'), orderBy('createdAt', 'desc'))),
+                    getDoc(doc(db, 'settings', 'shipping'))
+                ]);
+                const backup = {
+                    exportedAt: new Date().toISOString(),
+                    project: 'mirad',
+                    products: productsSnap.docs.map(d => ({ id: d.id, ...d.data() })),
+                    bundles: bundlesSnap.docs.map(d => ({ id: d.id, ...d.data() })),
+                    shipping: shippingSnap.exists() ? { id: shippingSnap.id, ...shippingSnap.data() } : null,
+                    coupons: couponsSnap.docs.map(d => ({ id: d.id, ...d.data() })),
+                    expenses: expensesSnap.docs.map(d => ({ id: d.id, ...d.data() })),
+                    orders: ordersSnap.docs.map(d => ({ id: d.id, ...d.data() }))
+                };
+                const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'mirad-backup-' + todayKey() + '.json';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                showToast('تم تنزيل النسخة الاحتياطية ✅');
+            } catch (e) {
+                console.error(e);
+                showToast('تعذر إنشاء النسخة الاحتياطية: ' + (e.message || ''), true);
+            }
+        };
+
+        window.printReadyShippingLabels = () => {
+            const list = getDisplayedOrders().filter(o => normalizeOrderStatus(o.status) === 'قيد التجهيز');
+            const target = list.length ? list : filteredOrdersByDate().filter(o => normalizeOrderStatus(o.status) === 'قيد التجهيز');
+            if (!target.length) return showToast('لا توجد طلبات جاهزة للشحن حالياً', true);
+            const html = buildShippingLabelsHtml(target);
+            const w = window.open('', '_blank');
+            if (!w) return alert('المتصفح منع نافذة الطباعة.');
+            w.document.open();
+            w.document.write(html);
+            w.document.close();
+        };
+
+        function buildShippingLabelsHtml(orders) {
+            const cards = orders.map(o => {
+                const addr = [o.governorate, o.town, o.address, o.landmark].filter(Boolean).join(' - ');
+                const items = (o.items || []).map((i, idx) => {
+                    const size = (i.size && i.size !== 'حجم واحد' && i.size !== '—') ? ` (${escapeHtml(i.size)})` : '';
+                    const gift = (i.gift || i.selectedGift) ? ` | هدية: ${escapeHtml(i.gift || i.selectedGift)}` : '';
+                    const contents = (i.type === 'bundle' && i.contents) ? `<div style="font-size:12px;color:#555">المحتويات: ${escapeHtml(contentsLabel(i.contents))}</div>` : '';
+                    return `<li><b>${escapeHtml(i.name || 'منتج')}</b>${size} × ${Number(i.qty)||0}${gift}${contents}</li>`;
+                }).join('');
+                return `
+                <div class="label">
+                    <div class="head">
+                        <div><div class="brand">ميراد - Mirad</div><div class="muted">بوليصة شحن</div></div>
+                        <div class="muted">#${escapeHtml(String(o.id||'').slice(0,8))}<br>${escapeHtml(fmtDateTime(o.createdAt) || o.date || '')}</div>
+                    </div>
+                    <div class="grid">
+                        <div><span class="k">الاسم:</span> ${escapeHtml(o.name || '—')}</div>
+                        <div><span class="k">الهاتف:</span> ${escapeHtml(o.phone || '—')}</div>
+                        <div style="grid-column:1/-1"><span class="k">العنوان:</span> ${escapeHtml(addr || '—')}</div>
+                    </div>
+                    <div class="items"><div class="k" style="margin-bottom:6px">محتويات الطلب:</div><ul>${items || '<li>—</li>'}</ul></div>
+                    <div class="total"><span>المبلغ المطلوب تحصيله</span><b>${money(o.total)}</b></div>
+                    ${o.notes ? `<div class="muted" style="margin-top:8px">ملاحظة عميل: ${escapeHtml(o.notes)}</div>` : ''}
+                </div>`;
+            }).join('');
+            return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>بوليصات شحن - ميراد</title>
+            <style>
+                body{font-family:Cairo,Arial,sans-serif;background:#f6f6f6;margin:0;padding:16px;color:#2b2520}
+                .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+                .btn{background:#6B3F2A;color:#fff;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:700}
+                .labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+                .label{background:#fff;border:1px solid #ddd;border-radius:12px;padding:14px;break-inside:avoid}
+                .head{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #ddd;padding-bottom:8px;margin-bottom:8px}
+                .brand{font-size:20px;font-weight:800;color:#6B3F2A}
+                .muted{color:#666;font-size:12px}
+                .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:14px}
+                .k{color:#666}
+                .items{margin-top:10px;border-top:1px dashed #eee;padding-top:8px}
+                .items ul{margin:0;padding-right:18px}
+                .items li{margin:4px 0;font-size:14px}
+                .total{margin-top:10px;border-top:2px solid #C9A86A;padding-top:8px;display:flex;justify-content:space-between;font-size:16px;font-weight:800}
+                @media print{body{background:#fff;padding:0}.toolbar{display:none}.labels{grid-template-columns:1fr 1fr;gap:10px}.label{border:1px solid #999}}
+            </style></head><body>
+            <div class="toolbar"><div><b>بوليصات الشحن الجاهزة</b> <span class="muted">(${orders.length} طلب)</span></div><button class="btn" onclick="window.print()">طباعة</button></div>
+            <div class="labels">${cards}</div>
+            </body></html>`;
+        }
+
+        window.exportOrdersCSV = () => {
+            const list = getDisplayedOrders();
+            if (!list.length) return showToast('لا توجد طلبات في الفلتر الحالي', true);
+
+            const csvCell = (value) => '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
+            const header = [
+                'رقم الطلب', 'التاريخ', 'العميل', 'الهاتف', 'المحافظة', 'المدينة',
+                'العنوان', 'الأصناف', 'المجموع', 'الخصم', 'الشحن', 'الإجمالي',
+                'التكلفة', 'الربح', 'الحالة', 'طريقة الدفع', 'كود الخصم'
+            ];
+            const rows = list.map(o => [
+                o.id,
+                fmtDateTime(o.createdAt) || o.date || '',
+                o.name || '',
+                o.phone || '',
+                o.governorate || '',
+                o.town || '',
+                [o.address, o.landmark].filter(Boolean).join(' - '),
+                (o.items || []).map((i, n) => itemPlainLine(i, n).replace(/^\d+\.\s*/, '')).join(' | '),
+                orderSubtotal(o),
+                orderDiscount(o),
+                orderShipping(o),
+                Number(o.total) || 0,
+                orderCost(o),
+                orderProfit(o),
+                o.status || '',
+                o.payMethod || '',
+                o.couponCode || ''
+            ]);
+            const csv = '\uFEFF' + [header, ...rows]
+                .map(row => row.map(csvCell).join(','))
+                .join('\r\n');
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'mirad-orders-' + todayKey() + '.csv';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showToast('تم تجهيز ملف CSV ✅');
+        };
+
         window.updateStatus = async (id, newStatus) => {
             try {
-                await updateDoc(doc(db, 'orders', id), { status: newStatus });
+                const orderRef = doc(db, 'orders', id);
+                await runTransaction(db, async (tx) => {
+                    const snap = await tx.get(orderRef);
+                    if (!snap.exists()) throw new Error('الطلب غير موجود');
+                    const order = { id: snap.id, ...snap.data() };
+                    const prev = normalizeOrderStatus(order.status);
+                    const next = normalizeOrderStatus(newStatus);
+                    if (prev === next) return;
+
+                    const prevExcluded = isExcludedOrderStatus(prev);
+                    const nextExcluded = isExcludedOrderStatus(next);
+                    const items = Array.isArray(order.items) ? order.items : [];
+
+                    // stockDeducted: true means stock was already deducted for this order.
+                    // Legacy orders may not have the flag; avoid guessing for them.
+                    let stockDeducted = order.stockDeducted === true ? true : (order.stockDeducted === false ? false : null);
+
+                    const productQty = {};
+                    const weightQty = {}; // key: productId||weightLabel
+                    const bundleQty = {};
+                    items.forEach(item => {
+                        const qty = Math.max(0, Number(item.qty) || 0);
+                        if (!qty) return;
+                        if (item && (item.type === 'bundle' || item.bundleId)) {
+                            const bid = item.bundleId || String(item.id || '').replace(/^bundle:/, '');
+                            if (bid) bundleQty[bid] = (bundleQty[bid] || 0) + qty;
+                            return;
+                        }
+                        const pid = item && item.id ? String(item.id) : '';
+                        if (!pid) return;
+                        productQty[pid] = (productQty[pid] || 0) + qty;
+                        const size = String(item.size || item.weight || '').trim();
+                        if (size && size !== 'حجم واحد' && size !== '—') {
+                            const k = pid + '||' + size;
+                            weightQty[k] = (weightQty[k] || 0) + qty;
+                        }
+                    });
+
+                    const productRefs = {};
+                    for (const pid of Object.keys(productQty)) {
+                        const ref = doc(db, 'products', pid);
+                        productRefs[pid] = { ref, snap: await tx.get(ref) };
+                    }
+                    const bundleRefs = {};
+                    for (const bid of Object.keys(bundleQty)) {
+                        const ref = doc(db, 'bundles', bid);
+                        bundleRefs[bid] = { ref, snap: await tx.get(ref) };
+                    }
+
+                    const applyDelta = (factor) => { // factor: -1 deduct, +1 restore
+                        for (const [pid, qty] of Object.entries(productQty)) {
+                            const entry = productRefs[pid];
+                            if (!entry || !entry.snap.exists()) continue;
+                            const data = entry.snap.data() || {};
+                            const updates = {};
+                            const currentStock = Number(data.stock);
+                            if (Number.isFinite(currentStock)) {
+                                updates.stock = Math.max(0, currentStock + (factor * qty));
+                            }
+                            if (Array.isArray(data.weights) && data.weights.length) {
+                                const newWeights = data.weights.map(w => ({ ...w }));
+                                let changed = false;
+                                for (const [k, wqty] of Object.entries(weightQty)) {
+                                    const [wpid, wlabel] = k.split('||');
+                                    if (wpid !== pid) continue;
+                                    const idx = newWeights.findIndex(w => String(w.label || w.size || '').trim() === wlabel);
+                                    if (idx >= 0 && Number.isFinite(Number(newWeights[idx].stock))) {
+                                        newWeights[idx].stock = Math.max(0, Number(newWeights[idx].stock) + (factor * wqty));
+                                        changed = true;
+                                    }
+                                }
+                                if (changed) {
+                                    updates.weights = newWeights;
+                                    // keep base stock in sync if all weight stocks are numeric
+                                    const allNumeric = newWeights.every(w => Number.isFinite(Number(w.stock)));
+                                    if (allNumeric) updates.stock = newWeights.reduce((s, w) => s + (Number(w.stock) || 0), 0);
+                                }
+                            }
+                            if (Object.keys(updates).length) tx.update(entry.ref, updates);
+                        }
+                        for (const [bid, qty] of Object.entries(bundleQty)) {
+                            const entry = bundleRefs[bid];
+                            if (!entry || !entry.snap.exists()) continue;
+                            const data = entry.snap.data() || {};
+                            const currentStock = Number(data.stock);
+                            if (Number.isFinite(currentStock)) {
+                                tx.update(entry.ref, { stock: Math.max(0, currentStock + (factor * qty)) });
+                            }
+                        }
+                    };
+
+                    if (!prevExcluded && nextExcluded && stockDeducted === true) {
+                        applyDelta(+1);
+                        stockDeducted = false;
+                    } else if (prevExcluded && !nextExcluded && stockDeducted === false) {
+                        // ensure enough stock before re-deduct
+                        for (const [pid, qty] of Object.entries(productQty)) {
+                            const entry = productRefs[pid];
+                            if (!entry || !entry.snap.exists()) continue;
+                            const data = entry.snap.data() || {};
+                            const wEntries = Object.entries(weightQty).filter(([k]) => k.startsWith(pid + '||'));
+                            if (wEntries.length && Array.isArray(data.weights) && data.weights.length) {
+                                for (const [k, wqty] of wEntries) {
+                                    const label = k.split('||')[1];
+                                    const w = data.weights.find(x => String(x.label || x.size || '').trim() === label);
+                                    if (w && Number.isFinite(Number(w.stock)) && Number(w.stock) < wqty) {
+                                        throw new Error('المخزون غير كافٍ لإعادة تفعيل الطلب (' + (data.name || pid) + ' - ' + label + ')');
+                                    }
+                                }
+                            } else if (Number.isFinite(Number(data.stock)) && Number(data.stock) < qty) {
+                                throw new Error('المخزون غير كافٍ لإعادة تفعيل الطلب (' + (data.name || pid) + ')');
+                            }
+                        }
+                        for (const [bid, qty] of Object.entries(bundleQty)) {
+                            const entry = bundleRefs[bid];
+                            if (!entry || !entry.snap.exists()) continue;
+                            const data = entry.snap.data() || {};
+                            if (Number.isFinite(Number(data.stock)) && Number(data.stock) < qty) {
+                                throw new Error('مخزون الباكدج غير كافٍ لإعادة تفعيل الطلب (' + (data.name || bid) + ')');
+                            }
+                        }
+                        applyDelta(-1);
+                        stockDeducted = true;
+                    }
+
+                    const patch = { status: next, updatedAt: serverTimestamp() };
+                    if (stockDeducted !== null) patch.stockDeducted = stockDeducted;
+                    tx.update(orderRef, patch);
+                });
                 showToast('تم تحديث حالة الطلب ✅');
             } catch (e) {
-                showToast('خطأ في تحديث الحالة', true);
+                console.error(e);
+                showToast('خطأ في تحديث الحالة: ' + (e.message || ''), true);
             }
         };
 
@@ -843,15 +2110,38 @@
         window.openWA = (id) => {
             const o = ordersById[id];
             if (!o) return;
-            const items = (o.items || []).map(i => {
-                const size = (i.size && i.size !== 'حجم واحد' && i.size !== '—') ? ' (' + i.size + ')' : '';
-                return `• ${i.name}${size} × ${i.qty}`;
-            }).join('\n');
-            const msg = `مرحباً ${o.name || ''} 👋\nمعاك متجر ميراد بنأكد مع حضرتك طلبك:\n${items}\n💰 الإجمالي: ${money(o.total)}\n📍 ${[o.governorate, o.town, o.address].filter(Boolean).join('، ')}\nهل البيانات صحيحة؟`;
-            let phone = String(o.phone || '').replace(/\D/g, '');
-            if (phone.startsWith('0')) phone = '2' + phone;
-            else if (!phone.startsWith('20')) phone = '20' + phone;
-            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+
+            const items = (o.items || []).map(itemPlainLine).join('\n');
+            const address = [o.governorate, o.town, o.address, o.landmark].filter(Boolean).join('، ');
+            const lines = [
+                `مرحباً ${o.name || 'عميلنا العزيز'}،`,
+                `معك متجر ميراد لتأكيد طلبك رقم ${o.id}.`,
+                'تفاصيل الطلب:',
+                items,
+                `إجمالي المنتجات: ${money(orderSubtotal(o))}`,
+                orderDiscount(o) > 0 ? `الخصم: ${money(orderDiscount(o))}` : '',
+                `الشحن: ${orderShipping(o) === 0 ? 'مجاني' : money(orderShipping(o))}`,
+                `المبلغ المطلوب: ${money(o.total)}`,
+                `بيانات التوصيل: ${address || '—'}`,
+                o.notes ? `ملاحظات: ${o.notes}` : '',
+                'يرجى تأكيد صحة البيانات.'
+            ].filter(Boolean);
+
+            const phone = normalizeWaPhone(o.phone);
+            if (!phone) return showToast('رقم الهاتف غير صالح', true);
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+        };
+
+        window.openCustomerWA = (phone, name) => {
+            const normalized = normalizeWaPhone(phone);
+            if (!normalized) return showToast('رقم الهاتف غير صالح', true);
+            const msg = [
+                `مرحباً ${name || 'عميلنا العزيز'}،`,
+                'معك متجر ميراد.',
+                'يسعدنا تواصلك معنا في أي وقت لاستفساراتك أو متابعة طلباتك.',
+                'شكراً لثقتك بنا.'
+            ].join('\n');
+            window.open(`https://wa.me/${normalized}?text=${encodeURIComponent(msg)}`, '_blank');
         };
 
         window.copyShipping = async (id) => {
@@ -860,7 +2150,9 @@
 
             const items = (o.items || []).map(i => {
                 const size = (i.size && i.size !== 'حجم واحد' && i.size !== '—') ? ` (${i.size})` : '';
-                return `- ${i.name || 'منتج'}${size} × ${i.qty || 0}`;
+                const contents = (i.type === 'bundle' && i.contents) ? ` — ${contentsLabel(i.contents)}` : '';
+                const gift = i.selectedGift ? ` | هدية: ${i.selectedGift}` : '';
+                return `- ${i.name || 'منتج'}${size}${contents}${gift} × ${i.qty || 0}`;
             }).join('\n') || '—';
 
             const lines = [
@@ -990,6 +2282,130 @@
             }
         };
 
+        /* ================= بوليصة الشحن ================= */
+        window.printShippingLabel = async (orderId) => {
+            try {
+                const snap = await getDoc(doc(db, 'orders', orderId));
+                if (!snap.exists()) return alert('الطلب غير موجود');
+                const o = snap.data();
+                const items = Array.isArray(o.items) ? o.items : [];
+                const date = fmtDateTime(o.createdAt) || o.date || '';
+                const logo = new URL('../images/logo-mirad.jpg', window.location.href).href;
+                const address = [o.governorate, o.town, o.address, o.landmark].filter(Boolean).join('، ') || '—';
+                const total = Number(o.total) || 0;
+                const storePhone = contentValues.contact_phone_number || contentValues.contact_wa_number || '01107125799';
+
+                const itemsRows = items.map((it, i) => {
+                    const size = it.size && it.size !== 'حجم واحد' && it.size !== '—' ? it.size : '—';
+                    const contents = (it.type === 'bundle' && it.contents) ? contentsLabel(it.contents) : '';
+                    const gift = it.selectedGift ? `الهدية: ${it.selectedGift}` : '';
+                    const extra = [contents, gift].filter(Boolean).map(v => escapeHtml(v)).join(' | ');
+                    return `
+                        <tr>
+                            <td>${i + 1}</td>
+                            <td>${escapeHtml(it.name || '')}${extra ? `<br><small>${extra}</small>` : ''}</td>
+                            <td>${escapeHtml(size)}</td>
+                            <td>${Number(it.qty) || 0}</td>
+                            <td>${money(it.price)}</td>
+                            <td>${money((Number(it.price) || 0) * (Number(it.qty) || 0))}</td>
+                        </tr>`;
+                }).join('');
+
+                const html = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>بوليصة شحن ${escapeHtml(orderId)} - ميراد</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+    *{box-sizing:border-box}
+    body{font-family:'Cairo',sans-serif;margin:0;padding:24px;color:#243b32;background:#fff}
+    .label{max-width:820px;margin:0 auto;border:2px solid #1f4d3a;border-radius:14px;padding:22px}
+    .head{display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:3px solid #c0912f;padding-bottom:14px;margin-bottom:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:58px;height:58px;border-radius:50%;object-fit:cover}
+    .brand h1{margin:0;font-size:22px;color:#1f4d3a}
+    .brand small{color:#c0912f;font-weight:700}
+    .meta{text-align:left;font-size:13px;line-height:1.9}
+    .meta b{color:#1f4d3a}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+    .box{border:1px solid #dfe8e2;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.9;background:#faf6ee}
+    .box h3{margin:0 0 6px;font-size:14px;color:#1f4d3a;border-bottom:1px dashed #d8dfd7;padding-bottom:5px}
+    table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+    th{background:#1f4d3a;color:#fff;padding:8px;text-align:right}
+    td{padding:8px;border-bottom:1px solid #e8ece9;vertical-align:top}
+    td small{color:#6b7d75;font-size:11.5px}
+    .cod{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#1f4d3a;color:#fff;border-radius:10px;padding:13px 18px;margin-top:12px}
+    .cod b{font-size:22px}
+    .notes{margin-top:12px;font-size:13px;background:#fff8e1;border:1px dashed #c0912f;border-radius:10px;padding:10px 14px}
+    .sign{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px;font-size:12.5px;color:#6b7d75}
+    .sign div{border-top:1px solid #b9c6bf;padding-top:8px;text-align:center}
+    .print-btn{display:block;margin:0 auto 18px;background:#1f4d3a;color:#fff;border:none;border-radius:8px;padding:10px 26px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+    @media print{body{padding:0}.label{border:none;padding:0}.print-btn{display:none}@page{size:A4;margin:10mm}}
+</style>
+</head>
+<body>
+<button class="print-btn" onclick="window.print()">طباعة البوليصة</button>
+<div class="label">
+    <div class="head">
+        <div class="brand">
+            <img src="${logo}" alt="ميراد">
+            <div><h1>متجر ميراد</h1><small>بوليصة شحن وتحصيل</small></div>
+        </div>
+        <div class="meta">
+            <div><b>رقم الطلب:</b> ${escapeHtml(orderId)}</div>
+            <div><b>التاريخ:</b> ${escapeHtml(date)}</div>
+            <div><b>طريقة الدفع:</b> ${escapeHtml(o.payMethod || '—')}</div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="box">
+            <h3>بيانات المرسل</h3>
+            <div><b>المتجر:</b> متجر ميراد</div>
+            <div><b>الهاتف:</b> ${escapeHtml(storePhone)}</div>
+            <div><b>المحافظة:</b> القليوبية</div>
+        </div>
+        <div class="box">
+            <h3>بيانات المستلم</h3>
+            <div><b>الاسم:</b> ${escapeHtml(o.name || '—')}</div>
+            <div><b>الموبايل:</b> ${escapeHtml(o.phone || '—')}</div>
+            <div><b>المحافظة:</b> ${escapeHtml(o.governorate || '—')}</div>
+            <div><b>العنوان:</b> ${escapeHtml(address)}</div>
+        </div>
+    </div>
+
+    <table>
+        <thead><tr><th>#</th><th>الصنف / المحتويات</th><th>الوزن</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead>
+        <tbody>${itemsRows || '<tr><td colspan="6">لا توجد أصناف</td></tr>'}</tbody>
+    </table>
+
+    <div class="cod">
+        <span>المبلغ المطلوب تحصيله عند الاستلام</span>
+        <b>${money(total)}</b>
+    </div>
+
+    ${o.notes ? `<div class="notes"><b>ملاحظات:</b> ${escapeHtml(o.notes)}</div>` : ''}
+
+    <div class="sign">
+        <div>توقيع المندوب</div>
+        <div>توقيع العميل</div>
+    </div>
+</div>
+</body>
+</html>`;
+
+                const w = window.open('', '_blank');
+                if (!w) return alert('المتصفح منع فتح نافذة البوليصة. اسمح بالنوافذ المنبثقة ثم أعد المحاولة.');
+                w.document.open();
+                w.document.write(html);
+                w.document.close();
+            } catch (err) {
+                console.error(err);
+                alert('تعذر تجهيز بوليصة الشحن: ' + err.message);
+            }
+        };
+
         /* ================= المنتجات ================= */
         let productsCache = [];
 
@@ -1058,6 +2474,11 @@
                             ? `${stock} <span class="pill pill-low">منخفض</span>`
                             : String(stock);
 
+                const weights = productWeights(p);
+                const priceCell = weights.length
+                    ? `من ${money(Math.min(...weights.map(w => w.price)))}<br><small class="count-hint">${weights.length} ${weights.length === 1 ? 'وزن' : 'أوزان'}</small>`
+                    : money(p.price);
+
                 row.innerHTML = `
                     <td>
                         <div style="display:flex;align-items:center;gap:8px">
@@ -1065,7 +2486,8 @@
                             <span>${escapeHtml(p.name || '—')}</span>
                         </div>
                     </td>
-                    <td class="cell-nowrap">${money(p.price)}</td>
+                    <td class="cell-nowrap">${priceCell}</td>
+                    <td class="cell-nowrap">${money(costFor('product', p.id))}</td>
                     <td class="cell-nowrap">${stockCell}</td>
                     <td>${escapeHtml(catLabel(p.cat))}</td>
                     <td>${p.featured ? '⭐' : '—'}</td>
@@ -1096,12 +2518,17 @@
             $('pName').value = p.name || '';
             $('pPrice').value = p.price != null ? p.price : '';
             $('pOldPrice').value = p.oldPrice != null ? p.oldPrice : '';
+            $('pCost').value = costFor('product', id) || '';
             $('pStock').value = p.stock != null ? p.stock : 0;
             $('pImage').value = p.image || '';
             $('pCat').value = p.cat === 'body' ? 'body' : 'hair';
             $('pBadge').value = p.badge || '';
             $('pFeatured').checked = !!p.featured;
             $('pDesc').value = p.desc || '';
+            $('pGiftPercentEnabled').checked = p.giftPercentEnabled === true;
+            $('pGiftPercent').value = p.giftPercent != null ? p.giftPercent : 10;
+            $('pGiftPercentNote').value = p.giftPercentNote || '';
+            setWeightsForm(productWeights(p));
             $('productSubmit').textContent = 'حفظ التعديل';
             $('productCancel').hidden = false;
             $('productForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1111,6 +2538,8 @@
             $('productForm').reset();
             $('pEditId').value = '';
             $('pCat').value = 'hair';
+            $('pCost').value = '';
+            setWeightsForm([]);
             $('productSubmit').textContent = 'إضافة المنتج';
             $('productCancel').hidden = true;
         };
@@ -1130,6 +2559,16 @@
             $('qmStock').value = p.stock != null ? p.stock : 0;
             $('qmCat').value = p.cat === 'body' ? 'body' : 'hair';
             $('qmStatus').value = p.available === false ? 'unavailable' : 'available';
+
+            const weights = productWeights(p);
+            const hint = $('qmWeightsHint');
+            if (hint) {
+                hint.hidden = weights.length === 0;
+                hint.textContent = weights.length
+                    ? `هذا المنتج له ${weights.length} ${weights.length === 1 ? 'وزن' : 'أوزان'}. عدّلها من زر «تعديل كامل».`
+                    : '';
+            }
+
             const modal = $('productModal');
             if (modal) modal.hidden = false;
         };
@@ -1199,25 +2638,41 @@
         $('productForm').onsubmit = async (e) => {
             e.preventDefault();
             const id = $('pEditId').value;
+            const weights = readWeightsFromForm();
+            if (weights === null) return;
+
+            const hasWeightStocks = weights.length > 0 && weights.every(w => Number.isFinite(Number(w.stock)));
             const data = {
                 name: $('pName').value.trim(),
                 price: Number($('pPrice').value) || 0,
                 oldPrice: $('pOldPrice').value ? Number($('pOldPrice').value) : null,
-                stock: Math.max(0, parseInt($('pStock').value, 10) || 0),
+                stock: hasWeightStocks
+                    ? weights.reduce((s, w) => s + (Number(w.stock) || 0), 0)
+                    : Math.max(0, parseInt($('pStock').value, 10) || 0),
                 image: normalizeImagePath($('pImage').value),
                 cat: $('pCat').value,
                 badge: $('pBadge').value.trim(),
                 featured: $('pFeatured').checked,
-                desc: $('pDesc').value.trim()
+                desc: $('pDesc').value.trim(),
+                weights,
+                giftPercentEnabled: $('pGiftPercentEnabled').checked,
+                giftPercent: Number($('pGiftPercent').value) || 0,
+                giftPercentNote: $('pGiftPercentNote').value.trim()
             };
             if (!data.name || !data.image) return alert('اسم المنتج ورابط الصورة مطلوبان');
+            const cost = $('pCost').value ? Number($('pCost').value) : 0;
 
             try {
+                let productId = id;
                 if (id) {
                     await updateDoc(doc(db, 'products', id), { ...data, updatedAt: serverTimestamp() });
                 } else {
-                    await addDoc(collection(db, 'products'), { ...data, createdAt: serverTimestamp() });
+                    const ref = await addDoc(collection(db, 'products'), { ...data, createdAt: serverTimestamp() });
+                    productId = ref.id;
                 }
+                await setDoc(doc(db, 'costs', 'p_' + productId), {
+                    kind: 'product', refId: productId, cost, updatedAt: serverTimestamp()
+                });
                 resetProductForm();
             } catch (err) {
                 alert('خطأ في حفظ المنتج: ' + err.message);
@@ -1240,6 +2695,11 @@
                         image: p.image,
                         price: p.price,
                         oldPrice: p.oldPrice != null ? p.oldPrice : null,
+                        weights: Array.isArray(p.weights)
+                            ? p.weights
+                            : (Array.isArray(p.variants)
+                                ? p.variants.map(v => ({ label: v.size, price: v.price, oldPrice: v.oldPrice ?? null }))
+                                : []),
                         variants: p.variants != null ? p.variants : null,
                         desc: p.desc || '',
                         stock: 0,
@@ -1252,8 +2712,831 @@
             }
         };
 
+        /* ================= الباكدجات ================= */
+        let bundlesCache = [];
+
+        function listenBundles() {
+            onSnapshot(
+                collection(db, 'bundles'),
+                (snapshot) => {
+                    bundlesCache = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    bundlesCache.sort((a, b) => {
+                        const oa = Number(a.sortOrder);
+                        const ob = Number(b.sortOrder);
+                        if (Number.isFinite(oa) && Number.isFinite(ob) && oa !== ob) return oa - ob;
+                        return String(a.name || '').localeCompare(String(b.name || ''), 'ar');
+                    });
+                    if (!bundlesCache.length) {
+                        // قاعدة البيانات فارغة نسبيًا — نحمّل الباكدجات الافتراضية تلقائيًا
+                        seedDefaultBundles();
+                        return;
+                    }
+                    renderBundlesAdmin();
+                    renderPosBundles();
+                },
+                (err) => console.warn('تعذر تحميل الباكدجات:', err)
+            );
+        }
+
+        function renderBundlesAdmin() {
+            const body = $('bundlesTableBody');
+            const countEl = $('bundlesCount');
+            if (!body) return;
+            body.innerHTML = '';
+            if (countEl) countEl.textContent = `${bundlesCache.length} باكدج`;
+
+            bundlesCache.forEach(b => {
+                const stock = Number(b.stock);
+                const active = b.active !== false;
+                const out = Number.isFinite(stock) && stock <= 0;
+                const row = document.createElement('tr');
+                if (out) row.className = 'row-out';
+
+                const contents = Array.isArray(b.contents) ? b.contents : [];
+                const contentsText = contents.map(c => {
+                    const name = String(c.name || '').trim();
+                    const weight = String(c.weight || c.size || '').trim();
+                    const qty = Number(c.qty) || 1;
+                    return [name, weight].filter(Boolean).join(' ') + (qty > 1 ? ` × ${qty}` : '');
+                }).join('، ') || '—';
+
+                row.innerHTML = `
+                    <td>
+                        <div style="display:flex;align-items:center;gap:8px">
+                            ${b.image ? `<img src="${imgSrc(b.image)}" alt="" width="34" height="34" style="border-radius:8px;object-fit:cover">` : ''}
+                            <span>${escapeHtml(b.name || '—')}</span>
+                        </div>
+                    </td>
+                    <td class="cell-nowrap">${money(b.price)} ${b.oldPrice ? `<span class="old-price">${money(b.oldPrice)}</span>` : ''}</td>
+                    <td class="cell-text" style="max-width:300px">${escapeHtml(contentsText)}</td>
+                    <td class="cell-nowrap">${stock}</td>
+                    <td>${b.freeShipping ? '<span class="pill pill-free">نعم</span>' : '<span class="pill pill-inactive">لا</span>'}</td>
+                    <td>${b.hasGiftChoice ? (Array.isArray(b.gifts) && b.gifts.length
+                        ? `<span class="pill pill-free">${b.gifts.length} هدية</span>`
+                        : '<span class="pill pill-available">نعم — قائمة الهدايا</span>') : '<span class="pill pill-inactive">لا</span>'}</td>
+                    <td>${active ? '<span class="pill pill-available">مفعل</span>' : '<span class="pill pill-unavailable">موقف</span>'}</td>
+                    <td>
+                        <div class="row-actions">
+                            <button class="btn btn-sm" onclick="editBundle('${b.id}')">تعديل كامل</button>
+                            <button class="btn btn-sm" onclick="toggleBundleAvailability('${b.id}')">${active ? 'إيقاف' : 'تفعيل'}</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteBundle('${b.id}')">حذف</button>
+                        </div>
+                    </td>
+                `;
+                body.appendChild(row);
+            });
+        }
+        window.renderBundlesAdmin = renderBundlesAdmin;
+
+        function addBundleContentRow(content) {
+            const list = $('bundleContentsList');
+            const empty = $('bundleContentsEmpty');
+            if (!list) return;
+            const c = content || {};
+            const row = document.createElement('div');
+            row.className = 'bundle-content-row';
+            row.innerHTML = `
+                <div class="wg">
+                    <label>اسم المنتج</label>
+                    <input type="text" class="bc-name" placeholder="مثل: سدر" value="${escapeHtml(c.name || '')}">
+                </div>
+                <div class="wg">
+                    <label>الوزن / الحجم</label>
+                    <input type="text" class="bc-weight" placeholder="مثل: 200 جم" value="${escapeHtml(c.weight || c.size || '')}">
+                </div>
+                <div class="wg">
+                    <label>الكمية</label>
+                    <input type="number" min="0" step="1" class="bc-qty" value="${c.qty != null ? escapeHtml(String(c.qty)) : '1'}">
+                </div>
+                <button type="button" class="bundle-content-remove" title="حذف المحتوى" onclick="removeBundleContentRow(this)">×</button>`;
+            list.appendChild(row);
+            updateBundleContentsEmpty();
+            if (!c.name) {
+                const input = row.querySelector('.bc-name');
+                if (input) input.focus();
+            }
+        }
+        window.addBundleContentRow = addBundleContentRow;
+
+        window.removeBundleContentRow = (btn) => {
+            const row = btn ? btn.closest('.bundle-content-row') : null;
+            if (row) row.remove();
+            updateBundleContentsEmpty();
+        };
+
+        function updateBundleContentsEmpty() {
+            const list = $('bundleContentsList');
+            const empty = $('bundleContentsEmpty');
+            if (!list || !empty) return;
+            empty.hidden = list.children.length > 0;
+        }
+
+        function setBundleContentsForm(contents) {
+            const list = $('bundleContentsList');
+            if (!list) return;
+            list.innerHTML = '';
+            (contents || []).forEach(c => addBundleContentRow(c));
+            updateBundleContentsEmpty();
+        }
+
+        function readBundleContentsFromForm() {
+            const rows = Array.from(document.querySelectorAll('#bundleContentsList .bundle-content-row'));
+            const contents = [];
+            for (const row of rows) {
+                const nameEl = row.querySelector('.bc-name');
+                const weightEl = row.querySelector('.bc-weight');
+                const qtyEl = row.querySelector('.bc-qty');
+                const name = (nameEl ? nameEl.value : '').trim();
+                const weight = (weightEl ? weightEl.value : '').trim();
+                const qtyRaw = (qtyEl ? qtyEl.value : '').trim();
+                if (!name && !weight && !qtyRaw) continue;
+                if (!name) { showToast('اكتب اسم المنتج في كل صف محتوى', true); return null; }
+                const qty = qtyRaw === '' ? 1 : Math.max(0, Number(qtyRaw) || 1);
+                contents.push({ name, weight, qty });
+            }
+            return contents;
+        }
+
+        /* ================= محرر قائمة الهدايا للباكدج ================= */
+        function addGiftRow(gift) {
+            const list = $('giftsList');
+            if (!list) return;
+            const g = gift || {};
+            const row = document.createElement('div');
+            row.className = 'gift-row';
+            row.innerHTML = `
+                <div class="wg">
+                    <label>اسم الهدية</label>
+                    <input type="text" class="g-name" placeholder="مثل: عشبة السدر" value="${escapeHtml(g.name || '')}">
+                </div>
+                <div class="wg">
+                    <label>الكمية</label>
+                    <input type="number" min="0" step="1" class="g-qty" value="${g.qty != null ? escapeHtml(String(g.qty)) : '1'}">
+                </div>
+                <button type="button" class="gift-remove" title="حذف الهدية" onclick="removeGiftRow(this)">×</button>`;
+            list.appendChild(row);
+            updateGiftsEmpty();
+            if (!g.name) {
+                const input = row.querySelector('.g-name');
+                if (input) input.focus();
+            }
+        }
+        window.addGiftRow = addGiftRow;
+
+        window.removeGiftRow = (btn) => {
+            const row = btn ? btn.closest('.gift-row') : null;
+            if (row) row.remove();
+            updateGiftsEmpty();
+        };
+
+        function updateGiftsEmpty() {
+            const list = $('giftsList');
+            const empty = $('giftsEmpty');
+            if (!list || !empty) return;
+            empty.hidden = list.children.length > 0;
+        }
+
+        function setBundleGiftsForm(gifts) {
+            const list = $('giftsList');
+            if (!list) return;
+            list.innerHTML = '';
+            (gifts || []).forEach(g => addGiftRow(g));
+            updateGiftsEmpty();
+        }
+
+        function readBundleGiftsFromForm() {
+            const rows = Array.from(document.querySelectorAll('#giftsList .gift-row'));
+            const gifts = [];
+            for (const row of rows) {
+                const nameEl = row.querySelector('.g-name');
+                const qtyEl = row.querySelector('.g-qty');
+                const name = (nameEl ? nameEl.value : '').trim();
+                const qtyRaw = (qtyEl ? qtyEl.value : '').trim();
+                if (!name && !qtyRaw) continue;
+                if (!name) { showToast('اكتب اسم الهدية في كل صف', true); return null; }
+                const qty = qtyRaw === '' ? 1 : Math.max(0, Number(qtyRaw) || 1);
+                gifts.push({ name, qty });
+            }
+            return gifts;
+        }
+
+        window.resetBundleForm = () => {
+            $('bundleForm').reset();
+            $('bEditId').value = '';
+            setBundleContentsForm([]);
+            setBundleGiftsForm([]);
+            $('bundleSubmit').textContent = 'إضافة الباكدج';
+            $('bundleCancel').hidden = true;
+        };
+
+        $('bundleForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const id = $('bEditId').value;
+            const contents = readBundleContentsFromForm();
+            if (contents === null) return;
+            const gifts = readBundleGiftsFromForm();
+            if (gifts === null) return;
+
+            const data = {
+                name: $('bName').value.trim(),
+                price: Number($('bPrice').value) || 0,
+                oldPrice: $('bOldPrice').value ? Number($('bOldPrice').value) : null,
+                cost: $('bCost').value ? Number($('bCost').value) : null,
+                stock: Math.max(0, parseInt($('bStock').value, 10) || 0),
+                image: normalizeImagePath($('bImage').value),
+                desc: $('bDesc').value.trim(),
+                freeShipping: $('bFreeShipping').checked,
+                hasGiftChoice: $('bHasGift').checked,
+                gifts,
+                active: $('bActive').checked,
+                contents,
+                giftPercentEnabled: $('bGiftPercentEnabled').checked,
+                giftPercent: Number($('bGiftPercent').value) || 0,
+                giftPercentNote: $('bGiftPercentNote').value.trim(),
+                updatedAt: serverTimestamp()
+            };
+            if (!data.name || !data.image) return alert('اسم الباكدج ورابط الصورة مطلوبان');
+            const cost = $('bCost').value ? Number($('bCost').value) : 0;
+
+            try {
+                let bundleId = id;
+                if (id) {
+                    await updateDoc(doc(db, 'bundles', id), data);
+                } else {
+                    const ref = await addDoc(collection(db, 'bundles'), { ...data, createdAt: serverTimestamp(), sortOrder: bundlesCache.length + 1 });
+                    bundleId = ref.id;
+                }
+                await setDoc(doc(db, 'costs', 'b_' + bundleId), {
+                    kind: 'bundle', refId: bundleId, cost, updatedAt: serverTimestamp()
+                });
+                resetBundleForm();
+            } catch (err) {
+                alert('خطأ في حفظ الباكدج: ' + err.message);
+            }
+        };
+
+        window.editBundle = (id) => {
+            const b = bundlesCache.find(x => x.id === id);
+            if (!b) return;
+            $('bEditId').value = id;
+            $('bName').value = b.name || '';
+            $('bPrice').value = b.price != null ? b.price : '';
+            $('bOldPrice').value = b.oldPrice != null ? b.oldPrice : '';
+            $('bCost').value = costFor('bundle', id) || '';
+            $('bStock').value = b.stock != null ? b.stock : 0;
+            $('bImage').value = b.image || '';
+            $('bDesc').value = b.desc || '';
+            $('bFreeShipping').checked = b.freeShipping === true;
+            $('bHasGift').checked = b.hasGiftChoice === true;
+            $('bGiftPercentEnabled').checked = b.giftPercentEnabled === true;
+            $('bGiftPercent').value = b.giftPercent != null ? b.giftPercent : 10;
+            $('bGiftPercentNote').value = b.giftPercentNote || '';
+            $('bActive').checked = b.active !== false;
+            setBundleContentsForm(b.contents);
+            setBundleGiftsForm(b.gifts);
+            $('bundleSubmit').textContent = 'حفظ التعديل';
+            $('bundleCancel').hidden = false;
+            $('bundleForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+        window.toggleBundleAvailability = async (id) => {
+            const b = bundlesCache.find(x => x.id === id);
+            if (!b) return;
+            const next = b.active !== false;
+            try {
+                await updateDoc(doc(db, 'bundles', id), { active: next, updatedAt: serverTimestamp() });
+                showToast(next ? 'تم تفعيل الباكدج ✅' : 'تم إيقاف الباكدج ✅');
+            } catch (e) { showToast('خطأ في تحديث الحالة', true); }
+        };
+
+        window.deleteBundle = async (id) => {
+            if (!confirm('هل أنت متأكد من حذف هذا الباكدج نهائيًا؟')) return;
+            try {
+                await deleteDoc(doc(db, 'bundles', id));
+            } catch (e) { alert('خطأ في حذف الباكدج'); }
+        };
+
+        window.seedDefaultBundles = async () => {
+            if (!confirm('سيتم إضافة الباكدجات الستة الافتراضية فقط إذا لم تكن موجودة في قاعدة البيانات. متابعة؟')) return;
+            try {
+                let count = 0;
+                for (const seed of DEFAULT_BUNDLES) {
+                    const exists = bundlesCache.find(b => b.seedId === seed.seedId);
+                    if (exists) continue;
+                    await addDoc(collection(db, 'bundles'), {
+                        ...seed,
+                        seedId: seed.seedId,
+                        createdAt: serverTimestamp(),
+                        sortOrder: seed.sortOrder
+                    });
+                    count++;
+                }
+                if (count === 0) showToast('الباكدجات موجودة مسبقاً');
+                else showToast(`تم إضافة ${count} باكدج افتراضي ✅`);
+            } catch (err) { alert('تعذر إضافة الباكدجات الافتراضية: ' + err.message); }
+        };
+
+        function renderPosBundles() {
+            const wrap = $('posBundleList');
+            if (!wrap) return;
+            const list = bundlesCache.filter(b => b.active !== false);
+            wrap.innerHTML = list.length
+                ? list.map(b => {
+                    const stock = Number(b.stock);
+                    const out = Number.isFinite(stock) && stock <= 0;
+                    return `
+                        <div class="pos-product ${out ? 'out' : ''}">
+                            <div>
+                                <b>${escapeHtml(b.name || '')}</b>
+                                <small>${money(b.price)} · المتاح: ${stock}${b.hasGiftChoice ? ' · 🎁 هدية من اختيار العميل' : ''}</small>
+                            </div>
+                            <button class="btn btn-approve btn-sm" ${out ? 'disabled' : ''} onclick="posAddBundle('${b.id}')">+</button>
+                        </div>`;
+                }).join('')
+                : '<p class="hint">لا توجد باكدجات متاحة.</p>';
+        }
+        window.renderPosBundles = renderPosBundles;
+
+        window.posAddBundle = (id) => {
+            const b = bundlesCache.find(x => x.id === id);
+            if (!b) return;
+            const stock = Number(b.stock) || 0;
+
+            // total bundle qty already in cart + 1 must not exceed stock
+            const inCart = posCart.filter(l => l.bundleId === id).reduce((s, l) => s + (Number(l.qty) || 0), 0);
+            if (inCart + 1 > stock) return alert('الكمية المطلوبة أكبر من المخزون المتاح');
+
+            let selectedGift = '';
+            if (b.hasGiftChoice) {
+                const gifts = Array.isArray(b.gifts) ? b.gifts.filter(g => g && String(g.name || '').trim()) : [];
+                if (gifts.length === 1) {
+                    selectedGift = String(gifts[0].name || '').trim();
+                } else if (gifts.length > 1) {
+                    const options = gifts.map((g, i) => `${i + 1}- ${g.name}`).join('\n');
+                    const ans = prompt('اختاري الهدية لهذا الباكدج:\n' + options + '\n\nاكتبي رقم الهدية أو اسمها:', '1');
+                    if (ans === null) return;
+                    const trimmed = String(ans).trim();
+                    const byNum = gifts[Number(trimmed) - 1];
+                    const byName = gifts.find(g => String(g.name || '').trim() === trimmed);
+                    selectedGift = String((byNum || byName || {}).name || trimmed).trim();
+                } else {
+                    const ans = prompt('اكتبي الهدية المختارة لهذا الباكدج:', '');
+                    if (ans === null) return;
+                    selectedGift = String(ans).trim();
+                }
+                if (!selectedGift) return alert('اختيار الهدية مطلوب لهذا الباكدج');
+            }
+
+            const itemId = 'bundle:' + id;
+            const key = itemId + '::باكدج::' + selectedGift;
+            const line = posCart.find(l => l.key === key);
+            if (line) line.qty++;
+            else posCart.push({
+                key, id: itemId, type: 'bundle', bundleId: id,
+                name: b.name || 'باكدج', size: 'باكدج',
+                price: Number(b.price) || 0, qty: 1,
+                contents: Array.isArray(b.contents) ? b.contents : [],
+                selectedGift: selectedGift || null,
+                giftPercentEnabled: b.giftPercentEnabled === true,
+                giftPercent: Number(b.giftPercent) || 0,
+                giftPercentNote: b.giftPercentNote || '',
+                giftValue: (b.giftPercentEnabled === true && Number(b.giftPercent) > 0)
+                    ? Math.round((Number(b.price) || 0) * (Number(b.giftPercent) || 0) / 100 * 100) / 100 : 0
+            });
+
+            renderPosCart();
+        };
+
+        /* ================= أكواد الخصم ================= */
+        let couponsCache = [];
+
+        function listenCoupons() {
+            onSnapshot(
+                collection(db, 'coupons'),
+                (snapshot) => {
+                    couponsCache = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderCouponsAdmin();
+                    updateCouponUsedCounts();
+                },
+                (err) => console.warn('تعذر تحميل أكواد الخصم:', err)
+            );
+        }
+
+        function renderCouponsAdmin() {
+            const body = $('couponsTableBody');
+            const countEl = $('couponsCount');
+            if (!body) return;
+            body.innerHTML = '';
+            if (countEl) countEl.textContent = `${couponsCache.length} كود`;
+
+            couponsCache.forEach(c => {
+                const active = c.active !== false;
+                const expired = couponExpired(c);
+                const maxUses = Number(c.maxUses) || 0;
+                const usedCount = Number(c.usedCount) || 0;
+                const typeLabel = c.type === 'fixed' ? `خصم ثابت ${money(c.value)}` : `خصم ${c.value}%`;
+                const expiry = c.expiresAt ? fmtDateTime(c.expiresAt) : 'لا ينتهي';
+                const row = document.createElement('tr');
+                if (!active || expired) row.className = 'row-out';
+
+                row.innerHTML = `
+                    <td class="cell-nowrap">${escapeHtml(c.code || c.id)}</td>
+                    <td>${typeLabel}</td>
+                    <td>${usedCount}${maxUses > 0 ? ' / ' + maxUses : ''}</td>
+                    <td class="cell-nowrap">${expiry}</td>
+                    <td>${c.freeShipping ? '<span class="pill pill-free">شحن مجاني</span>' : '—'}</td>
+                    <td>${active && !expired ? '<span class="pill pill-available">مفعل</span>' : '<span class="pill pill-inactive">موقف</span>'}</td>
+                    <td>
+                        <div class="row-actions">
+                            <button class="btn btn-sm" onclick="editCoupon('${c.id}')">تعديل</button>
+                            <button class="btn btn-sm" onclick="toggleCouponAvailability('${c.id}')">${active ? 'إيقاف' : 'تفعيل'}</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteCoupon('${c.id}')">حذف</button>
+                        </div>
+                    </td>
+                `;
+                body.appendChild(row);
+            });
+        }
+        window.renderCouponsAdmin = renderCouponsAdmin;
+
+        window.resetCouponForm = () => {
+            $('couponForm').reset();
+            $('cEditId').value = '';
+            $('cType').value = 'percent';
+            $('cValue').value = 0;
+            $('cMaxUses').value = 0;
+            $('cExpiresAt').value = '';
+            $('cUsedCount').value = 0;
+            $('cActive').checked = true;
+            $('cFreeShipping').checked = false;
+            $('couponSubmit').textContent = 'إضافة الكود';
+            $('couponCancel').hidden = true;
+        };
+
+        $('couponForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const id = $('cEditId').value;
+            const codeRaw = ($('cCode').value || '').trim();
+            const code = codeRaw.toLowerCase();
+            if (!code) return alert('اسم الكود مطلوب');
+            if (/[\s/]/.test(code)) return alert('لا يُسمح بمسافات أو شرطات في الكود');
+
+            const data = {
+                code: codeRaw,
+                type: $('cType').value,
+                value: Number($('cValue').value) || 0,
+                maxUses: Number($('cMaxUses').value) || 0,
+                usedCount: Number($('cUsedCount').value) || 0,
+                expiresAt: $('cExpiresAt').value || null,
+                active: $('cActive').checked,
+                freeShipping: $('cFreeShipping').checked,
+                updatedAt: serverTimestamp()
+            };
+
+            const docId = id || code;
+            try {
+                if (id) {
+                    const existing = couponsCache.find(c => c.id === id);
+                    if (existing && existing.code.toLowerCase() !== code) {
+                        // changing code -> move document
+                        await deleteDoc(doc(db, 'coupons', id));
+                        await setDoc(doc(db, 'coupons', docId), { ...data, createdAt: serverTimestamp() });
+                    } else {
+                        await updateDoc(doc(db, 'coupons', id), data);
+                    }
+                } else {
+                    const existing = couponsCache.find(c => c.code.toLowerCase() === code);
+                    if (existing) return alert('هذا الكود موجود مسبقاً');
+                    await setDoc(doc(db, 'coupons', docId), { ...data, createdAt: serverTimestamp() });
+                }
+                resetCouponForm();
+            } catch (err) { alert('خطأ في حفظ الكود: ' + err.message); }
+        };
+
+        window.editCoupon = (id) => {
+            const c = couponsCache.find(x => x.id === id);
+            if (!c) return;
+            $('cEditId').value = id;
+            $('cCode').value = c.code || '';
+            $('cType').value = c.type === 'fixed' ? 'fixed' : 'percent';
+            $('cValue').value = c.value != null ? c.value : '';
+            $('cMaxUses').value = c.maxUses != null ? c.maxUses : 0;
+            $('cExpiresAt').value = c.expiresAt ? new Date(c.expiresAt).toISOString().split('T')[0] : '';
+            $('cUsedCount').value = c.usedCount != null ? c.usedCount : 0;
+            $('cActive').checked = c.active !== false;
+            $('cFreeShipping').checked = c.freeShipping === true;
+            $('couponSubmit').textContent = 'حفظ التعديل';
+            $('couponCancel').hidden = false;
+        };
+
+        function updateCouponUsedCounts() {
+            const input = $('cUsedCount');
+            if (!input) return;
+            const id = input && $('cEditId') ? $('cEditId').value : '';
+            const c = couponsCache.find(x => x.id === id);
+            if (c && input) input.value = Number(c.usedCount) || 0;
+        }
+
+        window.toggleCouponAvailability = async (id) => {
+            const c = couponsCache.find(x => x.id === id);
+            if (!c) return;
+            const next = c.active !== false;
+            try {
+                await updateDoc(doc(db, 'coupons', id), { active: next, updatedAt: serverTimestamp() });
+                showToast(next ? 'تم تفعيل الكود ✅' : 'تم إيقاف الكود ✅');
+            } catch (e) { showToast('خطأ في تحديث الحالة', true); }
+        };
+
+        window.deleteCoupon = async (id) => {
+            if (!confirm('هل أنت متأكد من حذف هذا الكود نهائيًا؟')) return;
+            try {
+                await deleteDoc(doc(db, 'coupons', id));
+            } catch (e) { alert('خطأ في حذف الكود'); }
+        };
+
+        window.seedDefaultCoupon = async () => {
+            try {
+                const exists = couponsCache.find(c => c.code.toLowerCase() === COUPON_CODE_DEFAULT);
+                if (exists) {
+                    showToast('الكود الافتراضي موجود مسبقاً');
+                    return;
+                }
+                await setDoc(doc(db, 'coupons', COUPON_CODE_DEFAULT), {
+                    ...DEFAULT_COUPON,
+                    createdAt: serverTimestamp()
+                });
+                showToast(`تم إضافة الكود ${COUPON_CODE_DEFAULT} ✅`);
+            } catch (err) { alert('تعذر إضافة الكود الافتراضي: ' + err.message); }
+        };
+
+        /* ================= العملاء ================= */
+        function renderCustomers() {
+            const body = $('customersTableBody');
+            const countEl = $('customersCount');
+            if (!body) return;
+            body.innerHTML = '';
+
+            const term = ($('customerSearch') ? $('customerSearch').value : '').trim().toLowerCase();
+            const byPhone = {};
+            ordersCache.forEach(o => {
+                const phone = String(o.phone || '').replace(/\D/g, '');
+                if (!phone) return;
+                if (!byPhone[phone]) {
+                    byPhone[phone] = { name: o.name || '', phone, governorate: o.governorate || '', orders: [], total: 0 };
+                }
+                const c = byPhone[phone];
+                c.orders.push(o);
+                c.total += Number(o.total) || 0;
+                if (!c.name && o.name) c.name = o.name;
+                if (!c.governorate && o.governorate) c.governorate = o.governorate;
+            });
+
+            const customers = Object.values(byPhone).filter(c => {
+                if (!term) return true;
+                return c.name.toLowerCase().includes(term) || c.phone.includes(term);
+            }).sort((a, b) => b.orders.length - a.orders.length || b.total - a.total);
+
+            if (countEl) countEl.textContent = `${customers.length} عميل`;
+
+            customers.forEach(c => {
+                const last = c.orders.reduce((best, o) => {
+                    const d = orderDate(o);
+                    const bd = best ? orderDate(best) : null;
+                    return (d && (!bd || d > bd)) ? o : best;
+                }, null);
+                const lastDate = last ? (fmtDateTime(last.createdAt) || last.date || '—') : '—';
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <div>${escapeHtml(c.name || '—')}</div>
+                        <small>${escapeHtml(c.governorate || '—')}</small>
+                    </td>
+                    <td class="cell-nowrap">
+                        <div>${escapeHtml(c.phone)}</div>
+                        <button class="btn btn-wa btn-sm" style="margin-top:4px" onclick="openCustomerWA('${c.phone}', '${escapeHtml(c.name || '')}')">واتساب</button>
+                    </td>
+                    <td class="cell-nowrap">${escapeHtml(c.governorate || '—')}</td>
+                    <td class="cell-nowrap">${c.orders.length}</td>
+                    <td class="cell-nowrap">${money(c.total)}</td>
+                    <td class="cell-nowrap">${lastDate}</td>
+                    <td>${c.orders.length > 1 ? '<span class="pill pill-available">متكرر</span>' : '<span class="pill pill-inactive">جديد</span>'}</td>
+                    <td>
+                        <div class="row-actions">
+                            <button class="btn btn-sm" onclick="openCustomerWA('${c.phone}', '${escapeHtml(c.name || '')}')">مراسلة</button>
+                        </div>
+                    </td>
+                `;
+                body.appendChild(row);
+            });
+        }
+
+        /* ================= المصروفات ================= */
+        let expensesCache = [];
+
+        function listenExpenses() {
+            onSnapshot(
+                collection(db, 'expenses'),
+                (snapshot) => {
+                    expensesCache = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    expensesCache.sort((a, b) => {
+                        const da = expenseDate(a);
+                        const db2 = expenseDate(b);
+                        return da && db2 ? db2.getTime() - da.getTime() : 0;
+                    });
+                    renderExpensesAdmin();
+                    renderStats();
+                },
+                (err) => console.warn('تعذر تحميل المصروفات:', err)
+            );
+        }
+
+        function renderExpensesAdmin() {
+            const body = $('expensesTableBody');
+            const countEl = $('expensesCount');
+            const totalEl = $('expensesTotal');
+            if (!body) return;
+            body.innerHTML = '';
+
+            const list = filteredExpensesByDate();
+            const total = list.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+            if (countEl) countEl.textContent = `${list.length} مصروف`;
+            if (totalEl) totalEl.textContent = `إجمالي المصروفات في الفترة: ${money(total)}`;
+
+            list.forEach(e => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="cell-nowrap">${fmtDateTime(e.createdAt) || e.date || '—'}</td>
+                    <td>${escapeHtml(e.title || '—')}</td>
+                    <td class="cell-nowrap money-neg">${money(e.amount)}</td>
+                    <td class="cell-text">${escapeHtml(e.notes || '—')}</td>
+                    <td>
+                        <div class="row-actions">
+                            <button class="btn btn-sm" onclick="editExpense('${e.id}')">تعديل</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteExpense('${e.id}')">حذف</button>
+                        </div>
+                    </td>
+                `;
+                body.appendChild(row);
+            });
+        }
+        window.renderExpensesAdmin = renderExpensesAdmin;
+
+        window.resetExpenseForm = () => {
+            $('expenseForm').reset();
+            $('eEditId').value = '';
+            const today = new Date().toISOString().split('T')[0];
+            if ($('eDate')) $('eDate').value = today;
+            $('expenseSubmit').textContent = 'إضافة المصروف';
+            $('expenseCancel').hidden = true;
+        };
+
+        $('expenseForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const id = $('eEditId').value;
+            const data = {
+                title: ($('eTitle').value || '').trim(),
+                amount: Number($('eAmount').value) || 0,
+                date: $('eDate').value || new Date().toISOString().split('T')[0],
+                notes: ($('eNotes').value || '').trim(),
+                updatedAt: serverTimestamp()
+            };
+            if (!data.title || data.amount <= 0) return alert('العنوان والمبلغ مطلوبان');
+
+            try {
+                if (id) {
+                    await updateDoc(doc(db, 'expenses', id), data);
+                } else {
+                    await addDoc(collection(db, 'expenses'), { ...data, createdAt: serverTimestamp() });
+                }
+                resetExpenseForm();
+            } catch (err) { alert('خطأ في حفظ المصروف: ' + err.message); }
+        };
+
+        window.editExpense = (id) => {
+            const e = expensesCache.find(x => x.id === id);
+            if (!e) return;
+            $('eEditId').value = id;
+            $('eTitle').value = e.title || '';
+            $('eAmount').value = e.amount != null ? e.amount : '';
+            $('eDate').value = e.date || '';
+            $('eNotes').value = e.notes || '';
+            $('expenseSubmit').textContent = 'حفظ التعديل';
+            $('expenseCancel').hidden = false;
+        };
+
+        window.deleteExpense = async (id) => {
+            if (!confirm('هل أنت متأكد من حذف هذا المصروف نهائيًا؟')) return;
+            try {
+                await deleteDoc(doc(db, 'expenses', id));
+            } catch (e) { alert('خطأ في حذف المصروف'); }
+        };
+
+        /* ================= أسعار التكلفة ================= */
+        function listenCosts() {
+            onSnapshot(
+                collection(db, 'costs'),
+                (snapshot) => {
+                    costsCache = {};
+                    snapshot.forEach(d => { costsCache[d.id] = d.data(); });
+                    renderProductsAdmin();
+                    renderStats();
+                },
+                (err) => console.warn('تعذر تحميل أسعار التكلفة:', err)
+            );
+        }
+
+        /* ================= أسعار الشحن ================= */
+        let shippingCache = null;
+
+        function loadShippingSettings() {
+            const fallback = $('shipFallback');
+            const freeOver = $('shipFreeOver');
+            const freeEnabled = $('shipFreeEnabled');
+            if (!fallback || !freeOver || !freeEnabled) return;
+            fallback.value = DEFAULT_SHIPPING_FALLBACK;
+            freeOver.value = DEFAULT_FREE_OVER;
+            freeEnabled.checked = true;
+
+            getDoc(doc(db, 'settings', 'shipping')).then((snap) => {
+                shippingCache = snap.exists() ? snap.data() : null;
+                const s = shippingCache || {};
+                fallback.value = s.fallback != null ? s.fallback : DEFAULT_SHIPPING_FALLBACK;
+                freeOver.value = s.freeOver != null ? s.freeOver : DEFAULT_FREE_OVER;
+                freeEnabled.checked = s.freeOverEnabled !== false;
+                renderShippingRows();
+            }).catch((err) => console.warn('تعذر تحميل إعدادات الشحن:', err));
+        }
+
+        function renderShippingRows() {
+            const wrap = $('shippingRows');
+            if (!wrap) return;
+            const s = shippingCache || {};
+            const prices = s.prices && typeof s.prices === 'object' ? s.prices : {};
+            let html = '';
+            const base = (typeof SHIPPING_PRICES !== 'undefined' && SHIPPING_PRICES) || {};
+            GOVERNORATES.forEach(gov => {
+                const val = prices[gov] != null ? prices[gov] : (base[gov] ?? DEFAULT_SHIPPING_FALLBACK);
+                html += `
+                    <div class="ship-row">
+                        <label>${escapeHtml(gov)}</label>
+                        <input type="number" min="0" step="1" data-gov="${escapeHtml(gov)}" value="${val}">
+                    </div>`;
+            });
+            wrap.innerHTML = html;
+        }
+
+        $('shippingForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const fallback = Number($('shipFallback').value) || 0;
+            const freeOver = Number($('shipFreeOver').value) || 0;
+            const freeEnabled = $('shipFreeEnabled').checked;
+            const prices = {};
+            document.querySelectorAll('#shippingRows input[data-gov]').forEach(inp => {
+                const gov = inp.getAttribute('data-gov');
+                const v = Number(inp.value) || 0;
+                if (gov) prices[gov] = v;
+            });
+
+            try {
+                await setDoc(doc(db, 'settings', 'shipping'), {
+                    fallback,
+                    freeOver,
+                    freeOverEnabled: freeEnabled,
+                    prices,
+                    updatedAt: serverTimestamp()
+                });
+                shippingCache = { fallback, freeOver, freeOverEnabled: freeEnabled, prices };
+                document.dispatchEvent(new CustomEvent('mirad:settings'));
+                $('shippingMsg').textContent = 'تم حفظ أسعار الشحن ✅';
+                setTimeout(() => { if ($('shippingMsg')) $('shippingMsg').textContent = ''; }, 2500);
+            } catch (err) {
+                $('shippingMsg').textContent = 'تعذر الحفظ: ' + err.message;
+            }
+        };
+
+        window.resetShippingDefaults = () => {
+            $('shipFallback').value = DEFAULT_SHIPPING_FALLBACK;
+            $('shipFreeOver').value = DEFAULT_FREE_OVER;
+            $('shipFreeEnabled').checked = true;
+            renderShippingRows();
+        };
+
         /* ================= الكاشير ================= */
         let posCart = [];
+
+        function posKeyArg(key) {
+            return encodeURIComponent(key).replace(/'/g, '%27');
+        }
+
+        function posDecodeKey(key) {
+            try { return decodeURIComponent(key); } catch (e) { return key; }
+        }
+
+        function posTotalQty(productId) {
+            return posCart
+                .filter(l => l.id === productId)
+                .reduce((sum, l) => sum + (Number(l.qty) || 0), 0);
+        }
 
         function renderPosProducts() {
             const wrap = $('posProductList');
@@ -1272,11 +3555,21 @@
                     const stock = Number(p.stock);
                     const available = Number.isFinite(stock) ? stock : 0;
                     const out = available <= 0;
+                    const weights = productWeights(p);
+                    const priceLabel = weights.length
+                        ? `من ${money(Math.min(...weights.map(w => w.price)))}`
+                        : money(p.price);
+                    const weightSelect = weights.length
+                        ? `<select id="posWeight_${p.id}" class="pos-weight-select" aria-label="اختر الوزن">
+                               ${weights.map((w, i) => `<option value="${i}">${escapeHtml(w.label)} — ${money(w.price)}</option>`).join('')}
+                           </select>`
+                        : '';
                     return `
                         <div class="pos-product ${out ? 'out' : ''}">
                             <div>
                                 <b>${escapeHtml(p.name || '')}</b>
-                                <small>${money(p.price)} · المتاح: ${available}</small>
+                                <small>${priceLabel} · المتاح: ${available}</small>
+                                ${weightSelect}
                             </div>
                             <button class="btn btn-approve btn-sm" ${out ? 'disabled' : ''} onclick="posAdd('${p.id}')">+</button>
                         </div>`;
@@ -1288,38 +3581,89 @@
         window.posAdd = (id) => {
             const p = productsCache.find(x => x.id === id);
             if (!p) return;
-            const stock = Number(p.stock) || 0;
-            const line = posCart.find(l => l.id === id);
-            if (line) {
-                if (line.qty + 1 > stock) return alert('الكمية المطلوبة أكبر من المخزون المتاح');
-                line.qty++;
-            } else {
-                if (stock < 1) return alert('هذا المنتج غير متوفر في المخزون');
-                posCart.push({ id, name: p.name, price: Number(p.price) || 0, qty: 1 });
+
+            const baseStock = Number(p.stock) || 0;
+            const weights = productWeights(p);
+            let size = '—';
+            let price = Number(p.price) || 0;
+            let weightStock = null;
+
+            if (weights.length) {
+                const select = $('posWeight_' + id);
+                const index = select
+                    ? Math.max(0, Math.min(weights.length - 1, parseInt(select.value, 10) || 0))
+                    : 0;
+                size = weights[index].label;
+                price = weights[index].price;
+                weightStock = (weights[index].stock !== undefined && weights[index].stock !== null && Number.isFinite(Number(weights[index].stock)))
+                    ? Number(weights[index].stock) : null;
             }
+
+            const key = id + '::' + size;
+            const line = posCart.find(l => l.key === key);
+            const currentQtyForKey = line ? (Number(line.qty) || 0) : 0;
+            const currentQtyForProduct = posTotalQty(id);
+
+            if (weightStock !== null) {
+                if (currentQtyForKey + 1 > weightStock) return alert('الكمية المطلوبة أكبر من المخزون المتاح لهذا الوزن');
+            } else {
+                if (currentQtyForProduct + 1 > baseStock) return alert('الكمية المطلوبة أكبر من المخزون المتاح');
+            }
+
+            if (line) line.qty++;
+            else posCart.push({
+                key, id, name: p.name, size, price, qty: 1, weightStock,
+                giftPercentEnabled: p.giftPercentEnabled === true,
+                giftPercent: Number(p.giftPercent) || 0,
+                giftPercentNote: p.giftPercentNote || '',
+                giftValue: (p.giftPercentEnabled === true && Number(p.giftPercent) > 0)
+                    ? Math.round(price * (Number(p.giftPercent) || 0) / 100 * 100) / 100 : 0
+            });
+
             renderPosCart();
         };
 
-        window.posInc = (id) => {
-            const line = posCart.find(l => l.id === id);
-            const p = productsCache.find(x => x.id === id);
-            if (!line || !p) return;
-            const stock = Number(p.stock) || 0;
-            if (line.qty + 1 > stock) return alert('الكمية المطلوبة أكبر من المخزون المتاح');
+        window.posInc = (encodedKey) => {
+            const key = posDecodeKey(encodedKey);
+            const line = posCart.find(l => l.key === key);
+            if (!line) return;
+
+            if (line.type === 'bundle' && line.bundleId) {
+                const b = bundlesCache.find(x => x.id === line.bundleId);
+                const stock = Number(b && b.stock) || 0;
+                const inCart = posCart.filter(l => l.bundleId === line.bundleId).reduce((s, l) => s + (Number(l.qty) || 0), 0);
+                if (inCart + 1 > stock) return alert('الكمية المطلوبة أكبر من المخزون المتاح');
+            } else {
+                const p = productsCache.find(x => x.id === line.id);
+                if (!p) return;
+                const ws = productWeights(p);
+                const matchedWeight = ws.find(w => w.label === line.size);
+                const weightStock = (line.weightStock !== undefined && line.weightStock !== null)
+                    ? Number(line.weightStock)
+                    : (matchedWeight && matchedWeight.stock !== undefined && matchedWeight.stock !== null ? Number(matchedWeight.stock) : null);
+                if (Number.isFinite(weightStock)) {
+                    if ((Number(line.qty) || 0) + 1 > weightStock) return alert('الكمية المطلوبة أكبر من المخزون المتاح لهذا الوزن');
+                } else {
+                    const stock = Number(p.stock) || 0;
+                    if (posTotalQty(line.id) + 1 > stock) return alert('الكمية المطلوبة أكبر من المخزون المتاح');
+                }
+            }
             line.qty++;
             renderPosCart();
         };
 
-        window.posDec = (id) => {
-            const line = posCart.find(l => l.id === id);
+        window.posDec = (encodedKey) => {
+            const key = posDecodeKey(encodedKey);
+            const line = posCart.find(l => l.key === key);
             if (!line) return;
             line.qty--;
-            if (line.qty <= 0) posCart = posCart.filter(l => l.id !== id);
+            if (line.qty <= 0) posCart = posCart.filter(l => l.key !== key);
             renderPosCart();
         };
 
-        window.posRemove = (id) => {
-            posCart = posCart.filter(l => l.id !== id);
+        window.posRemove = (encodedKey) => {
+            const key = posDecodeKey(encodedKey);
+            posCart = posCart.filter(l => l.key !== key);
             renderPosCart();
         };
 
@@ -1333,20 +3677,24 @@
                 return;
             }
 
-            wrap.innerHTML = posCart.map(l => `
+            wrap.innerHTML = posCart.map(l => {
+                const size = l.size && l.size !== '—' ? ` - ${escapeHtml(l.size)}` : '';
+                const keyArg = posKeyArg(l.key);
+                return `
                 <div class="pos-line">
                     <div class="pos-line-info">
-                        <b>${escapeHtml(l.name)}</b>
-                        <small>${money(l.price)} × ${l.qty}</small>
+                        <b>${escapeHtml(l.name)}${size}</b>
+                        <small>${money(l.price)} × ${l.qty}${(l.selectedGift || l.gift) ? ` · هدية: ${escapeHtml(l.selectedGift || l.gift)}` : ''}${l.giftPercentEnabled ? ` · هدية ${Number(l.giftPercent) || 0}%${Number(l.giftValue) > 0 ? ` = ${money((Number(l.giftValue) || 0) * l.qty)}` : ''}` : ''}</small>
                     </div>
                     <div class="pos-qty">
-                        <button onclick="posDec('${l.id}')">−</button>
+                        <button onclick="posDec('${keyArg}')">−</button>
                         <span>${l.qty}</span>
-                        <button onclick="posInc('${l.id}')">+</button>
+                        <button onclick="posInc('${keyArg}')">+</button>
                     </div>
                     <b class="pos-line-total">${money(l.price * l.qty)}</b>
-                    <button class="pos-remove" onclick="posRemove('${l.id}')" title="إزالة">🗑</button>
-                </div>`).join('');
+                    <button class="pos-remove" onclick="posRemove('${keyArg}')" title="إزالة">🗑</button>
+                </div>`;
+            }).join('');
 
             renderPosTotals();
         }
@@ -1355,8 +3703,12 @@
             const subtotal = posCart.reduce((s, l) => s + l.price * l.qty, 0);
             const discount = Math.max(0, Number($('posDiscount').value) || 0);
             const shipping = Math.max(0, Number($('posShipping').value) || 0);
-            const total = Math.max(0, subtotal - discount + shipping);
-            return { subtotal, discount, shipping, total };
+            // قاعدة الشحن: أي باكدج مفعّل بـ freeShipping يجعل الشحن 0 لمسلسلة الطلب
+            const hasFreeBundle = posCart.some(l => l.type === 'bundle' && l.bundleId && bundlesCache.find(b => b.id === l.bundleId && b.active !== false)?.freeShipping === true);
+            const couponFreeShip = !!(typeof posAppliedCoupon !== 'undefined' && posAppliedCoupon && posAppliedCoupon.freeShipping);
+            const finalShipping = (hasFreeBundle || couponFreeShip) ? 0 : shipping;
+            const total = Math.max(0, subtotal - discount + finalShipping);
+            return { subtotal, discount, shipping: finalShipping, total };
         }
 
         function renderPosTotals() {
@@ -1372,6 +3724,37 @@
             el.className = 'pos-msg ' + (isError ? 'err' : 'ok');
         }
 
+        let posAppliedCoupon = null;
+        window.applyPosCoupon = async () => {
+            const code = (($('posCouponCode') && $('posCouponCode').value) || '').trim();
+            const msg = $('posCouponMsg');
+            if (!code) { posAppliedCoupon = null; if (msg) msg.textContent = ''; return; }
+            try {
+                const snap = await getDoc(doc(db, 'coupons', code.toLowerCase()));
+                if (!snap.exists()) { posAppliedCoupon = null; if (msg) msg.textContent = 'الكود غير موجود'; return; }
+                const c = { id: snap.id, ...snap.data() };
+                if (c.active === false) { posAppliedCoupon = null; if (msg) msg.textContent = 'الكود غير مفعل'; return; }
+                if (couponExpired(c)) { posAppliedCoupon = null; if (msg) msg.textContent = 'الكود منتهي الصلاحية'; return; }
+                const maxUses = Number(c.maxUses) || 0;
+                const usedCount = Number(c.usedCount) || 0;
+                if (maxUses > 0 && usedCount >= maxUses) { posAppliedCoupon = null; if (msg) msg.textContent = 'تم استهلاك الحد الأقصى للكود'; return; }
+                posAppliedCoupon = { code: String(c.code || snap.id), type: c.type === 'fixed' ? 'fixed' : 'percent', value: Number(c.value) || 0, freeShipping: c.freeShipping === true };
+                // auto-calc discount
+                const subtotal = posCart.reduce((s, l) => s + (Number(l.price)||0) * (Number(l.qty)||0), 0);
+                let discount = 0;
+                if (posAppliedCoupon.type === 'fixed') discount = Math.min(subtotal, posAppliedCoupon.value);
+                else discount = Math.min(subtotal, Math.round(subtotal * (posAppliedCoupon.value / 100)));
+                $('posDiscount').value = discount;
+                if (posAppliedCoupon.freeShipping) $('posShipping').value = 0;
+                if (msg) msg.textContent = 'تم تطبيق الكود: ' + posAppliedCoupon.code;
+                renderPosTotals();
+            } catch (e) {
+                console.error(e);
+                posAppliedCoupon = null;
+                if (msg) msg.textContent = 'تعذر التحقق من الكود';
+            }
+        };
+
         window.confirmPosOrder = async () => {
             if (!posCart.length) return posMsg('أضف منتجات للطلب أولاً.', true);
 
@@ -1384,7 +3767,17 @@
             if (!gov) return posMsg('اكتب المحافظة.', true);
 
             const { subtotal, discount, shipping, total } = posValues();
-            const items = posCart.map(l => ({ id: l.id, name: l.name, size: '—', price: l.price, qty: l.qty }));
+            const items = posCart.map(l => ({
+                id: l.id, name: l.name, size: l.size, price: l.price, qty: l.qty,
+                type: l.type || 'product', bundleId: l.bundleId || null,
+                contents: l.contents || null,
+                selectedGift: l.selectedGift || l.gift || null,
+                gift: l.selectedGift || l.gift || null,
+                giftPercentEnabled: l.giftPercentEnabled === true,
+                giftPercent: Number(l.giftPercent) || 0,
+                giftPercentNote: l.giftPercentNote || '',
+                giftValue: Number(l.giftValue) || 0
+            }));
             const customer = {
                 name,
                 phone,
@@ -1396,7 +3789,11 @@
                 transferRef: '',
                 notes: $('posNotes').value.trim()
             };
-            const cartSnapshot = posCart.map(l => ({ id: l.id, name: l.name, qty: l.qty }));
+            const cartSnapshot = posCart.map(l => ({
+                id: l.id, name: l.name, size: l.size, qty: l.qty,
+                type: l.type || 'product', bundleId: l.bundleId || null,
+                gift: l.gift || null
+            }));
             const btn = $('posConfirm');
 
             btn.disabled = true;
@@ -1408,40 +3805,121 @@
                 await runTransaction(db, async (tx) => {
                     const reads = [];
 
-                    // 1) قراءة كل المنتجات والتحقق من المخزون
-                    for (const line of cartSnapshot) {
-                        const ref = doc(db, 'products', line.id);
-                        const snap = await tx.get(ref);
-                        if (!snap.exists()) throw new Error(`المنتج "${line.name}" لم يعد موجودًا`);
-                        const stock = Number(snap.data().stock) || 0;
-                        if (stock < line.qty) {
-                            throw new Error(`الكمية المطلوبة من "${line.name}" أكبر من المتاح (${stock})`);
+                    // 1) تجميع الكميات لكل منتج (مهم لو نفس المنتج بأوزان مختلفة) - تجاهل الباكدجات
+                    const qtyByProduct = {};
+                    const qtyByBundle = {};
+                    cartSnapshot.forEach(line => {
+                        if (line.type === 'bundle' && line.bundleId) {
+                            qtyByBundle[line.bundleId] = (qtyByBundle[line.bundleId] || 0) + (Number(line.qty) || 0);
+                        } else {
+                            qtyByProduct[line.id] = (qtyByProduct[line.id] || 0) + (Number(line.qty) || 0);
                         }
-                        reads.push({ ref, stock });
-                    }
-
-                    // 2) خصم الكميات
-                    reads.forEach((r, i) => {
-                        tx.update(r.ref, { stock: r.stock - cartSnapshot[i].qty });
                     });
 
-                    // 3) حفظ الطلب
+                    let couponSnap = null;
+                    if (posAppliedCoupon && posAppliedCoupon.code) {
+                        couponSnap = await tx.get(doc(db, 'coupons', String(posAppliedCoupon.code).toLowerCase()));
+                    }
+
+                    // 2) قراءة كل المنتجات والتحقق من المخزون (يدعم مخزون الوزن)
+                    for (const [productId, qty] of Object.entries(qtyByProduct)) {
+                        const line = cartSnapshot.find(l => l.id === productId);
+                        const productName = line ? line.name : productId;
+                        const ref = doc(db, 'products', productId);
+                        const snap = await tx.get(ref);
+                        if (!snap.exists()) throw new Error(`المنتج "${productName}" لم يعد موجودًا`);
+                        const data = snap.data() || {};
+                        const weights = Array.isArray(data.weights) ? data.weights.map(w => ({ ...w })) : [];
+                        const weightReq = {};
+                        cartSnapshot.filter(l => l.id === productId && l.type !== 'bundle').forEach(l => {
+                            const sz = String(l.size || '').trim();
+                            if (sz && sz !== 'حجم واحد' && sz !== '—') weightReq[sz] = (weightReq[sz] || 0) + (Number(l.qty) || 0);
+                        });
+                        if (Object.keys(weightReq).length && weights.length) {
+                            for (const [label, wQty] of Object.entries(weightReq)) {
+                                const w = weights.find(x => String(x.label || x.size || '').trim() === label);
+                                if (w && Number.isFinite(Number(w.stock)) && Number(w.stock) < wQty) {
+                                    throw new Error(`الكمية المطلوبة من "${productName}" (${label}) أكبر من المتاح (${Number(w.stock)})`);
+                                }
+                            }
+                        } else {
+                            const stock = Number(data.stock) || 0;
+                            if (stock < qty) throw new Error(`الكمية المطلوبة من "${productName}" أكبر من المتاح (${stock})`);
+                        }
+                        reads.push({ ref, stock: Number(data.stock) || 0, qty, weights, weightReq, data });
+                    }
+
+                    // 2b) قراءة الباكدجات والتحقق من مخزونها
+                    for (const [bundleId, qty] of Object.entries(qtyByBundle)) {
+                        const line = cartSnapshot.find(l => l.bundleId === bundleId);
+                        const name = line ? line.name : bundleId;
+                        const ref = doc(db, 'bundles', bundleId);
+                        const snap = await tx.get(ref);
+                        if (!snap.exists()) throw new Error(`الباكدج "${name}" لم يعد موجودًا`);
+                        const stock = Number(snap.data().stock) || 0;
+                        if (stock < qty) {
+                            throw new Error(`الكمية المطلوبة من "${name}" أكبر من المتاح (${stock})`);
+                        }
+                        reads.push({ ref, stock, qty });
+                    }
+
+                    // 3) خصم الكميات
+                    reads.forEach(r => {
+                        if (r.weights && Array.isArray(r.weights) && r.weightReq && Object.keys(r.weightReq).length) {
+                            let changed = false;
+                            for (const [label, wQty] of Object.entries(r.weightReq)) {
+                                const idx = r.weights.findIndex(w => String(w.label || w.size || '').trim() === label);
+                                if (idx >= 0 && Number.isFinite(Number(r.weights[idx].stock))) {
+                                    r.weights[idx].stock = Math.max(0, Number(r.weights[idx].stock) - wQty);
+                                    changed = true;
+                                }
+                            }
+                            if (changed) {
+                                const updates = { weights: r.weights };
+                                if (r.weights.every(w => Number.isFinite(Number(w.stock)))) {
+                                    updates.stock = r.weights.reduce((s, w) => s + (Number(w.stock) || 0), 0);
+                                } else {
+                                    updates.stock = Math.max(0, (Number(r.stock) || 0) - r.qty);
+                                }
+                                tx.update(r.ref, updates);
+                                return;
+                            }
+                        }
+                        tx.update(r.ref, { stock: Math.max(0, (Number(r.stock) || 0) - r.qty) });
+                    });
+
+                    if (couponSnap && couponSnap.exists()) {
+                        const c = couponSnap.data() || {};
+                        const maxUses = Number(c.maxUses) || 0;
+                        const usedCount = Number(c.usedCount) || 0;
+                        if (c.active !== false && !couponExpired(c) && (maxUses <= 0 || usedCount < maxUses)) {
+                            tx.update(couponSnap.ref, { usedCount: usedCount + 1 });
+                        }
+                    }
+
+                    // 4) حفظ الطلب
                     tx.set(orderRef, {
                         ...customer,
                         items,
                         subtotal, discount, shipping, total,
+                        couponCode: posAppliedCoupon ? posAppliedCoupon.code : null,
+                        couponFreeShipping: !!(posAppliedCoupon && posAppliedCoupon.freeShipping),
                         status: 'جديد',
+                        stockDeducted: true,
                         source: 'pos',
                         date: new Date().toLocaleString('ar-EG'),
+                        dateISO: new Date().toISOString(),
                         createdAt: serverTimestamp()
                     });
                 });
 
                 posCart = [];
                 renderPosCart();
-                ['posName', 'posPhone', 'posGov', 'posTown', 'posAddress', 'posLandmark', 'posNotes'].forEach(id => { $(id).value = ''; });
+                ['posName', 'posPhone', 'posGov', 'posTown', 'posAddress', 'posLandmark', 'posNotes', 'posCouponCode'].forEach(id => { const el=$(id); if(el) el.value = ''; });
                 $('posDiscount').value = 0;
                 $('posShipping').value = 0;
+                posAppliedCoupon = null;
+                if ($('posCouponMsg')) $('posCouponMsg').textContent = '';
                 renderPosTotals();
 
                 posMsg(`تم حفظ الطلب بنجاح ✅ <button class="btn btn-approve btn-sm" onclick="printInvoice('${orderRef.id}')">🧾 طباعة الفاتورة</button>`, false);
