@@ -22,7 +22,7 @@ const rvComment = document.getElementById("rvComment");
 const rvSubmit  = document.getElementById("rvSubmit");
 const rvMsgEl   = document.getElementById("rvMsg");
 const rvList    = document.getElementById("liveReviews");
-const rvStatic  = document.getElementById("featuredReviews");
+const rvEmpty   = document.getElementById("reviewsEmpty");
 
 let rvBusy = false;
 
@@ -40,11 +40,14 @@ function renderReviews(rows) {
   rvList.textContent = "";
 
   if (!rows.length) {
-    if (rvStatic) rvStatic.hidden = false;
     rvList.hidden = true;
+    if (rvEmpty) {
+      rvEmpty.textContent = "لا توجد تعليقات منشورة حالياً — شاركينا تجربتك!";
+      rvEmpty.hidden = false;
+    }
     return;
   }
-  if (rvStatic) rvStatic.hidden = true;
+  if (rvEmpty) rvEmpty.hidden = true;
   rvList.hidden = false;
 
   rows.forEach(function (r) {
@@ -111,9 +114,11 @@ function loadReviews() {
     },
     function (err) {
       console.error("تعذر تحميل التعليقات:", err);
-      if (rvStatic && (!rvList.children || rvList.children.length === 0)) {
-        rvStatic.hidden = false;
-        rvList.hidden = true;
+      if (rvList && rvList.children.length) return;
+      if (rvList) rvList.hidden = true;
+      if (rvEmpty) {
+        rvEmpty.textContent = "تعذر تحميل التعليقات حالياً — حاولي تحديث الصفحة.";
+        rvEmpty.hidden = false;
       }
     }
   );

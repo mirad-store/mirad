@@ -18,22 +18,6 @@ export const SITE_CONTENT_GROUPS = [
         inputmode: "numeric",
         hint: "مثال: 201107125799 — يُستخدم في كل أزرار واتساب بالموقع تلقائيًا."
       },
-      {
-        key: "shipping_fallback",
-        label: "تكلفة الشحن الافتراضية (ج.م)",
-        fallback: "100",
-        type: "number",
-        inputmode: "decimal",
-        hint: "تُستخدم للمحافظات غير المسجلة في جدول أسعار الشحن."
-      },
-      {
-        key: "shipping_free_over",
-        label: "حد الشحن المجاني (0 = بدون شحن مجاني)",
-        fallback: "1000",
-        type: "number",
-        inputmode: "decimal",
-        hint: "عند تجاوز إجمالي السلة لهذا المبلغ يصبح الشحن مجانيًا."
-      }
     ]
   },
   {
