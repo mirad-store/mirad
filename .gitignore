@@ -1,1 +1,9 @@
 *.jfif
+
+# Local-only GitHub token files (do NOT commit)
+admin/token.local.json
+admin/token.local.js
+admin/token.local.txt
+admin/*.local.json
+admin/*.local.js
+admin/*.local.txt
