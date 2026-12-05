@@ -1406,6 +1406,18 @@
     <!-- منتجات الموقع الافتراضية (لاستيرادها عند الحاجة فقط) -->
     <script src="../js/products.js"></script>
 
+    <!-- Safe fallbacks so tabs keep working even if a module fails to load -->
+    <script>
+        window.switchTab = window.switchTab || function (tab, btn) {
+            document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+            document.querySelectorAll('.content-section').forEach(function (s) { s.classList.remove('active'); });
+            var section = document.getElementById(tab + 'Section');
+            if (section) section.classList.add('active');
+            var target = btn || document.querySelector('.tab-btn[data-tab="' + tab + '"]');
+            if (target) target.classList.add('active');
+        };
+        window.onGitHubTokenInput = window.onGitHubTokenInput || function () {};
+    </script>
     <script type="module">
         import { auth, db } from './firebase-config.js';
         import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -1414,12 +1426,40 @@
             addDoc, updateDoc, deleteDoc, serverTimestamp, runTransaction,
             writeBatch, setDoc
         } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-        import { SITE_CONTENT_GROUPS } from '../js/site-content-config.js';
-        import {
-            SKINS, DEFAULT_SKIN_ID, normalizeSkinId, getSkinMeta,
-            computeEffectiveSkin, mostRecentThursday, nextThursdayMidnight,
-            formatSkinDateTime
-        } from '../js/site-skin-core.js';
+        // Safe dynamic loads: a 404 / parse error in these helper files must not abort the whole admin module.
+        let SITE_CONTENT_GROUPS = [];
+        try {
+            const __contentCfg = await import('../js/site-content-config.js');
+            if (Array.isArray(__contentCfg.SITE_CONTENT_GROUPS)) SITE_CONTENT_GROUPS = __contentCfg.SITE_CONTENT_GROUPS;
+        } catch (e) { console.warn('site-content-config.js not loaded; editable fields will be empty.', e); }
+
+        const DEFAULT_SKIN_ID_FALLBACK = 'mirad1';
+        const FALLBACK_SKINS = [
+            { id: 'mirad1', name: 'ميراد 1', tagline: 'الكلاسيكي الدافئ', description: '' },
+            { id: 'mirad2', name: 'ميراد 2', tagline: 'البطاقة الهرمية المتوازنة', description: '' },
+            { id: 'mirad3', name: 'ميراد 3', tagline: 'متعدد الخيارات والسعر الفوري', description: '' },
+            { id: 'mirad4', name: 'ميراد 4', tagline: 'التفاصيل والفوائد وطريقة الاستخدام', description: '' },
+            { id: 'mirad5', name: 'ميراد 5', tagline: 'العرض الأفقي والكتالوج المنظّم', description: '' }
+        ];
+        let SKINS = FALLBACK_SKINS;
+        let DEFAULT_SKIN_ID = DEFAULT_SKIN_ID_FALLBACK;
+        let normalizeSkinId = (v) => (SKINS.some(s => s.id === String(v || '').trim().toLowerCase()) ? String(v || '').trim().toLowerCase() : DEFAULT_SKIN_ID);
+        let getSkinMeta = (v) => SKINS.find(s => s.id === normalizeSkinId(v)) || SKINS[0];
+        let computeEffectiveSkin = (o) => ({ skinId: normalizeSkinId(o && o.skin), manualSkin: normalizeSkinId(o && o.skin), baseSkin: normalizeSkinId(o && o.skin), autoEnabled: false, nextSwitchAt: null });
+        let mostRecentThursday = (d) => { const x = new Date(d || Date.now()); return x.toISOString(); };
+        let nextThursdayMidnight = (d) => { const x = new Date(d || Date.now()); return x.toISOString(); };
+        let formatSkinDateTime = (v) => (v ? new Date(v).toLocaleString('ar-EG') : '—');
+        try {
+            const __skin = await import('../js/site-skin-core.js');
+            if (Array.isArray(__skin.SKINS) && __skin.SKINS.length) SKINS = __skin.SKINS;
+            if (__skin.DEFAULT_SKIN_ID) DEFAULT_SKIN_ID = __skin.DEFAULT_SKIN_ID;
+            if (typeof __skin.normalizeSkinId === 'function') normalizeSkinId = __skin.normalizeSkinId;
+            if (typeof __skin.getSkinMeta === 'function') getSkinMeta = __skin.getSkinMeta;
+            if (typeof __skin.computeEffectiveSkin === 'function') computeEffectiveSkin = __skin.computeEffectiveSkin;
+            if (typeof __skin.mostRecentThursday === 'function') mostRecentThursday = __skin.mostRecentThursday;
+            if (typeof __skin.nextThursdayMidnight === 'function') nextThursdayMidnight = __skin.nextThursdayMidnight;
+            if (typeof __skin.formatSkinDateTime === 'function') formatSkinDateTime = __skin.formatSkinDateTime;
+        } catch (e) { console.warn('site-skin-core.js not loaded; using built-in skin fallbacks.', e); }
 
         /* ================= أدوات مساعدة ================= */
         const $ = (id) => document.getElementById(id);
