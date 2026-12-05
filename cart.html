@@ -17,14 +17,14 @@
     <div class="header-in">
       <a href="index.html" class="logo">
         <img src="images/logo-mirad.jpg" alt="لوجو ميراد">
-        <div>ميراد<small>Mirad · الأعشاب الطبيعية</small></div>
+        <div><b data-content="store_name">ميراد</b><small data-content="store_tagline">Mirad · الأعشاب الطبيعية</small></div>
       </a>
       <nav class="main-nav" id="mainNav">
-        <a href="index.html">الرئيسية</a>
-        <a href="shop.html">المنتجات</a>
-        <a href="bundles.html">الباكدجات</a>
-        <a href="about.html">من نحن</a>
-        <a href="contact.html">تواصل معنا</a>
+        <a href="index.html" data-content="nav_home">الرئيسية</a>
+        <a href="shop.html" data-content="nav_products">المنتجات</a>
+        <a href="bundles.html" data-content="nav_bundles">الباكدجات</a>
+        <a href="about.html" data-content="nav_about">من نحن</a>
+        <a href="contact.html" data-content="nav_contact">تواصل معنا</a>
       </nav>
       <div class="header-actions">
         <a href="cart.html" class="cart-btn" title="سلة المشتريات">🛒<span class="cart-count" id="cartCount">0</span></a>
@@ -35,8 +35,8 @@
 
   <section class="page-head">
     <div class="container">
-      <h1>سلة المشتريات 🛒</h1>
-      <div class="crumbs">سلتك جاهزة؟ راجعي طلبك، سيبي بياناتك، وإحنا هنوصلهولك لحد عندك</div>
+      <h1 data-content="cart_title">سلة المشتريات 🛒</h1>
+      <div class="crumbs" data-content="cart_crumbs">سلتك جاهزة؟ راجعي طلبك، سيبي بياناتك، وإحنا هنوصلهولك لحد عندك</div>
     </div>
   </section>
 
@@ -50,81 +50,81 @@
 
       <!-- بيانات الشحن -->
       <form class="form" onsubmit="checkoutWA(event)" id="checkoutForm" style="display:none">
-        <h3>📋 بيانات الشحن</h3>
+        <h3 data-content="cart_checkout_title">📋 بيانات الشحن</h3>
 
         <div class="field">
-          <label for="fName">الاسم بالكامل *</label>
-          <input id="fName" type="text" placeholder="مثال: أحمد محمود عبد العال" required>
+          <label for="fName" data-content="cart_name_label">الاسم بالكامل *</label>
+          <input id="fName" type="text" data-content-placeholder="cart_name_placeholder" placeholder="مثال: أحمد محمود عبد العال" required>
         </div>
 
         <div class="field">
-          <label for="fPhone">رقم الواتساب للمتابعة *</label>
-          <input id="fPhone" type="tel" placeholder="01xxxxxxxxx (11 رقم)" required>
+          <label for="fPhone" data-content="cart_phone_label">رقم الواتساب للمتابعة *</label>
+          <input id="fPhone" type="tel" data-content-placeholder="cart_phone_placeholder" placeholder="01xxxxxxxxx (11 رقم)" required>
         </div>
 
         <div class="field">
-          <label for="fCity">المحافظة *</label>
+          <label for="fCity" data-content="cart_city_label">المحافظة *</label>
           <select id="fCity" required>
             <option value="" disabled selected>اختر محافظتك…</option>
           </select>
         </div>
 
         <div class="field">
-          <label for="fTown">المدينة / المركز *</label>
-          <input id="fTown" type="text" placeholder="مثال: مدينة نصر أو مركز قنا" required>
+          <label for="fTown" data-content="cart_town_label">المدينة / المركز *</label>
+          <input id="fTown" type="text" data-content-placeholder="cart_town_placeholder" placeholder="مثال: مدينة نصر أو مركز قنا" required>
         </div>
 
         <div class="field">
-          <label for="fAddress">العنوان بالتفصيل *</label>
-          <input id="fAddress" type="text" placeholder="اسم الشارع / رقم العقار / الدور / الشقة" required>
+          <label for="fAddress" data-content="cart_address_label">العنوان بالتفصيل *</label>
+          <input id="fAddress" type="text" data-content-placeholder="cart_address_placeholder" placeholder="اسم الشارع / رقم العقار / الدور / الشقة" required>
         </div>
 
         <div class="field">
-          <label for="fLandmark">علامة مميزة قريبة منك (اختياري)</label>
-          <input id="fLandmark" type="text" placeholder="مثال: بجوار مسجد النور">
+          <label for="fLandmark" data-content="cart_landmark_label">علامة مميزة قريبة منك (اختياري)</label>
+          <input id="fLandmark" type="text" data-content-placeholder="cart_landmark_placeholder" placeholder="مثال: بجوار مسجد النور">
         </div>
 
         <div class="field">
-          <label class="lbl-block">💳 طريقة الدفع *</label>
+          <label class="lbl-block" data-content="cart_payment_label">💳 طريقة الدفع *</label>
           <label class="pay-opt"><input type="radio" name="pay" value="كاش عند الاستلام" checked>
-            💵 الدفع كاش عند الاستلام (موصى به)</label>
+            <span data-content="cart_pay_cash">💵 الدفع كاش عند الاستلام (موصى به)</span></label>
           <label class="pay-opt"><input type="radio" name="pay" value="تحويل مقدم">
-            📲 تحويل مقدم الشحن (اتصالات كاش / إنستا باي)</label>
+            <span data-content="cart_pay_transfer">📲 تحويل مقدم الشحن (اتصالات كاش / إنستا باي)</span></label>
         </div>
 
         <!-- قسم التحويل المقدم -->
         <div id="transferBox" style="display:none">
           <div class="pay-note">
-            <div>مقدم الشحن المطلوب تحويله الآن: <b id="payAmount">—</b></div>
+            <div><span data-content="cart_transfer_title">مقدم الشحن المطلوب تحويله الآن:</span> <b id="payAmount">—</b></div>
             <ol class="pay-steps">
-              <li>حوّل المبلغ على <b>اتصالات كاش: <span dir="ltr">01107125799</span></b>
-                <button type="button" class="copy-btn" onclick="copyNum(this)">📋 نسخ</button>
-                <span id="instaRow" style="display:none"><br>إنستا باي: <b dir="ltr" id="payInsta"></b>
-                <button type="button" class="copy-btn" onclick="copyNum(this)">📋 نسخ</button></span>
+              <li><span data-content="cart_transfer_cash_label">حوّل المبلغ على <b>اتصالات كاش:</b></span> <b><span dir="ltr">01107125799</span></b>
+                <button type="button" class="copy-btn" onclick="copyNum(this)" data-content="cart_copy_btn">📋 نسخ</button>
+                <span id="instaRow" style="display:none"><br><span data-content="cart_transfer_insta_label">إنستا باي:</span> <b dir="ltr" id="payInsta"></b>
+                <button type="button" class="copy-btn" onclick="copyNum(this)" data-content="cart_copy_btn">📋 نسخ</button></span>
               </li>
-              <li>خد <b>اسكرين شوت</b> لإثبات التحويل 📸</li>
-              <li>اكتب رقم عملية التحويل في الخانة اللي تحت</li>
-              <li>بعد ما يفتح الواتساب: <b>أرفق الصورة في نفس الرسالة قبل ما تبعتها</b> ✅</li>
+              <li data-content="cart_transfer_step_2">خد <b>اسكرين شوت</b> لإثبات التحويل 📸</li>
+              <li data-content="cart_transfer_step_3">اكتب رقم عملية التحويل في الخانة اللي تحت</li>
+              <li data-content="cart_transfer_step_4">بعد ما يفتح الواتساب: <b>أرفق الصورة في نفس الرسالة قبل ما تبعتها</b> ✅</li>
             </ol>
           </div>
           <div class="field">
-            <label for="fTransferRef">رقم عملية التحويل / آخر 4 أرقام *</label>
-            <input id="fTransferRef" type="text" placeholder="مثال: 4821">
+            <label for="fTransferRef" data-content="cart_transfer_ref_label">رقم عملية التحويل / آخر 4 أرقام *</label>
+            <input id="fTransferRef" type="text" data-content-placeholder="cart_transfer_ref_placeholder" placeholder="مثال: 4821">
           </div>
         </div>
 
         <div class="field">
-          <label for="fNotes">ملاحظات (اختياري)</label>
-          <textarea id="fNotes" placeholder="أي طلب خاص أو تفاصيل إضافية…"></textarea>
+          <label for="fNotes" data-content="cart_notes_label">ملاحظات (اختياري)</label>
+          <textarea id="fNotes" data-content-placeholder="cart_notes_placeholder" placeholder="أي طلب خاص أو تفاصيل إضافية…"></textarea>
         </div>
 
         <label class="agree">
           <input id="fAgree" type="checkbox" required>
-          ✍️ أؤكد أن البيانات المكتوبة صحيحة وأتحمل مسئولية أثمنة الرجوع في حال اختلفت.
+          <span data-content="cart_agree">✍️ أؤكد أن البيانات المكتوبة صحيحة وأتحمل مسئولية أثمنة الرجوع في حال اختلفت.</span>
         </label>
 
-        <button type="submit" class="btn btn-wa" style="width:100%;margin-top:12px">✅ تأكيد الطلب عبر واتساب</button>
-        <p style="font-size:13px;color:var(--muted);margin-top:10px;text-align:center">
+        <button type="submit" class="btn btn-wa" data-content="cart_submit" style="width:100%;margin-top:12px">✅ تأكيد الطلب عبر واتساب</button>
+        <p data-content="cart_hint" style="font-size:13px;color:var(--muted);margin-top:10px;text-align:center">
           هينفتح واتساب برسالة جاهزة فيها كل تفاصيل أوردر — أرسلها وهنأكدلك التفاصيل هناك 💚
         </p>
       </form>

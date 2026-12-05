@@ -28,17 +28,17 @@
     <div class="header-in">
       <a href="index.html" class="logo">
         <img src="images/logo-mirad.jpg" alt="لوجو ميراد">
-        <div>ميراد<small>Mirad · الأعشاب الطبيعية</small></div>
+        <div><b data-content="store_name">ميراد</b><small data-content="store_tagline">Mirad · الأعشاب الطبيعية</small></div>
       </a>
       <nav class="main-nav" id="mainNav">
-        <a href="index.html">الرئيسية</a>
-        <a href="shop.html" class="active">المنتجات</a>
-        <a href="bundles.html">الباكدجات</a>
-        <a href="about.html">من نحن</a>
-        <a href="contact.html">تواصل معنا</a>
+        <a href="index.html" data-content="nav_home">الرئيسية</a>
+        <a href="shop.html" data-content="nav_products" class="active">المنتجات</a>
+        <a href="bundles.html" data-content="nav_bundles">الباكدجات</a>
+        <a href="about.html" data-content="nav_about">من نحن</a>
+        <a href="contact.html" data-content="nav_contact">تواصل معنا</a>
       </nav>
       <div class="header-actions">
-        <a href="cart.html" class="cart-btn" title="سلة المشتريات">🛒<span class="cart-count" id="cartCount">0</span></a>
+        <a href="cart.html" class="cart-btn" data-content-placeholder="cart_btn_title" title="سلة المشتريات">🛒<span class="cart-count" id="cartCount">0</span></a>
         <button class="menu-btn" onclick="toggleMenu()" aria-label="القائمة">☰</button>
       </div>
     </div>
@@ -46,8 +46,8 @@
 
   <section class="page-head">
     <div class="container">
-      <h1>منتجات ميراد</h1>
-      <div class="crumbs">كل تركيباتنا من قلب الطبيعة.. وبنحب نكون صحبة ليك ولشعرك</div>
+      <h1 data-content="shop_title">منتجات ميراد</h1>
+      <div class="crumbs" data-content="shop_crumbs">كل تركيباتنا من قلب الطبيعة.. وبنحب نكون صحبة ليك ولشعرك</div>
     </div>
   </section>
 
@@ -55,9 +55,9 @@
   <section class="section" style="padding-bottom:0" id="bundles" data-bundles-section hidden>
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">عروض مجمعة</span>
-        <h2>باكدجات ميراد</h2>
-        <p>اختاري روتينك المتكامل بكميات أوفر — وباكدجات كثيرة بشحن مجاني.</p>
+        <span class="eyebrow" data-content="shop_bundles_eyebrow">عروض مجمعة</span>
+        <h2 data-content="shop_bundles_title">باكدجات ميراد</h2>
+        <p data-content="shop_bundles_sub">اختاري روتينك المتكامل بكميات أوفر — وباكدجات كثيرة بشحن مجاني.</p>
       </div>
       <div class="bundles-grid" data-bundles></div>
     </div>
@@ -66,9 +66,9 @@
   <section class="section">
     <div class="container">
       <div class="filter-bar" id="filterBar">
-        <button class="filter-btn active" onclick="filterShop('all', this)">الكل</button>
-        <button class="filter-btn" onclick="filterShop('hair', this)">العناية بالشعر</button>
-        <button class="filter-btn" onclick="filterShop('body', this)">العناية بالبشرة والجسم</button>
+        <button class="filter-btn active" onclick="filterShop('all', this)" data-content="shop_filter_all">الكل</button>
+        <button class="filter-btn" onclick="filterShop('hair', this)" data-content="shop_filter_hair">العناية بالشعر</button>
+        <button class="filter-btn" onclick="filterShop('body', this)" data-content="shop_filter_body">العناية بالبشرة والجسم</button>
       </div>
       <div class="p-grid" id="shopGrid"></div>
     </div>
@@ -80,29 +80,29 @@
         <div class="f-logo"><img src="images/logo-mirad.jpg" alt="ميراد"><span>ميراد · Mirad</span></div>
         <p data-content="footer_tagline">متجرك المتخصص في الأعشاب الطبيعية للعناية بالشعر والبشرة — جودة مصرية تليق بجمالك.</p>
         <div class="socials">
-          <a href="https://www.facebook.com/share/1FjuwmupKT/" target="_blank" title="فيسبوك"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://www.instagram.com/mirad___eg/" target="_blank" title="إنستجرام"><i class="fab fa-instagram"></i></a>
-          <a href="https://wa.me/201107125799" target="_blank" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.facebook.com/share/1FjuwmupKT/" target="_blank" title="فيسبوك" data-content-placeholder="social_facebook_title"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/mirad___eg/" target="_blank" title="إنستجرام" data-content-placeholder="social_instagram_title"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/201107125799" target="_blank" title="واتساب" data-content-placeholder="social_whatsapp_title"><i class="fab fa-whatsapp"></i></a>
         </div>
       </div>
       <div>
-        <h4>روابط سريعة</h4>
+        <h4 data-content="footer_links_title">روابط سريعة</h4>
         <ul>
-          <li><a href="index.html">الرئيسية</a></li>
-          <li><a href="shop.html">المنتجات</a></li>
-          <li><a href="about.html">من نحن</a></li>
-          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="index.html" data-content="nav_home">الرئيسية</a></li>
+          <li><a href="shop.html" data-content="nav_products">المنتجات</a></li>
+          <li><a href="about.html" data-content="nav_about">من نحن</a></li>
+          <li><a href="contact.html" data-content="nav_contact">تواصل معنا</a></li>
         </ul>
       </div>
       <div>
-        <h4>الأقسام</h4>
+        <h4 data-content="footer_categories_title">الأقسام</h4>
         <ul>
-          <li><a href="shop.html">العناية بالشعر</a></li>
-          <li><a href="shop.html">العناية بالبشرة والجسم</a></li>
+          <li><a href="shop.html" data-content="footer_category_hair">العناية بالشعر</a></li>
+          <li><a href="shop.html" data-content="footer_category_body">العناية بالبشرة والجسم</a></li>
         </ul>
       </div>
       <div>
-        <h4>تواصل معنا</h4>
+        <h4 data-content="footer_contact_title">تواصل معنا</h4>
         <p data-content="footer_phone">📞 01107125799</p>
         <p data-content="footer_hours">⏰ يومياً من 10 صباحاً حتى 10 مساءً</p>
       </div>

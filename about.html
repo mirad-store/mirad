@@ -28,17 +28,17 @@
     <div class="header-in">
       <a href="index.html" class="logo">
         <img src="images/logo-mirad.jpg" alt="لوجو ميراد">
-        <div>ميراد<small>Mirad · الأعشاب الطبيعية</small></div>
+        <div><b data-content="store_name">ميراد</b><small data-content="store_tagline">Mirad · الأعشاب الطبيعية</small></div>
       </a>
       <nav class="main-nav" id="mainNav">
-        <a href="index.html">الرئيسية</a>
-        <a href="shop.html">المنتجات</a>
-        <a href="bundles.html">الباكدجات</a>
-        <a href="about.html" class="active">من نحن</a>
-        <a href="contact.html">تواصل معنا</a>
+        <a href="index.html" data-content="nav_home">الرئيسية</a>
+        <a href="shop.html" data-content="nav_products">المنتجات</a>
+        <a href="bundles.html" data-content="nav_bundles">الباكدجات</a>
+        <a href="about.html" data-content="nav_about" class="active">من نحن</a>
+        <a href="contact.html" data-content="nav_contact">تواصل معنا</a>
       </nav>
       <div class="header-actions">
-        <a href="cart.html" class="cart-btn" title="سلة المشتريات">🛒<span class="cart-count" id="cartCount">0</span></a>
+        <a href="cart.html" class="cart-btn" data-content-placeholder="cart_btn_title" title="سلة المشتريات">🛒<span class="cart-count" id="cartCount">0</span></a>
         <button class="menu-btn" onclick="toggleMenu()" aria-label="القائمة">☰</button>
       </div>
     </div>
@@ -46,21 +46,21 @@
 
   <section class="page-head">
     <div class="container">
-      <h1>قصتنا</h1>
-      <div class="crumbs">الصفحة الرئيسية ← من نحن</div>
+      <h1 data-content="about_title">قصتنا</h1>
+      <div class="crumbs" data-content="about_crumbs">الصفحة الرئيسية ← من نحن</div>
     </div>
   </section>
 
   <section class="section">
     <div class="container about-grid">
-      <img src="images/henna.jpg" alt="الحناء الأسواني الفاخرة - ميراد" loading="lazy">
+      <img src="images/henna.jpg" alt="الحناء الأسواني الفاخرة - ميراد" loading="lazy" data-edit-image="about_image">
       <div>
-        <span style="color:var(--gold);font-weight:700">ميراد.. عشب فاخر من قلب مصر</span>
-        <h2 style="font-size:28px;color:var(--green-dark);margin:8px 0 16px">الحقيقة والنقاء.. مش شعار، ده أساس شغلنا</h2>
-        <p>«ميراد» بدأت من فكرة بسيطة: ليه الحاجات الطبيعية أثمنة تكون دايماً مخفية؟! بنوفر لك أجود الأعشاب المصرية والعربية والهندية في تركيب فاخرة وموضولة بعناية لجمالك الطبيعي.</p>
-        <p>من تاج الأعشاب للحناء الأسواني والسدر المصري والجواشا، بنختار كل خامة بعناية فائقة ونجهزها بأيادي خبيرة، عشان تحس بالفرق من أول تجربة. النقاء 100% هو ضمانك.</p>
-        <p>هدفنا مش إننا نبيع وخلاص؛ هدفنا نبني علاقة ثقة مع كل زبون، من لحظة أول استفسار لحد ما الأوردر يوصل لبيتك ويمسك المنتج بأيده.</p>
-        <a href="shop.html" class="btn" style="margin-top:8px">تسوق منتجاتنا</a>
+        <span style="color:var(--gold);font-weight:700" data-content="about_eyebrow">ميراد.. عشب فاخر من قلب مصر</span>
+        <h2 style="font-size:28px;color:var(--green-dark);margin:8px 0 16px" data-content="about_heading">الحقيقة والنقاء.. مش شعار، ده أساس شغلنا</h2>
+        <p data-content="about_text_1">«ميراد» بدأت من فكرة بسيطة: ليه الحاجات الطبيعية أثمنة تكون دايماً مخفية؟! بنوفر لك أجود الأعشاب المصرية والعربية والهندية في تركيب فاخرة وموضولة بعناية لجمالك الطبيعي.</p>
+        <p data-content="about_text_2">من تاج الأعشاب للحناء الأسواني والسدر المصري والجواشا، بنختار كل خامة بعناية فائقة ونجهزها بأيادي خبيرة، عشان تحس بالفرق من أول تجربة. النقاء 100% هو ضمانك.</p>
+        <p data-content="about_text_3">هدفنا مش إننا نبيع وخلاص؛ هدفنا نبني علاقة ثقة مع كل زبون، من لحظة أول استفسار لحد ما الأوردر يوصل لبيتك ويمسك المنتج بأيده.</p>
+        <a href="shop.html" class="btn" style="margin-top:8px" data-content="about_btn">تسوق منتجاتنا</a>
       </div>
     </div>
   </section>
@@ -70,18 +70,18 @@
       <div class="values-grid">
         <div class="value">
           <div class="vi">🌿</div>
-          <h3>نقاء 100%</h3>
-          <p>أعشاب خالصة بدون مواد كيميائية أو إضافات صناعية — خامة أصلية فاخرة وتضمنلك نقاوتها.</p>
+          <h3 data-content="about_value_1_title">نقاء 100%</h3>
+          <p data-content="about_value_1_text">أعشاب خالصة بدون مواد كيميائية أو إضافات صناعية — خامة أصلية فاخرة وتضمنلك نقاوتها.</p>
         </div>
         <div class="value">
           <div class="vi">🤝</div>
-          <h3>ثقة قبل الربح</h3>
-          <p>لو المنتج ما راقلكش، عندك 14 يوم استبدال أو استرجاع بسهولة وبدون تعقيد.</p>
+          <h3 data-content="about_value_2_title">ثقة قبل الربح</h3>
+          <p data-content="about_value_2_text">لو المنتج ما راقلكش، عندك 14 يوم استبدال أو استرجاع بسهولة وبدون تعقيد.</p>
         </div>
         <div class="value">
           <div class="vi">🚚</div>
-          <h3>وصول سريع</h3>
-          <p>شحن سريع لكل محافظات مصر مع خيار الدفع عند الاستلام.</p>
+          <h3 data-content="about_value_3_title">وصول سريع</h3>
+          <p data-content="about_value_3_text">شحن سريع لكل محافظات مصر مع خيار الدفع عند الاستلام.</p>
         </div>
       </div>
     </div>
@@ -93,29 +93,29 @@
         <div class="f-logo"><img src="images/logo-mirad.jpg" alt="ميراد"><span>ميراد · Mirad</span></div>
         <p data-content="footer_tagline">متجرك المتخصص في الأعشاب الطبيعية للعناية بالشعر والبشرة — جودة مصرية تليق بجمالك.</p>
         <div class="socials">
-          <a href="https://www.facebook.com/share/1FjuwmupKT/" target="_blank" title="فيسبوك">f</a>
-          <a href="https://www.instagram.com/mirad___eg/" target="_blank" title="إنستجرام">◎</a>
-          <a href="https://wa.me/201107125799" target="_blank" title="واتساب">✆</a>
+          <a href="https://www.facebook.com/share/1FjuwmupKT/" target="_blank" title="فيسبوك" data-content-placeholder="social_facebook_title"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/mirad___eg/" target="_blank" title="إنستجرام" data-content-placeholder="social_instagram_title"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/201107125799" target="_blank" title="واتساب" data-content-placeholder="social_whatsapp_title"><i class="fab fa-whatsapp"></i></a>
         </div>
       </div>
       <div>
-        <h4>روابط سريعة</h4>
+        <h4 data-content="footer_links_title">روابط سريعة</h4>
         <ul>
-          <li><a href="index.html">الرئيسية</a></li>
-          <li><a href="shop.html">المنتجات</a></li>
-          <li><a href="about.html">من نحن</a></li>
-          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="index.html" data-content="nav_home">الرئيسية</a></li>
+          <li><a href="shop.html" data-content="nav_products">المنتجات</a></li>
+          <li><a href="about.html" data-content="nav_about">من نحن</a></li>
+          <li><a href="contact.html" data-content="nav_contact">تواصل معنا</a></li>
         </ul>
       </div>
       <div>
-        <h4>الأقسام</h4>
+        <h4 data-content="footer_categories_title">الأقسام</h4>
         <ul>
-          <li><a href="shop.html">العناية بالشعر</a></li>
-          <li><a href="shop.html">العناية بالبشرة والجسم</a></li>
+          <li><a href="shop.html" data-content="footer_category_hair">العناية بالشعر</a></li>
+          <li><a href="shop.html" data-content="footer_category_body">العناية بالبشرة والجسم</a></li>
         </ul>
       </div>
       <div>
-        <h4>تواصل معنا</h4>
+        <h4 data-content="footer_contact_title">تواصل معنا</h4>
         <p data-content="footer_phone">📞 01107125799</p>
         <p data-content="footer_hours">⏰ يومياً من 10 صباحاً حتى 10 مساءً</p>
       </div>

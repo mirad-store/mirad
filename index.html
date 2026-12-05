@@ -33,14 +33,14 @@
         <div><b data-content="store_name">ميراد</b><small data-content="store_tagline">Mirad · الأعشاب الطبيعية</small></div>
       </a>
       <nav class="main-nav" id="mainNav">
-        <a href="index.html" class="active">الرئيسية</a>
-        <a href="shop.html">المنتجات</a>
-        <a href="bundles.html">الباكدجات</a>
-        <a href="about.html">من نحن</a>
-        <a href="contact.html">تواصل معنا</a>
+        <a href="index.html" data-content="nav_home" class="active">الرئيسية</a>
+        <a href="shop.html" data-content="nav_products">المنتجات</a>
+        <a href="bundles.html" data-content="nav_bundles">الباكدجات</a>
+        <a href="about.html" data-content="nav_about">من نحن</a>
+        <a href="contact.html" data-content="nav_contact">تواصل معنا</a>
       </nav>
       <div class="header-actions">
-        <a href="cart.html" class="cart-btn" title="سلة المشتريات">🛒<span class="cart-count" id="cartCount">0</span></a>
+        <a href="cart.html" class="cart-btn" data-content-placeholder="cart_btn_title" title="سلة المشتريات">🛒<span class="cart-count" id="cartCount">0</span></a>
         <button class="menu-btn" onclick="toggleMenu()" aria-label="القائمة">☰</button>
       </div>
     </div>
@@ -54,18 +54,18 @@
         <h1><span class="txt" data-content="home_hero_title_1">جمالك الطبيعي..</span><br> <span class="txt" data-content="home_hero_title_2">بيبدأ من</span> <span data-content="home_hero_highlight">خير الطبيعة</span></h1>
         <p class="lead" data-content="home_hero_lead">تركيبات عشبية مصرية للعناية بالشعر والبشرة — نوصلها إلى جميع المحافظات.</p>
         <div class="hero-cta">
-          <a href="shop.html" class="btn">🛍️ تسوق الآن</a>
-          <a href="https://wa.me/201107125799" target="_blank" class="btn btn-outline">استفسار واتساب</a>
+          <a href="shop.html" class="btn" data-content="home_hero_cta_1">🛍️ تسوق الآن</a>
+          <a href="https://wa.me/201107125799" target="_blank" class="btn btn-outline" data-content="home_hero_cta_2">استفسار واتساب</a>
         </div>
         <div class="hero-stats">
-          <div><b>9+</b><span>منتجات فاخرة</span></div>
-          <div><b>100%</b><span>مكونات طبيعية</span></div>
-          <div><b>27</b><span>محافظة بنشحن ليها</span></div>
+          <div><b data-content="home_hero_stat_1">9+</b><span data-content="home_hero_stat_1_label">منتجات فاخرة</span></div>
+          <div><b data-content="home_hero_stat_2">100%</b><span data-content="home_hero_stat_2_label">مكونات طبيعية</span></div>
+          <div><b data-content="home_hero_stat_3">27</b><span data-content="home_hero_stat_3_label">محافظة بنشحن ليها</span></div>
         </div>
       </div>
       <div class="hero-art" data-edit-image-wrap="home_hero_image">
         <img src="images/sidr.jpg" alt="عشبة السدر المصري الفاخر - ميراد" width="600" height="430" fetchpriority="high" decoding="async" data-edit-image="home_hero_image">
-        <div class="hero-card">نظيف · طبيعي</div>
+        <div class="hero-card" data-content="home_hero_badge">نظيف · طبيعي</div>
       </div>
     </div>
   </section>
@@ -73,10 +73,10 @@
   <!-- شريط المميزات -->
   <section class="features">
     <div class="features-in">
-      <div class="feature"><span class="fi">🚚</span> شحن لجميع المحافظات</div>
-      <div class="feature"><span class="fi">🔄</span> استبدال خلال 14 يوم</div>
-      <div class="feature"><span class="fi">🌿</span> منتجات طبيعية 100%</div>
-      <div class="feature"><span class="fi">💵</span> دفع عند الاستلام</div>
+      <div class="feature"><span class="fi">🚚</span> <span data-content="home_feature_1">شحن لجميع المحافظات</span></div>
+      <div class="feature"><span class="fi">🔄</span> <span data-content="home_feature_2">استبدال خلال 14 يوم</span></div>
+      <div class="feature"><span class="fi">🌿</span> <span data-content="home_feature_3">منتجات طبيعية 100%</span></div>
+      <div class="feature"><span class="fi">💵</span> <span data-content="home_feature_4">دفع عند الاستلام</span></div>
     </div>
   </section>
 
@@ -108,13 +108,13 @@
   <section class="section" style="padding-top:0" data-bundles-section hidden>
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">عروض مجمعة</span>
-        <h2>باكدجات ميراد</h2>
-        <p>روتين متكامل بكميات وأسعار أوفر — اختاري الباكدج المناسب لشعرك واستمتعي بشحن مجاني على الباكدجات المحددة.</p>
+        <span class="eyebrow" data-content="home_bundles_eyebrow">عروض مجمعة</span>
+        <h2 data-content="home_bundles_title">باكدجات ميراد</h2>
+        <p data-content="home_bundles_sub">روتين متكامل بكميات وأسعار أوفر — اختاري الباكدج المناسب لشعرك واستمتعي بشحن مجاني على الباكدجات المحددة.</p>
       </div>
       <div class="bundles-grid" data-bundles data-limit="6"></div>
       <div style="text-align:center;margin-top:30px">
-        <a href="shop.html#bundles" class="btn btn-outline">شاهدي كل الباكدجات ←</a>
+        <a href="shop.html#bundles" class="btn btn-outline" data-content="home_bundles_all_btn">شاهدي كل الباكدجات ←</a>
       </div>
     </div>
   </section>
@@ -130,18 +130,18 @@
       <div class="values-grid">
         <div class="value">
           <div class="step-num">1</div>
-          <h3>جهّزي بشرتك أو شعرك</h3>
-          <p>بنظافة خفيفة للبشرة أو تسريح هادئ للشعر.</p>
+          <h3 data-content="home_steps_1_title">جهّزي بشرتك أو شعرك</h3>
+          <p data-content="home_steps_1_text">بنظافة خفيفة للبشرة أو تسريح هادئ للشعر.</p>
         </div>
         <div class="value">
           <div class="step-num">2</div>
-          <h3>طبقي الكمية المناسبة</h3>
-          <p>قطرات معدودة أو مسحة خفيفة من المنتج الطبيعي.</p>
+          <h3 data-content="home_steps_2_title">طبقي الكمية المناسبة</h3>
+          <p data-content="home_steps_2_text">قطرات معدودة أو مسحة خفيفة من المنتج الطبيعي.</p>
         </div>
         <div class="value">
           <div class="step-num">3</div>
-          <h3>استمتعي بالنتيجة</h3>
-          <p>دلكي بلطف ودعي الطبيعة تغذي جمالك يومياً.</p>
+          <h3 data-content="home_steps_3_title">استمتعي بالنتيجة</h3>
+          <p data-content="home_steps_3_text">دلكي بلطف ودعي الطبيعة تغذي جمالك يومياً.</p>
         </div>
       </div>
     </div>
@@ -168,29 +168,29 @@
       </div>
       <!-- فورم إضافة تعليق -->
       <div class="review-form-card">
-        <h3>شاركينا تجربتك</h3>
-        <p>اكتبي تعليقك</p>
+        <h3 data-content="review_form_title">شاركينا تجربتك</h3>
+        <p data-content="review_form_sub">اكتبي تعليقك</p>
         <form id="reviewForm" novalidate>
           <div class="rf-row">
             <div class="field">
-              <label for="rvName">الاسم <span class="req">*</span></label>
-              <input id="rvName" name="name" type="text" maxlength="60" placeholder="اسمك" required>
+              <label for="rvName"><span data-content="review_name_label">الاسم</span> <span class="req">*</span></label>
+              <input id="rvName" name="name" type="text" maxlength="60" placeholder="اسمك" data-content-placeholder="review_name_placeholder" required>
             </div>
             <div class="field">
-              <label for="rvCountry">البلد <small>(اختياري)</small></label>
-              <input id="rvCountry" name="country" type="text" maxlength="60" placeholder="مصر">
+              <label for="rvCountry"><span data-content="review_country_label">البلد</span> <small data-content="review_country_optional">(اختياري)</small></label>
+              <input id="rvCountry" name="country" type="text" maxlength="60" placeholder="مصر" data-content-placeholder="review_country_placeholder">
             </div>
             <div class="field">
-              <label for="rvGov">المحافظة <small>(اختياري)</small></label>
-              <input id="rvGov" name="governorate" type="text" maxlength="60" placeholder="القاهرة">
+              <label for="rvGov"><span data-content="review_gov_label">المحافظة</span> <small data-content="review_gov_optional">(اختياري)</small></label>
+              <input id="rvGov" name="governorate" type="text" maxlength="60" placeholder="القاهرة" data-content-placeholder="review_gov_placeholder">
             </div>
           </div>
           <div class="field">
-            <label for="rvComment">التعليق <span class="req">*</span></label>
-            <textarea id="rvComment" name="comment" rows="4" maxlength="1000" placeholder="اكتبي تجربتك مع منتجات ميراد..." required></textarea>
+            <label for="rvComment"><span data-content="review_comment_label">التعليق</span> <span class="req">*</span></label>
+            <textarea id="rvComment" name="comment" rows="4" maxlength="1000" placeholder="اكتبي تجربتك مع منتجات ميراد..." data-content-placeholder="review_comment_placeholder" required></textarea>
           </div>
           <div class="rf-foot">
-            <button type="submit" class="btn" id="rvSubmit">إرسال التعليق</button>
+            <button type="submit" class="btn" id="rvSubmit" data-content="review_submit">إرسال التعليق</button>
             <span class="rf-msg" id="rvMsg" role="status" aria-live="polite"></span>
           </div>
         </form>
@@ -198,9 +198,9 @@
 
       <!-- التعليقات المعتمدة من قاعدة البيانات -->
       <div class="live-reviews">
-        <h3>أحدث التعليقات</h3>
+        <h3 data-content="review_list_title">أحدث التعليقات</h3>
         <div class="reviews-grid" id="liveReviews" aria-live="polite" hidden></div>
-        <p class="reviews-empty" id="reviewsEmpty" role="status" aria-live="polite" hidden>لا توجد تعليقات منشورة حالياً — شاركينا تجربتك!</p>
+        <p class="reviews-empty" id="reviewsEmpty" role="status" aria-live="polite" data-content="review_empty" hidden>لا توجد تعليقات منشورة حالياً — شاركينا تجربتك!</p>
       </div>
     </div>
   </section>
@@ -219,7 +219,9 @@
   <!-- من نحن مختصر -->
   <section class="section" style="padding-top:0">
     <div class="container about-grid">
-      <img src="images/taj.jpg" alt="تاج الأعشاب الفاخر - ميراد" loading="lazy" decoding="async" width="500" height="420">
+      <div data-edit-image-wrap="home_about_image">
+        <img src="images/taj.jpg" alt="تاج الأعشاب الفاخر - ميراد" loading="lazy" decoding="async" width="500" height="420" data-edit-image="home_about_image">
+      </div>
       <div>
         <span class="eyebrow" style="color:var(--gold);font-weight:700" data-content="home_about_eyebrow">من نحن</span>
         <h2 style="font-size:28px;color:var(--green-dark);margin:8px 0 4px" data-content="home_about_title">ميراد — Mirad</h2>
@@ -238,29 +240,29 @@
         <div class="f-logo"><img src="images/logo-mirad.jpg" alt="ميراد" width="42" height="42" loading="lazy" decoding="async"><span>ميراد · Mirad</span></div>
         <p data-content="footer_tagline">متجرك المتخصص في الأعشاب الطبيعية للعناية بالشعر والبشرة — جودة مصرية تليق بجمالك.</p>
         <div class="socials">
-          <a href="https://www.facebook.com/share/1FjuwmupKT/" target="_blank" title="فيسبوك"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://www.instagram.com/mirad___eg/" target="_blank" title="إنستجرام"><i class=\"fab fa-instagram"></i></a>
-          <a href="https://wa.me/201107125799" target="_blank" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.facebook.com/share/1FjuwmupKT/" target="_blank" title="فيسبوك" data-content-placeholder="social_facebook_title"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/mirad___eg/" target="_blank" title="إنستجرام" data-content-placeholder="social_instagram_title"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/201107125799" target="_blank" title="واتساب" data-content-placeholder="social_whatsapp_title"><i class="fab fa-whatsapp"></i></a>
         </div>
       </div>
       <div>
-        <h4>روابط سريعة</h4>
+        <h4 data-content="footer_links_title">روابط سريعة</h4>
         <ul>
-          <li><a href="index.html">الرئيسية</a></li>
-          <li><a href="shop.html">المنتجات</a></li>
-          <li><a href="about.html">من نحن</a></li>
-          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="index.html" data-content="nav_home">الرئيسية</a></li>
+          <li><a href="shop.html" data-content="nav_products">المنتجات</a></li>
+          <li><a href="about.html" data-content="nav_about">من نحن</a></li>
+          <li><a href="contact.html" data-content="nav_contact">تواصل معنا</a></li>
         </ul>
       </div>
       <div>
-        <h4>الأقسام</h4>
+        <h4 data-content="footer_categories_title">الأقسام</h4>
         <ul>
-          <li><a href="shop.html">العناية بالشعر</a></li>
-          <li><a href="shop.html">العناية بالبشرة والجسم</a></li>
+          <li><a href="shop.html" data-content="footer_category_hair">العناية بالشعر</a></li>
+          <li><a href="shop.html" data-content="footer_category_body">العناية بالبشرة والجسم</a></li>
         </ul>
       </div>
       <div>
-        <h4>تواصل معنا</h4>
+        <h4 data-content="footer_contact_title">تواصل معنا</h4>
         <p data-content="footer_phone">📞 01107125799</p>
         <p data-content="footer_hours">⏰ يومياً من 10 صباحاً حتى 10 مساءً</p>
       </div>
