@@ -18,6 +18,12 @@ import {
   doc,
   onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import {
+  DEFAULT_SKIN_ID,
+  computeEffectiveSkin,
+  getSkinMeta,
+  normalizeSkinId
+} from "./site-skin-core.js";
 
 const elements = Array.from(document.querySelectorAll("[data-content]"));
 
@@ -79,6 +85,8 @@ function applySettings() {
   // تحديث كل روابط واتساب الموجودة في الصفحة (حتى الروابط الثابتة)
   if (whatsapp) {
     document.querySelectorAll('a[href*="wa.me/"]').forEach(function (a) {
+      // Priority: an explicit settings/edits wa.url on .wa-float wins over store_whatsapp.
+      if (a.classList.contains("wa-float") && editsWaUrlActive()) return;
       const href = a.getAttribute("href") || "";
       const next = href.replace(/wa\.me\/\d+/, "wa.me/" + whatsapp);
       if (next !== href) a.setAttribute("href", next);
@@ -86,6 +94,9 @@ function applySettings() {
   }
 
   document.dispatchEvent(new CustomEvent("mirad:settings", { detail: settings }));
+
+  // Re-apply settings/edits on top of the store_whatsapp rewrite (single source of truth precedence).
+  applyEditsUi();
 }
 
 function applyContentTexts() {
@@ -96,6 +107,16 @@ function applyContentTexts() {
       ? value
       : el.dataset.contentDefault;
   });
+  // توافق خلفي: نصوص settings/home القديمة تُطبّق فقط لو لا توجد قيمة أحدث في site_content
+  if (Object.keys(homeTextsValues).length) {
+    elements.forEach(function (el) {
+      const key = el.getAttribute("data-content");
+      if (contentValues[key]) return;
+      const legacy = homeTextsValues[key];
+      if (typeof legacy === "string" && legacy.trim()) el.textContent = legacy;
+    });
+  }
+  applyEditsOverrides();
 }
 
 onSnapshot(
@@ -141,16 +162,18 @@ const HOME_SECTION_SELECTORS = {
   about: '.about, [data-home-section="about"]',
   newsletter: '.newsletter, [data-home-section="newsletter"]'
 };
+let homeTextsValues = {};
+
 function applyHomeSettings(data){
   const d = data || {};
   const sections = Array.isArray(d.sections) ? d.sections : [];
-  const texts = Array.isArray(d.texts) ? d.texts : [];
-  texts.forEach(item => {
-    if (!item || !item.key) return;
-    const val = String(item.value || '').trim();
-    if (!val) return;
-    document.querySelectorAll('[data-content="'+item.key+'"]').forEach(el => { el.textContent = val; });
+  // نصوص الصفحة الرئيسية تُدار الآن من قسم «تعديلات» (site_content + settings/edits).
+  // نحتفظ بالقيم القديمة في settings/home.texts كاحتياطي للتوافق الخلفي فقط.
+  homeTextsValues = {};
+  (Array.isArray(d.texts) ? d.texts : []).forEach(function (item) {
+    if (item && item.key) homeTextsValues[item.key] = String(item.value || "");
   });
+  applyContentTexts();
   const ordered = sections.slice().sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
   ordered.forEach((s, index) => {
     const sel = HOME_SECTION_SELECTORS[s.id];
@@ -186,17 +209,310 @@ onSnapshot(
   function(err){ console.warn("static messages load error:", err); }
 );
 
-// ===== إعدادات واجهة المتجر (settings/ui) للسلادير =====
+// ===== إعدادات واجهة المتجر (settings/ui): السلايدر + شكل الواجهة =====
 window.MIRAD_UI_SETTINGS = window.MIRAD_UI_SETTINGS || { sliderEnabled: true, sliderMs: 3500 };
+
+const SKIN_STORAGE_KEY = "mirad_skin_v1";
+const rawPreviewSkin = (function () {
+  try { return new URLSearchParams(location.search).get("skin"); } catch (e) { return null; }
+})();
+const previewSkinId = rawPreviewSkin && /^mirad[1-5]$/i.test(String(rawPreviewSkin).trim())
+  ? normalizeSkinId(rawPreviewSkin)
+  : null;
+const isSkinPreview = !!previewSkinId;
+
+let activeSkinSettings = {
+  skin: readStoredSkin() || DEFAULT_SKIN_ID,
+  autoSkinEnabled: false,
+  autoSkinAnchorAt: null,
+  autoSkinBase: null,
+  skinUpdatedAt: null
+};
+let skinSwitchTimer = null;
+let skinPreviewBadgeShown = false;
+
+function readStoredSkin() {
+  try {
+    const value = localStorage.getItem(SKIN_STORAGE_KEY);
+    return value ? normalizeSkinId(value) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function showSkinPreviewBadge(skinId) {
+  if (skinPreviewBadgeShown || !document.body) return;
+  skinPreviewBadgeShown = true;
+  const meta = getSkinMeta(skinId);
+  const badge = document.createElement("div");
+  badge.id = "skinPreviewBadge";
+  badge.className = "skin-preview-badge";
+
+  const label = document.createElement("span");
+  label.textContent = "👁️ معاينة " + meta.name + " — لم يتم حفظ هذا الشكل";
+  badge.appendChild(label);
+
+  const link = document.createElement("a");
+  try {
+    const url = new URL(location.href);
+    url.searchParams.delete("skin");
+    link.href = url.toString();
+  } catch (e) {
+    link.href = location.pathname;
+  }
+  link.textContent = "عودة للشكل المحفوظ";
+  badge.appendChild(link);
+
+  document.body.appendChild(badge);
+}
+
+function applySkin(skinId, detail) {
+  const id = normalizeSkinId(skinId);
+  const root = document.documentElement;
+  if (root.getAttribute("data-mirad-skin") !== id) {
+    root.setAttribute("data-mirad-skin", id);
+  }
+  if (!isSkinPreview) {
+    try { localStorage.setItem(SKIN_STORAGE_KEY, id); } catch (e) { /* تجاهل */ }
+  }
+  window.MIRAD_SKIN = id;
+  document.dispatchEvent(new CustomEvent("mirad:skin", {
+    detail: Object.assign({ skin: id, preview: isSkinPreview }, detail || {})
+  }));
+  if (isSkinPreview) showSkinPreviewBadge(id);
+}
+
+function applyCurrentSkin(source) {
+  const state = computeEffectiveSkin(Object.assign({}, activeSkinSettings, { now: new Date() }));
+  applySkin(state.skinId, {
+    autoEnabled: state.autoEnabled,
+    nextSwitchAt: state.nextSwitchAt ? state.nextSwitchAt.toISOString() : null,
+    source: source || "settings"
+  });
+  scheduleSkinSwitch(state);
+  return state;
+}
+
+function scheduleSkinSwitch(state) {
+  if (skinSwitchTimer) {
+    clearTimeout(skinSwitchTimer);
+    skinSwitchTimer = null;
+  }
+  if (isSkinPreview || !state || !state.autoEnabled || !state.nextSwitchAt) return;
+  const delay = Math.max(1500, state.nextSwitchAt.getTime() - Date.now() + 1000);
+  skinSwitchTimer = setTimeout(function () {
+    applyCurrentSkin("weekly-schedule");
+  }, delay);
+}
+
+function applyUiSettings(data) {
+  const d = data || {};
+  const sliderEnabled = d.sliderEnabled !== false;
+  const sliderMs = Math.max(1500, Number(d.sliderMs) || 3500);
+
+  activeSkinSettings = {
+    skin: normalizeSkinId(d.skin || readStoredSkin()),
+    autoSkinEnabled: d.autoSkinEnabled === true,
+    autoSkinAnchorAt: d.autoSkinAnchorAt || null,
+    autoSkinBase: d.autoSkinBase || null,
+    skinUpdatedAt: d.skinUpdatedAt || null
+  };
+
+  const state = computeEffectiveSkin(Object.assign({}, activeSkinSettings, { now: new Date() }));
+  if (!isSkinPreview) applyCurrentSkin("firestore");
+  else scheduleSkinSwitch(null);
+
+  window.MIRAD_UI_SETTINGS = {
+    sliderEnabled: sliderEnabled,
+    sliderMs: sliderMs,
+    skin: isSkinPreview ? previewSkinId : state.skinId,
+    autoSkinEnabled: state.autoEnabled,
+    nextSkinSwitchAt: state.nextSwitchAt ? state.nextSwitchAt.toISOString() : null
+  };
+  document.dispatchEvent(new CustomEvent('mirad:ui-settings', { detail: window.MIRAD_UI_SETTINGS }));
+}
+
+// تطبيق فوري قبل وصول Firestore: معاينة ?skin= أو آخر شكل محفوظ محليًا
+if (isSkinPreview) {
+  applySkin(previewSkinId, { preview: true, source: "preview" });
+} else {
+  applySkin(readStoredSkin() || DEFAULT_SKIN_ID, { source: "boot" });
+}
+
 onSnapshot(
   doc(db, "settings", "ui"),
   function(snap){
-    const d = snap.exists() ? snap.data() : {};
-    window.MIRAD_UI_SETTINGS = {
-      sliderEnabled: d.sliderEnabled !== false,
-      sliderMs: Math.max(1500, Number(d.sliderMs) || 3500)
-    };
-    document.dispatchEvent(new CustomEvent('mirad:ui-settings', { detail: window.MIRAD_UI_SETTINGS }));
+    applyUiSettings(snap.exists() ? snap.data() : null);
   },
-  function(err){ console.warn("ui settings load error:", err); }
+  function(err){
+    console.warn("ui settings load error:", err);
+    if (!isSkinPreview) {
+      activeSkinSettings.skin = readStoredSkin() || DEFAULT_SKIN_ID;
+      applyCurrentSkin("fallback");
+    }
+  }
+);
+
+// إعادة الحساب عند رجوع التبويب للواجهة أو تغيّر اليوم أثناء بقاء الصفحة مفتوحة
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState === "visible" && !isSkinPreview) {
+    applyCurrentSkin("visibility");
+  }
+});
+window.addEventListener("focus", function () {
+  if (!isSkinPreview) applyCurrentSkin("focus");
+});
+window.addEventListener("pageshow", function (event) {
+  if (!isSkinPreview && event.persisted) applyCurrentSkin("pageshow");
+});
+
+// ===== «تعديلات» (settings/edits): واتساب + السلة + صورة السدر + عناصر مخصصة =====
+let editsSettings = null;
+
+const EDITS_ASSET_ROOT = location.pathname.includes("/products/") ? "../" : "";
+
+function resolveEditsAsset(url) {
+  const src = String(url || "").trim();
+  if (!src) return "";
+  if (/^(https?:)?\/\//i.test(src) || /^data:/i.test(src)) return src;
+  return EDITS_ASSET_ROOT + src.replace(/^(\.\.\/|\.\/|\/)+/, "");
+}
+
+function editsState() {
+  const d = editsSettings || {};
+  const map = {};
+  (Array.isArray(d.items) ? d.items : []).forEach(function (item) {
+    if (item && item.key) map[item.key] = item;
+  });
+  const header = d.headerImage || {};
+  if (header.url || header.hidden) {
+    map.home_hero_image = {
+      key: "home_hero_image",
+      type: "image",
+      value: header.url || "",
+      hidden: header.hidden === true
+    };
+  }
+  return {
+    map: map,
+    hidden: new Set(Array.isArray(d.hidden) ? d.hidden : [])
+  };
+}
+
+function applyEditsOverrides() {
+  const state = editsState();
+
+  document.querySelectorAll("[data-content]").forEach(function (el) {
+    const key = el.getAttribute("data-content");
+    const item = state.map[key];
+    const isHidden = state.hidden.has(key) || !!(item && item.hidden === true);
+    el.style.display = isHidden ? "none" : "";
+    if (item && !isHidden && item.type !== "image") {
+      const value = String(item.value || "").trim();
+      if (value) el.textContent = value;
+    }
+  });
+
+  document.querySelectorAll("[data-edit-image]").forEach(function (el) {
+    const key = el.getAttribute("data-edit-image");
+    const item = state.map[key];
+    const isHidden = state.hidden.has(key) || !!(item && item.hidden === true);
+    if (el.dataset.editImageDefault === undefined) {
+      el.dataset.editImageDefault = el.getAttribute("src") || "";
+    }
+    el.style.display = isHidden ? "none" : "";
+    const src = item && item.type === "image" ? resolveEditsAsset(item.value) : "";
+    el.setAttribute("src", src || el.dataset.editImageDefault || "");
+    document.querySelectorAll('[data-edit-image-wrap="' + key + '"]').forEach(function (wrap) {
+      wrap.style.display = isHidden ? "none" : "";
+    });
+  });
+}
+
+// True when settings/edits.wa.url is set for .wa-float; then it takes precedence over store_whatsapp.
+function editsWaUrlActive() {
+  const wa = (editsSettings && editsSettings.wa) || {};
+  return String(wa.url || "").trim() !== "";
+}
+
+function applyEditsUi() {
+  const d = editsSettings || {};
+  const wa = d.wa || {};
+  const cart = d.cart || {};
+
+  if (document.body) {
+    document.body.classList.toggle("mirad-hide-wa", wa.enabled === false);
+    document.body.classList.toggle("mirad-hide-cart", cart.enabled === false);
+  }
+
+  document.querySelectorAll(".wa-float").forEach(function (el) {
+    if (el.dataset.waDefaultHtml === undefined) el.dataset.waDefaultHtml = el.innerHTML;
+    if (el.dataset.waDefaultHref === undefined) el.dataset.waDefaultHref = el.getAttribute("href") || "";
+    if (el.dataset.waDefaultLabel === undefined) el.dataset.waDefaultLabel = el.getAttribute("aria-label") || "تواصل واتساب";
+    const logo = resolveEditsAsset(wa.logo);
+    if (logo) {
+      Array.from(el.childNodes).forEach(function (n) { el.removeChild(n); });
+      const img = document.createElement("img");
+      img.src = logo;
+      img.alt = String(wa.label || "واتساب");
+      el.appendChild(img);
+    } else if (el.dataset.waDefaultHtml) {
+      el.innerHTML = el.dataset.waDefaultHtml;
+    }
+    const label = String(wa.label || "").trim();
+    el.setAttribute("aria-label", label || el.dataset.waDefaultLabel);
+    // Link precedence: custom settings/edits wa.url > store_whatsapp rewrite > original HTML href.
+    const url = String(wa.url || "").trim();
+    if (url) {
+      el.setAttribute("href", url);
+    } else {
+      const base = el.dataset.waDefaultHref || "";
+      const num = (window.MIRAD_SETTINGS && window.MIRAD_SETTINGS.whatsapp) || "";
+      const restored = (num && /wa\.me\/\d+/.test(base))
+        ? base.replace(/wa\.me\/\d+/, "wa.me/" + num)
+        : base;
+      el.setAttribute("href", restored);
+    }
+  });
+
+  document.querySelectorAll(".cart-btn").forEach(function (el) {
+    let icon = el.querySelector(".mirad-cart-icon");
+    if (!icon) {
+      icon = document.createElement("span");
+      icon.className = "mirad-cart-icon";
+      const count = el.querySelector(".cart-count");
+      let text = "";
+      Array.from(el.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) { text += n.textContent; el.removeChild(n); }
+      });
+      icon.textContent = text.trim() || "🛒";
+      el.insertBefore(icon, count || el.firstChild);
+    }
+    // Remember original default icon once for fallback restore when logo removed.
+    if (el.dataset.cartDefaultIcon === undefined) {
+      el.dataset.cartDefaultIcon = icon.textContent.trim() || "🛒";
+    }
+    const logo = resolveEditsAsset(cart.logo);
+    if (logo) {
+      Array.from(icon.childNodes).forEach(function (n) { icon.removeChild(n); });
+      const img = document.createElement("img");
+      img.src = logo;
+      img.alt = "السلة";
+      icon.appendChild(img);
+    } else {
+      icon.textContent = el.dataset.cartDefaultIcon || "🛒";
+    }
+  });
+}
+
+onSnapshot(
+  doc(db, "settings", "edits"),
+  function (snap) {
+    editsSettings = snap.exists() ? snap.data() : null;
+    applyContentTexts();
+    applyEditsUi();
+  },
+  function (err) {
+    console.warn("تعذر تحميل إعدادات التعديلات:", err);
+  }
 );
