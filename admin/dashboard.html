@@ -177,6 +177,11 @@
         .gh-upload-status { font-size: 12.5px; line-height: 1.7; margin: 10px 0 0; color: var(--muted); }
         .gh-upload-status.err { color: var(--danger); font-weight: 700; }
         .gh-upload-status.ok { color: var(--success); font-weight: 700; }
+
+        .gh-token-status { margin-top: 8px; font-size: 12px; line-height: 1.7; color: #666; }
+        .gh-token-status.ok { color: #1f7a3a; font-weight: 700; }
+        .gh-token-status.err { color: #b42318; font-weight: 700; }
+        .gh-token-status.warn { color: #9a6700; font-weight: 700; }
         .gh-upload-warn {
             background: #fff8e1; border: 1px dashed var(--gold); color: #7a5a12;
             border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.7;
@@ -446,6 +451,44 @@
             .content-section { padding: 14px; }
             .topbar { padding: 10px 14px; }
         }
+    
+        /* Image manager / messages / home control */
+        .img-manager{border:1px solid #e5e7eb;border-radius:14px;padding:12px;background:#fafaf7}
+        .img-manager-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+        .img-manager-list{display:flex;flex-direction:column;gap:10px}
+        .img-item{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid #eee;border-radius:12px;padding:8px}
+        .img-item.is-hidden{opacity:.62}
+        .img-item.is-main{border-color:#b7d7a8;box-shadow:0 0 0 2px rgba(183,215,168,.25)}
+        .img-thumb{width:72px;height:72px;object-fit:cover;border-radius:10px;background:#f3f4f6;border:1px solid #eee}
+        .img-meta{min-width:0}
+        .img-url{font-size:12px;direction:ltr;text-align:left;word-break:break-all;color:#444}
+        .img-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+        .img-badge{font-size:11px;padding:2px 8px;border-radius:999px;background:#f3f4f6;color:#555}
+        .img-badge.main{background:#e8f5e3;color:#2f5f2f}
+        .img-badge.hidden{background:#fff3cd;color:#7a5a00}
+        .img-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-start}
+        .img-actions .btn{padding:6px 8px;font-size:12px}
+        .img-drop-hint{font-size:12px;color:#777;margin-top:8px}
+        .var-chip{display:inline-block;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:999px;padding:3px 8px;margin:2px;cursor:pointer;font-size:12px;direction:ltr}
+        .var-chip:hover{background:#eef6ea}
+        .preview-box{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px;min-height:48px;white-space:pre-wrap}
+        .msg-row{background:#fff;border:1px solid #eee;border-radius:12px;padding:10px;margin-bottom:10px}
+        .msg-row-grid{display:grid;grid-template-columns:180px 1fr 120px;gap:10px;align-items:start}
+        .msg-row textarea{min-height:72px}
+        .msg-row .row-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+        .home-row{background:#fff;border:1px solid #eee;border-radius:12px;padding:10px;margin-bottom:10px}
+        .home-row-grid{display:grid;grid-template-columns:180px 1fr 110px 140px;gap:10px;align-items:center}
+        .mini-muted{font-size:12px;color:#777}
+        .audit-ok{color:#1f7a3a;font-weight:700}
+        .audit-bad{color:#b42318;font-weight:700}
+        .inline-edit{width:100%;padding:6px 8px;border:1px solid #ddd;border-radius:8px;font:inherit}
+        .inline-edit.small{max-width:110px}
+        @media (max-width: 800px){
+          .img-item{grid-template-columns:56px 1fr}
+          .img-actions{grid-column:1/-1}
+          .msg-row-grid,.home-row-grid{grid-template-columns:1fr}
+        }
+
     </style>
 </head>
 <body>
@@ -508,6 +551,9 @@
             <button class="tab-btn" data-tab="reviews" onclick="switchTab('reviews', this)">💬 التعليقات <span id="pendingReviewsBadge" class="badge" hidden></span></button>
             <button class="tab-btn" data-tab="messages" onclick="switchTab('messages', this)">✉️ الرسائل <span id="unreadMessagesBadge" class="badge" hidden></span></button>
             <button class="tab-btn" data-tab="content" onclick="switchTab('content', this)">✏️ نصوص الموقع</button>
+            <button class="tab-btn" data-tab="siteMessages" onclick="switchTab('siteMessages', this)">💬 الرسائل الثابتة</button>
+            <button class="tab-btn" data-tab="homeControl" onclick="switchTab('homeControl', this)">🏠 الصفحة الرئيسية</button>
+            <button class="tab-btn" data-tab="imageAudit" onclick="switchTab('imageAudit', this)">🖼️ فحص الصور</button>
         </div>
 
         <!-- ===== الكاشير السريع ===== -->
@@ -608,19 +654,24 @@
                 <div class="form-group"><label>السعر الأساسي *</label><input id="pPrice" type="number" min="0" step="0.5" required></div>
                 <div class="form-group"><label>السعر قبل الخصم</label><input id="pOldPrice" type="number" min="0" step="0.5"></div>
                 <div class="form-group"><label>سعر التكلفة (Cost Price) — سري</label><input id="pCost" type="number" min="0" step="0.5" placeholder="لا يظهر للعميل نهائيًا"></div>
+
+                <div class="form-group"><label>حاسبة هامش الربح (منتج)</label>
+                    <div id="pMarginBox" class="preview-box" style="min-height:auto;padding:10px">أدخل سعر البيع والتكلفة لعرض الهامش.</div>
+                </div>
                 <div class="form-group"><label>المخزون *</label><input id="pStock" type="number" min="0" required></div>
-                <div class="form-group"><label>رابط الصورة *</label><input id="pImage" type="text" placeholder="images/example.jpg" required></div>
+                                <div class="form-group"><label>رابط الصورة الرئيسية *</label><input id="pImage" type="text" placeholder="images/example.jpg" required></div>
 
                 <div class="form-group full">
                     <div class="gh-upload">
                         <div class="gh-upload-head">
-                            <label for="pImageFile">⬆️ رفع صورة مباشرة إلى GitHub (اختياري)</label>
+                            <label for="pImageFile">📤 رفع صور المنتج إلى GitHub (متعدد / تلقائي)</label>
                             <span class="gh-upload-repo">mirad-store/mirad · main</span>
                         </div>
                         <div class="gh-upload-grid">
                             <div>
                                 <label for="ghToken">GitHub Personal Access Token</label>
-                                <input id="ghToken" type="password" autocomplete="off" dir="ltr" placeholder="github_pat_... أو ghp_...">
+                                <input id="ghToken" type="password" autocomplete="off" dir="ltr" placeholder="github_pat_... أو ghp_..." oninput="onGitHubTokenInput()">
+                                <div id="ghTokenStatus" class="gh-token-status" aria-live="polite">لم يتم تحميل توكن بعد.</div>
                             </div>
                             <div>
                                 <label for="ghFolder">مجلد الرفع</label>
@@ -630,21 +681,35 @@
                                 </select>
                             </div>
                             <div>
-                                <label for="pImageFile">ملف الصورة من الجهاز</label>
-                                <input id="pImageFile" type="file" accept="image/*">
+                                <label for="pImageFile">اختر صورة أو عدة صور</label>
+                                <input id="pImageFile" type="file" accept="image/*" multiple onchange="handleImageFilesSelect(event,'product')">
                             </div>
                         </div>
                         <div class="gh-upload-actions">
-                            <button type="button" class="btn btn-add btn-sm" id="ghUploadBtn" onclick="uploadProductImageToGitHub()">رفع الصورة الآن</button>
+                            <button type="button" class="btn btn-add btn-sm" id="ghUploadBtn" onclick="uploadSelectedImages('product')">رفع الصور المحددة</button>
                             <button type="button" class="btn btn-sm" onclick="saveGitHubToken('session')">حفظ التوكن للجلسة</button>
                             <button type="button" class="btn btn-sm" onclick="saveGitHubToken('local')">حفظ في المتصفح</button>
                             <button type="button" class="btn btn-danger btn-sm" onclick="clearGitHubToken()">مسح التوكن</button>
                         </div>
-                        <p class="gh-upload-status" id="ghUploadStatus" aria-live="polite">التوكن يُستخدم فقط لطلب GitHub API ولا يُحفظ في Firestore أو الكود. بعد الرفع يُكتب مسار الصورة تلقائيًا في حقل «رابط الصورة» أعلاه.</p>
-                        <p class="gh-upload-warn">⚠️ لا تضع التوكن في الكود المصدري ولا ترفعه إلى Git. يُفضّل توكن Fine-grained بصلاحية «Contents: Read and write» على مستودع mirad فقط. الحفظ في المتصفح (localStorage) يبقى على جهازك حتى تمسحه.</p>
+                        <p class="gh-upload-status" id="ghUploadStatus" aria-live="polite">اختر الصور وسيبدأ الرفع تلقائيًا عند توفر التوكن. يتم حفظ التوكن تلقائيًا محليًا عند إدخاله (localStorage)، ويمكنك أيضًا استخدام ملف محلي خاص بالجهاز. عند وجود نفس الاسم على GitHub سيتم جلب SHA وتحديث الملف تلقائيًا.</p>
+                        <p class="gh-upload-warn">⚠️ لا تضع التوكن في الكود أو Firestore أو Git. استخدم توكن بصلاحية Contents: Read and write لمستودع mirad فقط.</p>
                     </div>
                 </div>
-                <div class="form-group"><label>القسم</label>
+
+                <div class="form-group full">
+                    <div class="img-manager">
+                        <div class="img-manager-head">
+                            <label>صور المنتج (ترتيب / رئيسية / إخفاء / حذف)</label>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                                <button type="button" class="btn btn-sm" onclick="addImageByUrlPrompt('product')">+ إضافة رابط صورة</button>
+                                <button type="button" class="btn btn-sm" onclick="syncMainImageFromList('product')">مزامنة الصورة الرئيسية</button>
+                            </div>
+                        </div>
+                        <div id="pImagesList" class="img-manager-list"></div>
+                        <p class="img-drop-hint">الصورة الرئيسية = أول صورة ظاهرة. يمكنك إعادة الترتيب، إخفاء صورة دون حذفها، أو حذفها من GitHub.</p>
+                    </div>
+                </div>
+<div class="form-group"><label>القسم</label>
                     <select id="pCat">
                         <option value="hair">العناية بالشعر</option>
                         <option value="body">العناية بالبشرة والجسم</option>
@@ -730,9 +795,50 @@
                 <div class="form-group"><label>السعر *</label><input id="bPrice" type="number" min="0" step="0.5" required></div>
                 <div class="form-group"><label>السعر قبل الخصم</label><input id="bOldPrice" type="number" min="0" step="0.5"></div>
                 <div class="form-group"><label>سعر التكلفة (Cost Price) — سري</label><input id="bCost" type="number" min="0" step="0.5" placeholder="لا يظهر للعميل نهائيًا"></div>
+
+                <div class="form-group"><label>حاسبة هامش الربح (باكدج)</label>
+                    <div id="bMarginBox" class="preview-box" style="min-height:auto;padding:10px">أدخل سعر البيع والتكلفة لعرض الهامش.</div>
+                </div>
                 <div class="form-group"><label>الكمية / المخزون *</label><input id="bStock" type="number" min="0" step="1" value="0" required></div>
-                <div class="form-group"><label>صورة الباكدج *</label><input id="bImage" type="text" placeholder="images/example.jpg" required></div>
-                <div class="form-group checkbox-group"><label><input type="checkbox" id="bFreeShipping"> شحن مجاني لهذا الباكدج</label></div>
+                                <div class="form-group"><label>رابط صورة الباكدج الرئيسية *</label><input id="bImage" type="text" placeholder="images/example.jpg" required></div>
+
+                <div class="form-group full">
+                    <div class="gh-upload">
+                        <div class="gh-upload-head">
+                            <label for="bImageFile">📤 رفع صور الباكدج إلى GitHub (متعدد / تلقائي)</label>
+                            <span class="gh-upload-repo">يستخدم نفس توكن GitHub أعلاه</span>
+                        </div>
+                        <div class="gh-upload-grid">
+                            <div>
+                                <label for="bImageFile">اختر صورة أو عدة صور للباكدج</label>
+                                <input id="bImageFile" type="file" accept="image/*" multiple onchange="handleImageFilesSelect(event,'bundle')">
+                            </div>
+                            <div>
+                                <label>المجلد</label>
+                                <div class="mini-muted">يتم استخدام مجلد الرفع المحدد في قسم المنتج (images/ أو images/web/).</div>
+                            </div>
+                        </div>
+                        <div class="gh-upload-actions">
+                            <button type="button" class="btn btn-add btn-sm" onclick="uploadSelectedImages('bundle')">رفع صور الباكدج</button>
+                        </div>
+                        <p class="gh-upload-status" id="bUploadStatus" aria-live="polite">اختر الصور وسيبدأ الرفع تلقائيًا. يتم حفظ روابط الصور في قائمة صور الباكدج.</p>
+                    </div>
+                </div>
+
+                <div class="form-group full">
+                    <div class="img-manager">
+                        <div class="img-manager-head">
+                            <label>صور الباكدج (ترتيب / رئيسية / إخفاء / حذف)</label>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                                <button type="button" class="btn btn-sm" onclick="addImageByUrlPrompt('bundle')">+ إضافة رابط صورة</button>
+                                <button type="button" class="btn btn-sm" onclick="syncMainImageFromList('bundle')">مزامنة الصورة الرئيسية</button>
+                            </div>
+                        </div>
+                        <div id="bImagesList" class="img-manager-list"></div>
+                        <p class="img-drop-hint">يمكن إخفاء صورة مؤقتًا من الواجهة دون حذفها من GitHub.</p>
+                    </div>
+                </div>
+<div class="form-group checkbox-group"><label><input type="checkbox" id="bFreeShipping"> شحن مجاني لهذا الباكدج</label></div>
                 <div class="form-group checkbox-group"><label><input type="checkbox" id="bHasGift"> 🎁 هدية من اختيار العميل (قائمة الهدايا)</label></div>
                 <div class="form-group checkbox-group"><label><input type="checkbox" id="bGiftPercentEnabled"> هدية / مكافأة بنسبة مئوية (%)</label></div>
                 <div class="form-group"><label>قيمة النسبة %</label><input id="bGiftPercent" type="number" min="0" step="0.5" value="10"></div>
@@ -993,7 +1099,67 @@
         </div>
     </div>
 
-    <!-- ===== نافذة التعديل السريع للمنتج ===== -->
+    
+        <!-- ===== الرسائل الثابتة ===== -->
+        <div id="siteMessagesSection" class="content-section">
+            <h3 class="section-title">💬 التحكم في الرسائل الثابتة</h3>
+            <p class="hint">عدّل الرسائل الثابتة المستخدمة في المتجر واللوحة، أو أضف رسالة جديدة، أو عطّلها. يتم الحفظ في Firestore داخل <code>settings/messages</code> مع الإبقاء على قيم افتراضية احتياطية.</p>
+            <div class="filter-row">
+                <button type="button" class="btn btn-add btn-sm" onclick="addStaticMessageRow()">+ إضافة رسالة</button>
+                <button type="button" class="btn btn-sm" onclick="restoreDefaultStaticMessages()">↩️ استعادة الافتراضي</button>
+                <button type="button" class="btn btn-sm" onclick="saveStaticMessages()">💾 حفظ الرسائل</button>
+                <span id="staticMessagesStatus" class="count-hint"></span>
+            </div>
+            <div id="staticMessagesList" class="weights-list"></div>
+            <div class="hint" style="margin-top:10px">المتغيرات المتاحة (اضغط للإدراج في آخر حقل رسالة ركزت عليه): 
+                <span class="var-chip" onclick="insertMessageVar('{storeName}')">{storeName}</span>
+                <span class="var-chip" onclick="insertMessageVar('{whatsapp}')">{whatsapp}</span>
+                <span class="var-chip" onclick="insertMessageVar('{orderId}')">{orderId}</span>
+                <span class="var-chip" onclick="insertMessageVar('{customerName}')">{customerName}</span>
+                <span class="var-chip" onclick="insertMessageVar('{total}')">{total}</span>
+                <span class="var-chip" onclick="insertMessageVar('{city}')">{city}</span>
+            </div>
+            <div class="form-group full" style="margin-top:12px">
+                <label>معاينة حيّة للرسالة المحددة</label>
+                <div id="staticMessagePreview" class="preview-box">اختر رسالة أو عدّل نصها لرؤية المعاينة.</div>
+            </div>
+        </div>
+
+        <!-- ===== التحكم في الصفحة الرئيسية ===== -->
+        <div id="homeControlSection" class="content-section">
+            <h3 class="section-title">🏠 التحكم في الصفحة الرئيسية</h3>
+            <p class="hint">تحكم في أقسام <code>index.html</code>: إظهار/إخفاء، ترتيب، وتعديل النصوص الأساسية. الحفظ في Firestore داخل <code>settings/home</code>. القيم الافتراضية الموجودة في الصفحة تبقى كـ fallback.</p>
+            <div class="filter-row">
+                <button type="button" class="btn btn-sm" onclick="saveHomeControl()">💾 حفظ إعدادات الصفحة الرئيسية</button>
+                <button type="button" class="btn btn-sm" onclick="resetHomeControlDefaults()">↩️ استعادة الافتراضي</button>
+                <span id="homeControlStatus" class="count-hint"></span>
+            </div>
+            <div id="homeSectionsList" class="weights-list"></div>
+            <hr style="margin:16px 0;border:none;border-top:1px solid #eee">
+            <h4 style="margin-bottom:8px">نصوص/عناصر إضافية بالصفحة الرئيسية</h4>
+            <div id="homeTextsList" class="weights-list"></div>
+            <hr style="margin:16px 0;border:none;border-top:1px solid #eee">
+            <h4 style="margin-bottom:8px">إعدادات تقليب الصور (السلايدر)</h4>
+            <div class="msg-row">
+                <div class="msg-row-grid">
+                    <div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="uiSliderEnabled" checked> تفعيل التقليب التلقائي للصور</label></div>
+                    <div><label>المدة بين الصور (ثانية)</label><input id="uiSliderSeconds" type="number" min="1.5" step="0.5" value="3.5" class="inline-edit small"></div>
+                    <div><button type="button" class="btn btn-sm" onclick="saveUiSettings()">حفظ إعدادات السلايدر</button> <span id="uiSettingsStatus" class="mini-muted"></span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== فحص الصور ===== -->
+        <div id="imageAuditSection" class="content-section">
+            <h3 class="section-title">🖼️ فحص الصور والمسارات</h3>
+            <p class="hint">يفحص صور المنتجات/الباكدجات ويظهر المسارات الفارغة أو غير الصالحة أو غير المستخدمة ضمن بيانات المنتجات/الباكدجات.</p>
+            <div class="filter-row">
+                <button type="button" class="btn btn-sm" onclick="runImageAudit()">🔎 تشغيل الفحص</button>
+                <span id="imageAuditStatus" class="count-hint"></span>
+            </div>
+            <div id="imageAuditResults" class="table-wrap"></div>
+        </div>
+<!-- ===== نافذة التعديل السريع للمنتج ===== -->
     <div id="productModal" class="modal-backdrop" hidden>
         <div class="modal">
             <div class="modal-head">
@@ -1071,6 +1237,9 @@
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
             }[ch]));
         }
+
+        // Alias used by image manager/upload UI snippets
+        const esc = (s) => escapeHtml(s);
 
         function fmtDateTime(ts) {
             if (!ts) return '';
@@ -1300,25 +1469,110 @@
             if (isError) showToast(message, true);
         }
 
-        function readStoredGitHubToken() {
+                function readStoredGitHubToken() {
             try {
                 return sessionStorage.getItem(GH_TOKEN_KEY) || localStorage.getItem(GH_TOKEN_KEY) || '';
             } catch (e) { return ''; }
         }
 
+        function setGitHubTokenStatus(message, state) {
+            const el = $('ghTokenStatus');
+            if (!el) return;
+            el.textContent = message;
+            el.className = 'gh-token-status' + (state ? ' ' + state : '');
+        }
+
+        let _ghTokenVerifyTimer = null;
+        let _ghTokenVerifySeq = 0;
+
+        function getGitHubTokenInputValue() {
+            return (($('ghToken') && $('ghToken').value) || '').trim();
+        }
+
+        function persistGitHubToken(value, opts = {}) {
+            const token = String(value || '').trim();
+            const silent = !!opts.silent;
+            try {
+                if (token) {
+                    localStorage.setItem(GH_TOKEN_KEY, token);
+                    sessionStorage.removeItem(GH_TOKEN_KEY);
+                    if (!silent) setGitHubTokenStatus('تم حفظ التوكن تلقائيًا في هذا المتصفح (localStorage). جاري التحقق...', 'warn');
+                } else {
+                    localStorage.removeItem(GH_TOKEN_KEY);
+                    sessionStorage.removeItem(GH_TOKEN_KEY);
+                    if (!silent) setGitHubTokenStatus('لم يتم إدخال توكن. أدخل GitHub Token ليعمل الرفع.', 'warn');
+                }
+            } catch (e) {
+                if (!silent) setGitHubTokenStatus('تعذر حفظ التوكن محليًا: ' + (e.message || e), 'err');
+            }
+        }
+
+        async function verifyGitHubToken(token, opts = {}) {
+            const value = String(token || '').trim();
+            if (!value) { setGitHubTokenStatus('لم يتم إدخال توكن. أدخل GitHub Token ليعمل الرفع.', 'warn'); return { ok:false, reason:'empty' }; }
+            const seq = ++_ghTokenVerifySeq;
+            setGitHubTokenStatus('جاري التحقق من صلاحية التوكن...', 'warn');
+            try {
+                const res = await fetch('https://api.github.com/repos/' + GH_REPO.owner + '/' + GH_REPO.repo, {
+                    headers: {
+                        'Authorization': 'Bearer ' + value,
+                        'Accept': 'application/vnd.github+json',
+                        'X-GitHub-Api-Version': '2022-11-28'
+                    }
+                });
+                if (seq !== _ghTokenVerifySeq) return { ok:false, reason:'stale' };
+                await res.json().catch(() => ({}));
+                if (res.ok) {
+                    setGitHubTokenStatus('جاهز ✅ التوكن صالح ويمكن استخدامه للرفع.', 'ok');
+                    return { ok:true };
+                }
+                if (res.status === 401) {
+                    setGitHubTokenStatus('منتهي/غير صالح — Bad credentials. أنشئ توكن جديد من GitHub ثم الصقه هنا.', 'err');
+                    return { ok:false, reason:'bad' };
+                }
+                if (res.status === 403) {
+                    setGitHubTokenStatus('التوكن مرفوض (403). قد تكون الصلاحية غير كافية أو تم تجاوز الحد. راجع صلاحيات التوكن.', 'err');
+                    return { ok:false, reason:'forbidden' };
+                }
+                if (res.status === 404) {
+                    setGitHubTokenStatus('لم يتم العثور على المستودع أو لا يملك التوكن صلاحية الوصول إليه. تأكد من صلاحية repo.', 'err');
+                    return { ok:false, reason:'notfound' };
+                }
+                setGitHubTokenStatus('تعذر تأكيد صلاحية التوكن الآن (' + res.status + '). يمكنك تجربة الرفع.', 'warn');
+                return { ok:false, reason:'other' };
+            } catch (e) {
+                if (seq !== _ghTokenVerifySeq) return { ok:false, reason:'stale' };
+                setGitHubTokenStatus('تعذر التحقق الآن (مشكلة شبكة). التوكن محفوظ ويمكن تجربة الرفع.', 'warn');
+                return { ok:false, reason:'network' };
+            }
+        }
+
+        function scheduleGitHubTokenVerify(token) {
+            clearTimeout(_ghTokenVerifyTimer);
+            _ghTokenVerifyTimer = setTimeout(() => { verifyGitHubToken(token); }, 700);
+        }
+
+        window.onGitHubTokenInput = () => {
+            const token = getGitHubTokenInputValue();
+            persistGitHubToken(token, { silent: false });
+            scheduleGitHubTokenVerify(token);
+        };
+
         window.saveGitHubToken = (where) => {
-            const token = ($('ghToken').value || '').trim();
-            if (!token) { showGhStatus('اكتب GitHub Token أولاً قبل الحفظ.', true); return; }
+            const token = getGitHubTokenInputValue();
+            if (!token) { showGhStatus('أدخل GitHub Token أولاً قبل الحفظ.', true); setGitHubTokenStatus('لم يتم إدخال توكن.', 'warn'); return; }
             try {
                 if (where === 'local') {
                     localStorage.setItem(GH_TOKEN_KEY, token);
                     sessionStorage.removeItem(GH_TOKEN_KEY);
-                    showGhStatus('تم حفظ التوكن في هذا المتصفح (localStorage). امسحه قبل استخدام جهاز مشترك.', false, true);
+                    showGhStatus('تم حفظ التوكن في هذا المتصفح (localStorage).', false, true);
                 } else {
                     sessionStorage.setItem(GH_TOKEN_KEY, token);
                     localStorage.removeItem(GH_TOKEN_KEY);
                     showGhStatus('تم حفظ التوكن لهذه الجلسة فقط (sessionStorage).', false, true);
                 }
+                setGitHubTokenStatus('تم الحفظ يدويًا. جاري التحقق...', 'warn');
+                scheduleGitHubTokenVerify(token);
             } catch (e) {
                 showGhStatus('تعذر حفظ التوكن: ' + (e.message || e), true);
             }
@@ -1332,9 +1586,39 @@
             const field = $('ghToken');
             if (field) field.value = '';
             showGhStatus('تم مسح التوكن من هذا المتصفح.', false, true);
+            setGitHubTokenStatus('تم مسح التوكن. أدخل توكن جديد عند الحاجة.', 'warn');
         };
 
-        function ghSafeFileName(name) {
+        async function loadLocalTokenFile() {
+            // ملف محلي اختياري خاص بالجهاز فقط (مستبعد من Git). نتجاهل أي خطأ بهدوء.
+            const candidates = ['./token.local.json', './token.local.txt', './token.local.js'];
+            for (const url of candidates) {
+                try {
+                    const res = await fetch(url, { cache: 'no-store' });
+                    if (!res.ok) continue;
+                    const text = (await res.text() || '').trim();
+                    if (!text) continue;
+                    if (url.endsWith('.json')) {
+                        try {
+                            const data = JSON.parse(text);
+                            const token = typeof data === 'string' ? data : (data && (data.token || data.githubToken || data.GITHUB_TOKEN || data.pat));
+                            if (token && String(token).trim()) return String(token).trim();
+                        } catch (_) { /* ignore */ }
+                    } else if (url.endsWith('.txt')) {
+                        const line = text.split(/\r?\n/).map(s => s.trim()).find(Boolean) || '';
+                        if (line && !line.startsWith('#')) return line;
+                    } else if (url.endsWith('.js')) {
+                        const m = text.match(/MIRAD_GITHUB_TOKEN\s*=\s*['\"]([^'\"]+)['\"]/i) || text.match(/GITHUB_TOKEN\s*=\s*['\"]([^'\"]+)['\"]/i) || text.match(/token\s*[:=]\s*['\"]([^'\"]+)['\"]/i);
+                        if (m && m[1]) return m[1].trim();
+                    }
+                } catch (_) {
+                    // تجاهل بهدوء (404 / file:// / CORS)
+                }
+            }
+            return '';
+        }
+
+function ghSafeFileName(name) {
             const m = String(name || '').match(/\.([A-Za-z0-9]+)$/);
             const ext = (m ? m[1] : 'jpg').toLowerCase();
             let base = String(name || '').replace(/\.[^.]+$/, '').trim()
@@ -1374,74 +1658,282 @@
             return 'فشل الرفع (' + status + ')' + base;
         }
 
-        window.uploadProductImageToGitHub = async () => {
-            const token = ($('ghToken').value || '').trim();
-            const fileInput = $('pImageFile');
-            const file = fileInput && fileInput.files && fileInput.files[0];
-            const folder = (($('ghFolder').value || 'images/').replace(/^\/+|\/+$/g, '') + '/');
+        
+        /* ================= Image manager + GitHub upload (products/bundles) ================= */
+        const imageState = { product: [], bundle: [] };
 
-            if (!token) { showGhStatus('أدخل GitHub Personal Access Token أولاً.', true); return; }
-            if (!file) { showGhStatus('اختر ملف صورة من الجهاز أولاً.', true); return; }
-            if (!/^image\//i.test(file.type || '')) { showGhStatus('الملف المختار ليس صورة صالحة.', true); return; }
-            if (file.size > 25 * 1024 * 1024) { showGhStatus('حجم الصورة أكبر من 25MB. صغّرها قبل الرفع.', true); return; }
+        function getImageTarget(kind){ return kind === 'bundle' ? {
+            kind:'bundle', listId:'bImagesList', inputId:'bImage', fileId:'bImageFile', statusId:'bUploadStatus'
+        } : {
+            kind:'product', listId:'pImagesList', inputId:'pImage', fileId:'pImageFile', statusId:'ghUploadStatus'
+        }; }
 
-            const path = folder + ghSafeFileName(file.name);
-            const apiUrl = 'https://api.github.com/repos/' + GH_REPO.owner + '/' + GH_REPO.repo +
-                '/contents/' + path.split('/').map(encodeURIComponent).join('/');
-            const headers = {
-                'Authorization': 'Bearer ' + token,
-                'Accept': 'application/vnd.github+json',
-                'X-GitHub-Api-Version': '2022-11-28',
-                'Content-Type': 'application/json'
+        function normalizeImageEntry(entry){
+            if (!entry) return null;
+            if (typeof entry === 'string') {
+                const url = normalizeImagePath(entry);
+                return url ? { url, hidden:false } : null;
+            }
+            const url = normalizeImagePath(entry.url || entry.image || entry.path || '');
+            if (!url) return null;
+            return { url, hidden: !!entry.hidden };
+        }
+        function normalizeImages(list, mainImage){
+            const out = [];
+            const seen = new Set();
+            const push = (v) => {
+                const n = normalizeImageEntry(v);
+                if (!n) return;
+                const key = n.url.toLowerCase();
+                if (seen.has(key)) return;
+                seen.add(key); out.push(n);
             };
-            const body = {
-                message: 'Upload ' + path + ' from Mirad admin dashboard',
-                content: '',
-                branch: GH_REPO.branch
-            };
-            const btn = $('ghUploadBtn');
-            if (btn) btn.disabled = true;
+            (Array.isArray(list) ? list : []).forEach(push);
+            if (mainImage) push(mainImage);
+            return out;
+        }
+        function getMainImageFromList(kind){
+            const list = imageState[kind] || [];
+            const firstVisible = list.find(x => x && !x.hidden && x.url);
+            return firstVisible ? firstVisible.url : ((list.find(x=>x&&x.url)||{}).url || '');
+        }
+        function syncMainImageFromList(kind){
+            const t0 = getImageTarget(kind);
+            const main = getMainImageFromList(kind);
+            const inp = $(t0.inputId);
+            if (inp) inp.value = main || '';
+            renderImageManager(kind);
+        }
+        window.syncMainImageFromList = syncMainImageFromList;
+
+        function setStatusForTarget(kind, msg, isError, isOk){
+            const t0 = getImageTarget(kind);
+            const el = $(t0.statusId);
+            if (el) { el.textContent = msg; el.className = 'gh-upload-status' + (isError ? ' err' : (isOk ? ' ok' : '')); }
+            if (kind === 'product') showGhStatus(msg, !!isError, !!isOk);
+            else { if (isError) showToast(msg, true); else if (isOk) showToast(msg); }
+        }
+
+        function renderImageManager(kind){
+            const t0 = getImageTarget(kind);
+            const box = $(t0.listId);
+            const list = imageState[kind] || [];
+            const main = getMainImageFromList(kind);
+            if (!box) return;
+            if (!list.length) {
+                box.innerHTML = '<div class="weights-empty">لا توجد صور بعد. ارفع صورًا أو أضف رابطًا.</div>';
+                return;
+            }
+            box.innerHTML = list.map((item, idx) => {
+                const url = item.url || '';
+                const isMain = !!url && url === main && !item.hidden;
+                const hidden = !!item.hidden;
+                const src = imgSrc(url);
+                return `
+                <div class="img-item ${hidden?'is-hidden':''} ${isMain?'is-main':''}">
+                    <img class="img-thumb" src="${esc(src)}" alt="صورة" onerror="this.style.display='none'">
+                    <div class="img-meta">
+                        <div class="img-url">${esc(url)}</div>
+                        <div class="img-badges">
+                            ${isMain ? '<span class="img-badge main">رئيسية</span>' : ''}
+                            ${hidden ? '<span class="img-badge hidden">مخفية</span>' : '<span class="img-badge">ظاهرة</span>'}
+                            <span class="img-badge">#${idx+1}</span>
+                        </div>
+                    </div>
+                    <div class="img-actions">
+                        <button type="button" class="btn btn-sm" onclick="setMainImage('${kind}', ${idx})">اجعلها رئيسية</button>
+                        <button type="button" class="btn btn-sm" onclick="moveImage('${kind}', ${idx}, -1)">↑</button>
+                        <button type="button" class="btn btn-sm" onclick="moveImage('${kind}', ${idx}, 1)">↓</button>
+                        <button type="button" class="btn btn-sm" onclick="toggleImageHidden('${kind}', ${idx})">${hidden?'إظهار':'إخفاء'}</button>
+                        <button type="button" class="btn btn-sm" onclick="removeImageFromList('${kind}', ${idx})">إزالة</button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="deleteImageFromGitHub('${kind}', ${idx})">حذف من GitHub</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+        window.renderImageManager = renderImageManager;
+
+        window.addImageByUrlPrompt = (kind) => {
+            const url = normalizeImagePath(prompt('أدخل رابط/مسار الصورة (مثال: images/example.jpg):') || '');
+            if (!url) return;
+            const list = imageState[kind] || (imageState[kind] = []);
+            if (!list.some(x => x.url.toLowerCase() === url.toLowerCase())) list.push({url, hidden:false});
+            syncMainImageFromList(kind);
+        };
+        window.setMainImage = (kind, idx) => {
+            const list = imageState[kind] || [];
+            const item = list[idx]; if (!item) return;
+            item.hidden = false;
+            list.splice(idx,1);
+            list.unshift(item);
+            syncMainImageFromList(kind);
+        };
+        window.moveImage = (kind, idx, dir) => {
+            const list = imageState[kind] || [];
+            const ni = idx + dir;
+            if (ni < 0 || ni >= list.length) return;
+            const [it] = list.splice(idx,1); list.splice(ni,0,it);
+            syncMainImageFromList(kind);
+        };
+        window.toggleImageHidden = (kind, idx) => {
+            const list = imageState[kind] || [];
+            if (!list[idx]) return;
+            list[idx].hidden = !list[idx].hidden;
+            syncMainImageFromList(kind);
+        };
+        window.removeImageFromList = (kind, idx) => {
+            const list = imageState[kind] || [];
+            if (!list[idx]) return;
+            if (!confirm('إزالة الصورة من قائمة هذا العنصر؟ (لن تُحذف من GitHub)')) return;
+            list.splice(idx,1);
+            syncMainImageFromList(kind);
+        };
+
+        function isProtectedAsset(path){
+            const p0 = String(path||'').toLowerCase();
+            return p0.includes('logo-mirad') || p0.endsWith('logo-mirad.png') || p0.endsWith('logo-mirad.jpg') || p0.endsWith('logo-mirad.webp');
+        }
+
+        window.deleteImageFromGitHub = async (kind, idx) => {
+            const list = imageState[kind] || [];
+            const item = list[idx];
+            if (!item || !item.url) return;
+            const path = normalizeImagePath(item.url).replace(/^\/+/, '');
+            if (!path || /^https?:\/\//i.test(path)) { showToast('لا يمكن حذف رابط خارجي من GitHub.', true); return; }
+            if (isProtectedAsset(path)) { showToast('لا يمكن حذف شعار/أصل ثابت.', true); return; }
+            const token = ($('ghToken').value || '').trim() || readStoredGitHubToken();
+            if (!token) { setStatusForTarget(kind, 'أدخل GitHub Token أولاً.', true); return; }
+            if (!confirm('حذف الملف من GitHub نهائيًا؟\n' + path)) return;
             try {
-                showGhStatus('جارٍ قراءة الملف...', false);
-                body.content = await fileToBase64(file);
-
-                showGhStatus('جارٍ الرفع إلى GitHub...', false);
-                let res = await fetch(apiUrl, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
-                let data = await res.json().catch(() => ({}));
-
-                if (res.status === 422) {
-                    const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(GH_REPO.branch), { headers: headers });
-                    const existing = await getRes.json().catch(() => ({}));
-                    if (getRes.ok && existing.sha) {
-                        const okToReplace = confirm('الملف ' + path + ' موجود بالفعل على GitHub. هل تريد استبداله بالنسخة الجديدة؟');
-                        if (!okToReplace) { showGhStatus('تم إلغاء الاستبدال. لم يُرفع الملف.', false); return; }
-                        body.sha = existing.sha;
-                        body.message = 'Update ' + path + ' from Mirad admin dashboard';
-                        res = await fetch(apiUrl, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
-                        data = await res.json().catch(() => ({}));
-                    }
-                }
-
-                if (!res.ok) {
-                    showGhStatus(ghErrorHint(res.status, data.message), true);
-                    return;
-                }
-
-                const finalPath = (data.content && data.content.path) ? data.content.path : path;
-                $('pImage').value = finalPath;
-                if (fileInput) fileInput.value = '';
-                showGhStatus('تم رفع الصورة بنجاح ✅ (' + finalPath + '). قد يظهر الرابط على الموقع بعد نشر GitHub Pages بدقيقة تقريبًا.', false, true);
-                showToast('تم رفع الصورة إلى GitHub ✅');
-            } catch (e) {
-                showGhStatus('فشل الاتصال بـ GitHub: ' + (e.message || e), true);
-            } finally {
-                if (btn) btn.disabled = false;
+                const apiUrl = 'https://api.github.com/repos/' + GH_REPO.owner + '/' + GH_REPO.repo + '/contents/' + path.split('/').map(encodeURIComponent).join('/');
+                const headers = { 'Authorization':'Bearer '+token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28', 'Content-Type':'application/json' };
+                const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(GH_REPO.branch), { headers });
+                const existing = await getRes.json().catch(()=>({}));
+                if (!getRes.ok || !existing.sha) { setStatusForTarget(kind, ghErrorHint(getRes.status, existing.message || 'لم يتم العثور على الملف'), true); return; }
+                const delRes = await fetch(apiUrl, { method:'DELETE', headers, body: JSON.stringify({ message:'Delete '+path+' from Mirad admin dashboard', sha: existing.sha, branch: GH_REPO.branch }) });
+                const delData = await delRes.json().catch(()=>({}));
+                if (!delRes.ok) { setStatusForTarget(kind, ghErrorHint(delRes.status, delData.message), true); return; }
+                list.splice(idx,1);
+                syncMainImageFromList(kind);
+                setStatusForTarget(kind, 'تم حذف الملف من GitHub وإزالته من القائمة: ' + path, false, true);
+            } catch(e) {
+                setStatusForTarget(kind, 'فشل حذف الملف: ' + (e.message||e), true);
             }
         };
 
-        (function initGitHubTokenField() {
+        async function uploadOneImageFile(file, kind){
+            const token = ($('ghToken').value || '').trim() || readStoredGitHubToken();
+            const folder = (($('ghFolder').value || 'images/').replace(/^\/+|\/+$/g, '') + '/');
+            if (!token) throw new Error('أدخل GitHub Token أولاً.');
+            if (!file) throw new Error('لم يتم اختيار ملف.');
+            if (!/^image\//i.test(file.type || '')) throw new Error('الملف ليس صورة: ' + (file.name||''));
+            if (file.size > 25 * 1024 * 1024) throw new Error('حجم الصورة أكبر من 25MB: ' + file.name);
+            const path = folder + ghSafeFileName(file.name);
+            const apiUrl = 'https://api.github.com/repos/' + GH_REPO.owner + '/' + GH_REPO.repo + '/contents/' + path.split('/').map(encodeURIComponent).join('/');
+            const headers = { 'Authorization':'Bearer '+token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28', 'Content-Type':'application/json' };
+            const body = { message:'Upload '+path+' from Mirad admin dashboard', content: await fileToBase64(file), branch: GH_REPO.branch };
+            let res = await fetch(apiUrl, { method:'PUT', headers, body: JSON.stringify(body) });
+            let data = await res.json().catch(()=>({}));
+            if (res.status === 422) {
+                // معالجة 422 بجلب sha وتحديث الملف تلقائيًا
+                const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(GH_REPO.branch), { headers });
+                const existing = await getRes.json().catch(()=>({}));
+                if (getRes.ok && existing.sha) {
+                    body.sha = existing.sha;
+                    body.message = 'Update '+path+' from Mirad admin dashboard';
+                    res = await fetch(apiUrl, { method:'PUT', headers, body: JSON.stringify(body) });
+                    data = await res.json().catch(()=>({}));
+                }
+            }
+            if (!res.ok) {
+                if (res.status === 401) setGitHubTokenStatus('منتهي/غير صالح — Bad credentials. أنشئ توكن جديد من GitHub ثم الصقه هنا.', 'err');
+                throw new Error(ghErrorHint(res.status, data.message));
+            }
+            return (data.content && data.content.path) ? data.content.path : path;
+        }
+
+        window.uploadSelectedImages = async (kind) => {
+            const t0 = getImageTarget(kind);
+            const input = $(t0.fileId);
+            const files = Array.from((input && input.files) || []);
+            if (!files.length) { setStatusForTarget(kind, 'اختر صورة واحدة أو أكثر أولاً.', true); return; }
+            const token = ($('ghToken').value || '').trim() || readStoredGitHubToken();
+            if (!token) { setStatusForTarget(kind, 'أدخل GitHub Token أولاً قبل الرفع.', true); return; }
+            const btn = kind === 'product' ? $('ghUploadBtn') : null;
+            if (btn) btn.disabled = true;
+            let okCount = 0, fail = 0;
+            for (let i=0; i<files.length; i++) {
+                const file = files[i];
+                setStatusForTarget(kind, `جاري رفع ${i+1}/${files.length}: ${file.name} ...`, false);
+                try {
+                    const path = await uploadOneImageFile(file, kind);
+                    const list = imageState[kind] || (imageState[kind] = []);
+                    if (!list.some(x => x.url.toLowerCase() === path.toLowerCase())) list.push({url:path, hidden:false});
+                    syncMainImageFromList(kind);
+                    okCount++;
+                } catch(e) {
+                    fail++;
+                    console.error('Upload failed', file && file.name, e);
+                    setStatusForTarget(kind, `فشل رفع ${file.name}: ${e.message || e}`, true);
+                }
+            }
+            if (input) input.value = '';
+            const msg = `اكتمل الرفع: ${okCount} نجح ${fail ? '، '+fail+' فشل' : ''}.`;
+            setStatusForTarget(kind, msg, fail>0 && okCount===0, fail===0);
+            await maybePersistImages(kind, {silent:true});
+        };
+
+        window.handleImageFilesSelect = async (event, kind) => {
+            const files = Array.from((event.target && event.target.files) || []);
+            if (!files.length) return;
+            const token = ($('ghToken').value || '').trim() || readStoredGitHubToken();
+            if (!token) { setStatusForTarget(kind, 'تم اختيار الصور. أدخل GitHub Token ليبدأ الرفع التلقائي.', true); return; }
+            await window.uploadSelectedImages(kind);
+        };
+
+        async function maybePersistImages(kind, opts={}){
+            const silent = !!(opts && opts.silent);
+            try {
+                const list = normalizeImages(imageState[kind] || [], $(getImageTarget(kind).inputId).value);
+                imageState[kind] = list;
+                const main = getMainImageFromList(kind);
+                if (kind === 'product') {
+                    const id = ($('pEditId').value || '').trim();
+                    if (!id) return false;
+                    await updateDoc(doc(db,'products',id), { images: list, image: main, updatedAt: serverTimestamp() });
+                } else {
+                    const id = ($('bEditId').value || '').trim();
+                    if (!id) return false;
+                    await updateDoc(doc(db,'bundles',id), { images: list, image: main, updatedAt: serverTimestamp() });
+                }
+                if (!silent) showToast('تم حفظ صور العنصر.');
+                return true;
+            } catch(e) {
+                if (!silent) showToast('تعذر حفظ الصور: ' + (e.message||e), true);
+                return false;
+            }
+        }
+
+        // Backward compat wrapper (old button name)
+        window.uploadProductImageToGitHub = async () => window.uploadSelectedImages('product');
+
+        (async function initGitHubTokenField() {
             const field = $('ghToken');
-            if (field) field.value = readStoredGitHubToken();
+            let token = readStoredGitHubToken();
+            let source = token ? 'storage' : '';
+            if (!token) {
+                const local = await loadLocalTokenFile();
+                if (local) { token = local; source = 'local-file'; }
+            }
+            if (field) field.value = token;
+            if (token) {
+                setGitHubTokenStatus(source === 'local-file'
+                    ? 'تم تحميل توكن من ملف محلي (خاص بالجهاز). جاري التحقق...'
+                    : 'تم تحميل التوكن المحفوظ تلقائيًا. جاري التحقق...', 'warn');
+                scheduleGitHubTokenVerify(token);
+            } else {
+                setGitHubTokenStatus('لا يوجد توكن محفوظ. أدخل التوكن وسيُحفظ تلقائيًا في هذا المتصفح.', 'warn');
+            }
         })();
 
         /* ================= إعدادات وبيانات افتراضية ================= */
@@ -2701,22 +3193,25 @@
                     <td>
                         <div style="display:flex;align-items:center;gap:8px">
                             ${p.image ? `<img src="${imgSrc(p.image)}" alt="" width="34" height="34" style="border-radius:8px;object-fit:cover">` : ''}
-                            <span>${escapeHtml(p.name || '—')}</span>
+                            <span>${escapeHtml(p.name || '-')}</span>
                         </div>
                     </td>
-                    <td class="cell-nowrap">${priceCell}</td>
+                    <td class="cell-nowrap">${weights.length ? priceCell : `<input class="inline-edit small" type="number" min="0" step="0.5" value="${Number(p.price)||0}" id="qp_${p.id}">`}</td>
                     <td class="cell-nowrap">${money(costFor('product', p.id))}</td>
-                    <td class="cell-nowrap">${stockCell}</td>
+                    <td class="cell-nowrap"><input class="inline-edit small" type="number" min="0" step="1" value="${hasStock ? stock : 0}" id="qs_${p.id}"></td>
                     <td>${escapeHtml(catLabel(p.cat))}</td>
-                    <td>${p.featured ? '⭐' : '—'}</td>
-                    <td>${available
-                        ? '<span class="pill pill-available">متاح</span>'
-                        : '<span class="pill pill-unavailable">غير متاح</span>'}</td>
+                    <td>${p.featured ? '✓' : '-'}</td>
+                    <td>
+                        <select class="inline-edit small" id="qa_${p.id}">
+                            <option value="true" ${available?'selected':''}>متاح</option>
+                            <option value="false" ${!available?'selected':''}>مخفي</option>
+                        </select>
+                    </td>
                     <td>
                         <div class="row-actions">
-                            <button class="btn btn-warn btn-sm" onclick="openQuickProduct('${p.id}')">⚡ سريع</button>
-                            <button class="btn btn-sm" onclick="toggleProductAvailability('${p.id}')">${available ? 'إيقاف' : 'تشغيل'}</button>
-                            <button class="btn btn-sm" onclick="editProduct('${p.id}')">تعديل كامل</button>
+                            <button class="btn btn-add btn-sm" onclick="quickSaveProduct('${p.id}')">حفظ</button>
+                            <button class="btn btn-sm" onclick="duplicateProduct('${p.id}')">تكرار</button>
+                            <button class="btn btn-sm" onclick="editProduct('${p.id}')">تعديل</button>
                             <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">حذف</button>
                         </div>
                     </td>
@@ -2739,6 +3234,8 @@
             $('pCost').value = costFor('product', id) || '';
             $('pStock').value = p.stock != null ? p.stock : 0;
             $('pImage').value = p.image || '';
+            imageState.product = normalizeImages(p.images, p.image || '');
+            renderImageManager('product');
             $('pCat').value = p.cat === 'body' ? 'body' : 'hair';
             $('pBadge').value = p.badge || '';
             $('pFeatured').checked = !!p.featured;
@@ -2754,6 +3251,8 @@
 
         window.resetProductForm = () => {
             $('productForm').reset();
+            imageState.product = [];
+            renderImageManager('product');
             $('pEditId').value = '';
             $('pCat').value = 'hair';
             $('pCost').value = '';
@@ -2860,6 +3359,7 @@
             if (weights === null) return;
 
             const hasWeightStocks = weights.length > 0 && weights.every(w => Number.isFinite(Number(w.stock)));
+            const _pMain = getMainImageFromList('product') || normalizeImagePath($('pImage').value); $('pImage').value = _pMain; imageState.product = normalizeImages(imageState.product, _pMain);
             const data = {
                 name: $('pName').value.trim(),
                 price: Number($('pPrice').value) || 0,
@@ -2867,7 +3367,8 @@
                 stock: hasWeightStocks
                     ? weights.reduce((s, w) => s + (Number(w.stock) || 0), 0)
                     : Math.max(0, parseInt($('pStock').value, 10) || 0),
-                image: normalizeImagePath($('pImage').value),
+                image: _pMain,
+                images: imageState.product,
                 cat: $('pCat').value,
                 badge: $('pBadge').value.trim(),
                 featured: $('pFeatured').checked,
@@ -3140,6 +3641,8 @@
 
         window.resetBundleForm = () => {
             $('bundleForm').reset();
+            imageState.bundle = [];
+            renderImageManager('bundle');
             $('bEditId').value = '';
             setBundleContentsForm([]);
             setBundleGiftsForm([]);
@@ -3155,13 +3658,15 @@
             const gifts = readBundleGiftsFromForm();
             if (gifts === null) return;
 
+            const _bMain = getMainImageFromList('bundle') || normalizeImagePath($('bImage').value); $('bImage').value = _bMain; imageState.bundle = normalizeImages(imageState.bundle, _bMain);
             const data = {
                 name: $('bName').value.trim(),
                 price: Number($('bPrice').value) || 0,
                 oldPrice: $('bOldPrice').value ? Number($('bOldPrice').value) : null,
                 cost: $('bCost').value ? Number($('bCost').value) : null,
                 stock: Math.max(0, parseInt($('bStock').value, 10) || 0),
-                image: normalizeImagePath($('bImage').value),
+                image: _bMain,
+                images: imageState.bundle,
                 desc: $('bDesc').value.trim(),
                 freeShipping: $('bFreeShipping').checked,
                 hasGiftChoice: $('bHasGift').checked,
@@ -3203,6 +3708,8 @@
             $('bCost').value = costFor('bundle', id) || '';
             $('bStock').value = b.stock != null ? b.stock : 0;
             $('bImage').value = b.image || '';
+            imageState.bundle = normalizeImages(b.images, b.image || '');
+            renderImageManager('bundle');
             $('bDesc').value = b.desc || '';
             $('bFreeShipping').checked = b.freeShipping === true;
             $('bHasGift').checked = b.hasGiftChoice === true;
@@ -4378,6 +4885,396 @@
                 msg.textContent = 'تعذر الحفظ: ' + err.message;
             }
         };
-    </script>
+    
+        /* ================= Quick save / duplicate / margin ================= */
+        window.quickSaveProduct = async (id) => {
+            try {
+                const p = productsCache.find(x=>x.id===id); if(!p) return showToast('المنتج غير موجود', true);
+                const priceEl = $('qp_'+id);
+                const stockEl = $('qs_'+id);
+                const availEl = $('qa_'+id);
+                const data = { updatedAt: serverTimestamp() };
+                if (priceEl) data.price = toNumber(priceEl.value);
+                if (stockEl) data.stock = Math.max(0, Math.floor(toNumber(stockEl.value)));
+                if (availEl) data.available = availEl.value === 'true';
+                await updateDoc(doc(db,'products',id), data);
+                showToast('تم حفظ التعديل السريع ✅');
+            } catch(e){ console.error(e); showToast('تعذر الحفظ: '+(e.message||e), true); }
+        };
+
+        window.duplicateProduct = async (id) => {
+            const p = productsCache.find(x=>x.id===id); if(!p) return;
+            editingId = '';
+            $('pEditId').value = '';
+            $('pName').value = (p.name || '') + ' - نسخة';
+            $('pPrice').value = p.price || 0;
+            $('pOldPrice').value = p.oldPrice || '';
+            $('pCost').value = p.cost || 0;
+            $('pStock').value = Number(p.stock)||0;
+            $('pImage').value = p.image || '';
+            $('pCat').value = p.cat || 'hair';
+            $('pBadge').value = p.badge || '';
+            $('pFeatured').checked = !!p.featured;
+            $('pAvailable').checked = p.available !== false;
+            $('pDesc').value = p.desc || '';
+            imageState.product = normalizeImages(p.images, p.image || '');
+            renderImageManager('product');
+            setProductWeights(p.weights || []);
+            $('productSubmit').textContent = 'حفظ النسخة كمنتج جديد';
+            $('productCancel').hidden = false;
+            showToast('تم نسخ بيانات المنتج. عدّلها ثم اضغط حفظ.');
+            $('productForm').scrollIntoView({behavior:'smooth', block:'start'});
+        };
+
+        function updateMarginBox(prefix){
+            const price = toNumber($(prefix+'Price')?.value);
+            const cost = toNumber($(prefix+'Cost')?.value);
+            const box = $(prefix+'MarginBox');
+            if (!box) return;
+            if (!price && !cost) { box.textContent = 'أدخل سعر البيع والتكلفة لعرض الهامش.'; return; }
+            const profit = price - cost;
+            const pct = price > 0 ? ((profit / price) * 100) : 0;
+            box.innerHTML = `الربح: <strong>${money(profit)}</strong> — الهامش: <strong>${pct.toFixed(1)}%</strong>${profit < 0 ? ' <span style="color:#b42318">(خسارة)</span>' : ''}`;
+        }
+        ['pPrice','pCost','bPrice','bCost'].forEach(id => {
+            const el = $(id); if (!el) return;
+            el.addEventListener('input', ()=> updateMarginBox(id.startsWith('b')?'b':'p'));
+        });
+
+        /* ================= Bundles quick edit / duplicate ================= */
+        window.quickSaveBundle = async (id) => {
+            try {
+                const b = bundles.find(x=>x.id===id); if(!b) return showToast('الباكدج غير موجود', true);
+                const data = { updatedAt: serverTimestamp() };
+                const priceEl = $('qb_price_'+id); if (priceEl) data.price = toNumber(priceEl.value);
+                const stockEl = $('qb_stock_'+id); if (stockEl) data.stock = Math.max(0, Math.floor(toNumber(stockEl.value)));
+                const activeEl = $('qb_active_'+id); if (activeEl) data.active = activeEl.value === 'true';
+                await updateDoc(doc(db,'bundles',id), data);
+                showToast('تم حفظ تعديل الباكدج ✅');
+            } catch(e){ console.error(e); showToast('تعذر الحفظ: '+(e.message||e), true); }
+        };
+
+        window.duplicateBundle = async (id) => {
+            const b = bundles.find(x=>x.id===id); if(!b) return;
+            editingBundleId = '';
+            $('bEditId').value = '';
+            $('bName').value = (b.name || '') + ' - نسخة';
+            $('bPrice').value = Number(b.price)||0;
+            $('bOldPrice').value = b.oldPrice || '';
+            $('bCost').value = b.cost || 0;
+            $('bStock').value = Number(b.stock)||0;
+            $('bImage').value = b.image || '';
+            $('bFreeShipping').checked = !!b.freeShipping;
+            $('bHasGift').checked = !!b.hasGiftChoice;
+            $('bGiftPercentEnabled').checked = b.giftPercentEnabled === true;
+            $('bGiftPercent').value = Number(b.giftPercent)||10;
+            $('bGiftPercentNote').value = b.giftPercentNote || '';
+            $('bActive').checked = b.active !== false;
+            $('bDesc').value = b.desc || '';
+            imageState.bundle = normalizeImages(b.images, b.image || '');
+            renderImageManager('bundle');
+            setBundleContents(b.contents || []);
+            setBundleGifts(b.gifts || []);
+            $('bundleSubmit').textContent = 'حفظ النسخة كباكدج جديد';
+            $('bundleCancel').hidden = false;
+            showToast('تم نسخ بيانات الباكدج. عدّلها ثم اضغط حفظ.');
+            $('bundleForm').scrollIntoView({behavior:'smooth', block:'start'});
+        };
+
+        // Patch bundles table render to include quick edit/duplicate
+        const _renderBundlesAdminOrig = window.renderBundlesAdmin;
+        window.renderBundlesAdmin = function() {
+            // call original then enhance rows if possible
+            if (typeof _renderBundlesAdminOrig === 'function') _renderBundlesAdminOrig();
+            // enhance rendered rows by replacing action buttons if table follows expected format
+            const tbody = $('bundlesTableBody'); if (!tbody) return;
+            Array.from(tbody.querySelectorAll('tr')).forEach(tr => {
+                const html = tr.innerHTML;
+                const m = html.match(/editBundle\('([^']+)'\)/);
+                if (!m) return;
+                const id = m[1];
+                const b = bundles.find(x=>x.id===id); if (!b) return;
+                // inject quick controls into price/stock/active cells if not already
+                const tds = tr.querySelectorAll('td');
+                if (tds[1] && !tds[1].querySelector('input')) tds[1].innerHTML = `<input class="inline-edit small" type="number" min="0" step="0.5" value="${Number(b.price)||0}" id="qb_price_${id}">`;
+                if (tds[3] && !tds[3].querySelector('input')) tds[3].innerHTML = `<input class="inline-edit small" type="number" min="0" step="1" value="${Number(b.stock)||0}" id="qb_stock_${id}">`;
+                if (tds[6] && !tds[6].querySelector('select')) tds[6].innerHTML = `<select class="inline-edit small" id="qb_active_${id}"><option value="true" ${b.active!==false?'selected':''}>مفعل</option><option value="false" ${b.active===false?'selected':''}>مخفي</option></select>`;
+                const actions = tr.querySelector('.row-actions') || tds[tds.length-1];
+                if (actions && !html.includes('duplicateBundle')) {
+                    actions.innerHTML = `
+                        <div class="row-actions">
+                            <button class="btn btn-add btn-sm" onclick="quickSaveBundle('${id}')">حفظ</button>
+                            <button class="btn btn-sm" onclick="duplicateBundle('${id}')">تكرار</button>
+                            <button class="btn btn-sm" onclick="editBundle('${id}')">تعديل</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteBundle('${id}')">حذف</button>
+                        </div>`;
+                }
+            });
+        };
+
+        /* ================= Image audit ================= */
+        function collectImageRefsFromData(){
+            const refs = new Map(); // url -> [where]
+            const add = (url, where) => {
+                const u = normalizeImagePath(url); if (!u) return;
+                if (!refs.has(u)) refs.set(u, []);
+                refs.get(u).push(where);
+            };
+            productsCache.forEach(p => {
+                const imgs = normalizeImages(p.images, p.image);
+                (imgs.length?imgs:[{url:p.image}]).forEach(it=>{ if(it&&it.url) add(it.url, `منتج: ${p.name||p.id}`); });
+            });
+            bundles.forEach(b => {
+                const imgs = normalizeImages(b.images, b.image);
+                (imgs.length?imgs:[{url:b.image}]).forEach(it=>{ if(it&&it.url) add(it.url, `باكدج: ${b.name||b.id}`); });
+            });
+            // static known refs
+            ['images/logo-mirad.jpg','images/logo.png','images/cover.jpg'].forEach(u=>add(u,'أصل ثابت/موقع'));
+            return refs;
+        }
+
+        window.runImageAudit = async () => {
+            const status = $('imageAuditStatus');
+            const box = $('imageAuditResults');
+            if (status) status.textContent = 'جاري الفحص...';
+            const refs = collectImageRefsFromData();
+            const rows = [];
+            for (const [url, where] of refs.entries()) {
+                const isRemote = /^https?:\/\//i.test(url);
+                let ok = true, note = 'مرجع موجود';
+                if (!url) { ok = false; note='مسار فارغ'; }
+                else if (isRemote) { note = 'رابط خارجي (لم يتم فحصه)'; }
+                else {
+                    // browser-side check
+                    try {
+                        const r = await fetch('../' + url.replace(/^\.?\//,''), {method:'HEAD', cache:'no-store'});
+                        ok = r.ok;
+                        note = ok ? 'الملف موجود' : `غير موجود (${r.status})`;
+                    } catch(e) {
+                        // try GET fallback
+                        try { const r2 = await fetch('../' + url.replace(/^\.?\//,''), {method:'GET', cache:'no-store'}); ok = r2.ok; note = ok ? 'الملف موجود' : `غير موجود (${r2.status})`; }
+                        catch(err){ ok=false; note='تعذر التحقق (CORS/مسار)'; }
+                    }
+                }
+                rows.push({url, where: where.join(' | '), ok, note});
+            }
+            // unused local images from known folder list (static hint)
+            const referenced = new Set(Array.from(refs.keys()).map(u=>normalizeImagePath(u)));
+            const knownLocal = ['images/jodour.jpg','images/joasha.jpg','images/sidr.jpg','images/mashat-brown.jpg','images/henna.jpg','images/zait.jpg','images/mashat-green.jpg','images/taj.jpg','images/sigala.jpg','images/logo-mirad.jpg','images/logo.png','images/cover.jpg'];
+            knownLocal.forEach(u => { if (!referenced.has(u)) rows.push({url:u, where:'—', ok:false, note:'صورة محلية معروفة غير مستخدمة في المنتجات/الباكدجات الحالية'}); });
+
+            box.innerHTML = `<table><thead><tr><th>المسار</th><th>مستخدم في</th><th>النتيجة</th></tr></thead><tbody>
+                ${rows.map(r=>`<tr><td dir="ltr" style="text-align:left">${escapeHtml(r.url)}</td><td>${escapeHtml(r.where)}</td><td class="${r.ok?'audit-ok':'audit-bad'}">${escapeHtml(r.note)}</td></tr>`).join('')}
+            </tbody></table>`;
+            if (status) status.textContent = `تم الفحص: ${rows.length} مرجع.`;
+        };
+
+        /* ================= Static messages (settings/messages) ================= */
+        const DEFAULT_STATIC_MESSAGES = [
+            { id:'order_whatsapp_template', label:'قالب واتساب الطلب', text:'مرحبًا {storeName} 👋\nأريد تأكيد الطلب رقم {orderId}\nالاسم: {customerName}\nالإجمالي: {total}', enabled:true, system:true },
+            { id:'order_success', label:'رسالة نجاح الطلب', text:'تم استلام طلبك بنجاح. سنتواصل معك قريبًا.', enabled:true, system:true },
+            { id:'cart_empty', label:'رسالة السلة الفارغة', text:'سلتك فارغة حاليًا.', enabled:true, system:true },
+            { id:'out_of_stock', label:'رسالة نفاد المخزون', text:'عذرًا، هذا المنتج غير متوفر حاليًا.', enabled:true, system:true },
+        ];
+        let staticMessages = JSON.parse(JSON.stringify(DEFAULT_STATIC_MESSAGES));
+        window.staticMessages = staticMessages;
+        let lastFocusedMessageField = null;
+
+        function renderStaticMessages(){
+            const box = $('staticMessagesList'); if (!box) return;
+            box.innerHTML = staticMessages.map((m, idx) => `
+                <div class="msg-row">
+                    <div class="msg-row-grid">
+                        <div>
+                            <label>المعرّف</label>
+                            <input class="inline-edit" value="${escapeHtml(m.id||'')}" ${m.system?'disabled':''} onchange="window._setStaticMsg(${idx},'id',this.value.trim())">
+                            <div class="mini-muted">${m.system?'رسالة أساسية':'رسالة مخصصة'}</div>
+                        </div>
+                        <div>
+                            <label>النص</label>
+                            <textarea class="inline-edit" onfocus="lastFocusedMessageField=this" oninput="window._setStaticMsg(${idx},'text',this.value); updateStaticMessagePreview()">${escapeHtml(m.text||'')}</textarea>
+                        </div>
+                        <div>
+                            <label>الاسم/الوصف</label>
+                            <input class="inline-edit" value="${escapeHtml(m.label||'')}" onchange="window._setStaticMsg(${idx},'label',this.value)">
+                            <label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" ${m.enabled!==false?'checked':''} onchange="window._setStaticMsg(${idx},'enabled',this.checked)"> مفعلة</label>
+                        </div>
+                    </div>
+                    <div class="row-actions">
+                        <button type="button" class="btn btn-sm" onclick="previewStaticMessage(${idx})">معاينة</button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="deleteStaticMessage(${idx})" ${m.system?'disabled':''}>حذف</button>
+                    </div>
+                </div>`).join('');
+            updateStaticMessagePreview();
+        }
+        function updateStaticMessagePreview(){
+            const box = $('staticMessagePreview'); if (!box) return;
+            const sample = { storeName:'ميراد', whatsapp:'01107125799', orderId:'12345', customerName:'عميلة ميراد', total:'350 ج.م', city:'القاهرة' };
+            const src = (staticMessages.find(m=>m.enabled!==false) || {}).text || '';
+            box.textContent = src.replace(/\{(\w+)\}/g, (_,k)=> sample[k] ?? `{${k}}`) || 'لا توجد رسالة.';
+        }
+        window.previewStaticMessage = (idx) => { const m = staticMessages[idx]; if(!m) return; lastFocusedMessageField = null; const sample = { storeName:'ميراد', whatsapp:'01107125799', orderId:'12345', customerName:'عميلة ميراد', total:'350 ج.م', city:'القاهرة' }; $('staticMessagePreview').textContent = (m.text||'').replace(/\{(\w+)\}/g,(_,k)=>sample[k]??`{${k}}`); };
+        window.addStaticMessageRow = () => { staticMessages.push({id:'custom_'+Date.now(), label:'رسالة جديدة', text:'', enabled:true, system:false}); renderStaticMessages(); };
+        window.deleteStaticMessage = (idx) => { const m = staticMessages[idx]; if(!m) return; if(m.system) return showToast('لا يمكن حذف رسالة أساسية، يمكنك تعطيلها.', true); if(!confirm('حذف الرسالة؟')) return; staticMessages.splice(idx,1); renderStaticMessages(); };
+        window.restoreDefaultStaticMessages = () => { if(!confirm('استعادة الرسائل الافتراضية؟ سيتم استبدال القائمة الحالية.')) return; staticMessages = JSON.parse(JSON.stringify(DEFAULT_STATIC_MESSAGES)); window.staticMessages = staticMessages; renderStaticMessages(); };
+        window.insertMessageVar = (token) => {
+            const el = lastFocusedMessageField;
+            if (!el) { showToast('ضع المؤشر داخل مربع نص الرسالة أولاً.'); return; }
+            const start = el.selectionStart ?? el.value.length;
+            const end = el.selectionEnd ?? el.value.length;
+            el.value = el.value.slice(0,start) + token + el.value.slice(end);
+            el.dispatchEvent(new Event('input'));
+            el.focus();
+            el.selectionStart = el.selectionEnd = start + token.length;
+        };
+        window.saveStaticMessages = async () => {
+            try {
+                // protect core ids
+                const byId = new Map();
+                staticMessages.forEach(m => { const id = String(m.id||'').trim(); if(!id) return; byId.set(id, { id, label:String(m.label||id), text:String(m.text||''), enabled:m.enabled!==false, system:!!m.system }); });
+                DEFAULT_STATIC_MESSAGES.forEach(d => { if(!byId.has(d.id)) byId.set(d.id, {...d}); else byId.get(d.id).system = true; });
+                const list = Array.from(byId.values());
+                await setDoc(doc(db,'settings','messages'), { list, updatedAt: serverTimestamp() }, { merge:true });
+                staticMessages = list;
+                renderStaticMessages();
+                $('staticMessagesStatus').textContent = 'تم الحفظ ✅';
+                showToast('تم حفظ الرسائل الثابتة ✅');
+            } catch(e){ console.error(e); showToast('تعذر حفظ الرسائل: '+(e.message||e), true); }
+        };
+        async function loadStaticMessages(){
+            try {
+                const snap = await getDoc(doc(db,'settings','messages'));
+                if (snap.exists()) {
+                    const data = snap.data() || {};
+                    const list = Array.isArray(data.list) ? data.list : [];
+                    if (list.length) {
+                        const merged = [];
+                        const seen = new Set();
+                        list.forEach(m => { if(!m||!m.id) return; seen.add(m.id); merged.push({id:String(m.id), label:String(m.label||m.id), text:String(m.text||''), enabled:m.enabled!==false, system:!!m.system}); });
+                        DEFAULT_STATIC_MESSAGES.forEach(d=>{ if(!seen.has(d.id)) merged.push({...d}); else { const x=merged.find(z=>z.id===d.id); if(x) x.system=true; } });
+                        staticMessages = merged; window.staticMessages = staticMessages;
+                    }
+                }
+            } catch(e){ console.warn('loadStaticMessages', e); }
+            renderStaticMessages();
+        }
+
+        /* ================= Home control (settings/home) ================= */
+        const DEFAULT_HOME_SECTIONS = [
+            { id:'hero', label:'الهيرو (المقدمة)', enabled:true, order:1 },
+            { id:'manifesto', label:'بيان ميراد', enabled:true, order:2 },
+            { id:'products', label:'المنتجات المميزة', enabled:true, order:3 },
+            { id:'bundles', label:'الباكدجات', enabled:true, order:4 },
+            { id:'steps', label:'خطوات الطلب', enabled:true, order:5 },
+            { id:'banner', label:'البانر', enabled:true, order:6 },
+            { id:'reviews', label:'التقييمات', enabled:true, order:7 },
+            { id:'guarantee', label:'ضمان الجودة', enabled:true, order:8 },
+            { id:'about', label:'من نحن (مختصر)', enabled:true, order:9 },
+            { id:'newsletter', label:'النشرة البريدية', enabled:true, order:10 },
+        ];
+        const DEFAULT_HOME_TEXTS = [
+            { key:'home_hero_eyebrow', label:'نص صغير فوق عنوان الهيرو', value:'' },
+            { key:'home_hero_title_1', label:'عنوان الهيرو (سطر 1)', value:'' },
+            { key:'home_hero_highlight', label:'كلمة الهيرو المميزة', value:'' },
+            { key:'home_banner_title', label:'عنوان البانر', value:'' },
+            { key:'home_banner_text', label:'نص البانر', value:'' },
+            { key:'home_reviews_title', label:'عنوان قسم التقييمات', value:'' },
+        ];
+        let homeSections = JSON.parse(JSON.stringify(DEFAULT_HOME_SECTIONS));
+        window.homeSections = homeSections;
+        let homeTexts = JSON.parse(JSON.stringify(DEFAULT_HOME_TEXTS));
+        window.homeTexts = homeTexts;
+
+        function renderHomeControl(){
+            const sBox = $('homeSectionsList');
+            if (sBox) {
+                const list = [...homeSections].sort((a,b)=>(a.order||0)-(b.order||0));
+                sBox.innerHTML = list.map((s, i) => `
+                    <div class="home-row">
+                        <div class="home-row-grid">
+                            <div><strong>${escapeHtml(s.label||s.id)}</strong><div class="mini-muted">${escapeHtml(s.id)}</div></div>
+                            <div class="mini-muted">تحكم في ظهور القسم وترتيبه في الصفحة الرئيسية.</div>
+                            <div><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" ${s.enabled!==false?'checked':''} onchange="setHomeSection('${s.id}','enabled',this.checked)"> ظاهر</label></div>
+                            <div style="display:flex;gap:6px;align-items:center">
+                                <button type="button" class="btn btn-sm" onclick="moveHomeSection('${s.id}',-1)">↑</button>
+                                <button type="button" class="btn btn-sm" onclick="moveHomeSection('${s.id}',1)">↓</button>
+                                <span class="mini-muted">#${i+1}</span>
+                            </div>
+                        </div>
+                    </div>`).join('');
+            }
+            const tBox = $('homeTextsList');
+            if (tBox) {
+                tBox.innerHTML = homeTexts.map((tItem, idx) => `
+                    <div class="msg-row">
+                        <label>${escapeHtml(tItem.label||tItem.key)}</label>
+                        <input class="inline-edit" value="${escapeHtml(tItem.value||'')}" placeholder="اتركه فارغًا لاستخدام الافتراضي من الصفحة" oninput="window._setHomeText(${idx}, this.value)">
+                        <div class="mini-muted">${escapeHtml(tItem.key)}</div>
+                    </div>`).join('');
+            }
+        }
+        window.setHomeSection = (id, key, value) => { const s = homeSections.find(x=>x.id===id); if(!s) return; s[key]=value; renderHomeControl(); };
+        window.moveHomeSection = (id, dir) => {
+            const list = [...homeSections].sort((a,b)=>(a.order||0)-(b.order||0));
+            const idx = list.findIndex(x=>x.id===id); const ni = idx+dir; if(idx<0||ni<0||ni>=list.length) return;
+            const [it]=list.splice(idx,1); list.splice(ni,0,it);
+            list.forEach((s,i)=>s.order=i+1); homeSections = list; window.homeSections = homeSections; renderHomeControl();
+        };
+        window.resetHomeControlDefaults = () => { if(!confirm('استعادة الإعدادات الافتراضية للصفحة الرئيسية؟')) return; homeSections = JSON.parse(JSON.stringify(DEFAULT_HOME_SECTIONS)); homeTexts = JSON.parse(JSON.stringify(DEFAULT_HOME_TEXTS)); window.homeSections=homeSections; window.homeTexts=homeTexts; renderHomeControl(); };
+        window.saveHomeControl = async () => {
+            try {
+                await setDoc(doc(db,'settings','home'), { sections: homeSections, texts: homeTexts, updatedAt: serverTimestamp() }, { merge:true });
+                $('homeControlStatus').textContent = 'تم الحفظ ✅';
+                showToast('تم حفظ إعدادات الصفحة الرئيسية ✅');
+            } catch(e){ console.error(e); showToast('تعذر حفظ إعدادات الصفحة الرئيسية: '+(e.message||e), true); }
+        };
+        async function loadHomeControl(){
+            try {
+                const snap = await getDoc(doc(db,'settings','home'));
+                if (snap.exists()) {
+                    const d = snap.data() || {};
+                    if (Array.isArray(d.sections) && d.sections.length) {
+                        const byId = new Map(DEFAULT_HOME_SECTIONS.map(s=>[s.id,{...s}]));
+                        d.sections.forEach(s=>{ if(!s||!s.id) return; const base = byId.get(s.id)||{id:s.id,label:s.label||s.id,enabled:true,order:99}; byId.set(s.id,{...base, ...s, id:base.id, label:base.label||s.label||s.id}); });
+                        homeSections = Array.from(byId.values()).sort((a,b)=>(a.order||0)-(b.order||0)); window.homeSections = homeSections;
+                    }
+                    if (Array.isArray(d.texts) && d.texts.length) {
+                        const byKey = new Map(DEFAULT_HOME_TEXTS.map(ti=>[ti.key,{...ti}]));
+                        d.texts.forEach(ti=>{ if(!ti||!ti.key) return; const base = byKey.get(ti.key)||{key:ti.key,label:ti.label||ti.key,value:''}; byKey.set(ti.key,{...base, value: String(ti.value??'')}); });
+                        homeTexts = Array.from(byKey.values()); window.homeTexts = homeTexts;
+                    }
+                }
+            } catch(e){ console.warn('loadHomeControl', e); }
+            renderHomeControl();
+        }
+
+        async function loadUiSettings(){
+            try {
+                const snap = await getDoc(doc(db,'settings','ui'));
+                if (snap.exists()) {
+                    const d = snap.data()||{};
+                    if ($('uiSliderEnabled')) $('uiSliderEnabled').checked = d.sliderEnabled !== false;
+                    if ($('uiSliderSeconds')) $('uiSliderSeconds').value = ((Number(d.sliderMs)||3500)/1000).toFixed(1);
+                }
+            } catch(e){ console.warn('loadUiSettings', e); }
+        }
+        window.saveUiSettings = async () => {
+            try {
+                const sliderEnabled = $('uiSliderEnabled') ? $('uiSliderEnabled').checked : true;
+                const sec = Math.max(1.5, Number($('uiSliderSeconds')?.value || 3.5));
+                await setDoc(doc(db,'settings','ui'), { sliderEnabled, sliderMs: Math.round(sec*1000), updatedAt: serverTimestamp() }, { merge:true });
+                if ($('uiSettingsStatus')) $('uiSettingsStatus').textContent = 'تم الحفظ ✅';
+                showToast('تم حفظ إعدادات السلايدر ✅');
+            } catch(e){ console.error(e); showToast('تعذر حفظ إعدادات السلايدر: '+(e.message||e), true); }
+        };
+
+        // init new panels
+        loadStaticMessages();
+        loadHomeControl();
+        loadUiSettings();
+        renderImageManager('product');
+        renderImageManager('bundle');
+
+</script>
 </body>
 </html>
