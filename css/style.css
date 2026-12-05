@@ -302,6 +302,9 @@ h1,h2,h3{font-weight:800;line-height:1.35}
 .page-head .crumbs{font-size:13px;color:var(--muted);margin-top:6px}
 .detail-wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:44px}
 .detail-gallery img{border-radius:24px;box-shadow:var(--shadow);border:6px solid #fff;aspect-ratio:1/0.95;object-fit:cover;width:100%}
+.detail-gallery .auto-slider{height:auto;border-radius:24px}
+.detail-gallery .auto-slider .slider-img{aspect-ratio:1/0.95;width:100%;height:auto;object-fit:cover}
+.detail-gallery .auto-slider .slider-img.active{display:block}
 .detail-info .p-cat{font-size:13px}
 .detail-info h1{font-size:28px;color:var(--green-dark);margin:6px 0}
 .detail-price{font-size:24px;font-weight:800;color:var(--green-dark);display:flex;align-items:center;gap:12px;margin-bottom:14px}
