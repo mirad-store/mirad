@@ -328,6 +328,61 @@ document.addEventListener('mirad:ui-settings', () => {
 
 
 /* ---------- كرت المنتجات ---------- */
+function productRatingInfo(p) {
+  const value = Number(p && p.rating);
+  const rounded = Number.isFinite(value) && value > 0
+    ? Math.max(0, Math.min(5, Math.round(value)))
+    : 5;
+  return {
+    stars: "★".repeat(rounded) + "☆".repeat(5 - rounded),
+    text: Number.isFinite(value) && value > 0 ? value.toFixed(1) : "تقييم العملاء"
+  };
+}
+
+function productStockInfo(p) {
+  const weights = getWeights(p);
+  const rawStock = p ? p.stock : null;
+  let stock = (rawStock === null || rawStock === undefined || rawStock === "") ? NaN : Number(rawStock);
+  if (!Number.isFinite(stock)) {
+    const stocks = weights.map(w => w.stock).filter(v => Number.isFinite(v));
+    if (stocks.length) stock = stocks.reduce((sum, v) => sum + v, 0);
+  }
+  if (!Number.isFinite(stock)) return { label: "متوفر الآن", cls: "in" };
+  if (stock <= 0) return { label: "غير متوفر حالياً", cls: "out" };
+  if (stock <= 5) return { label: "آخر " + stock + " قطع", cls: "low" };
+  return { label: "متوفر الآن", cls: "in" };
+}
+
+function productBenefits(p) {
+  const custom = Array.isArray(p && p.benefits) ? p.benefits.filter(Boolean) : [];
+  if (custom.length) return custom.slice(0, 4);
+  return p && p.cat === "body"
+    ? ["تنظيف طبيعي عميق", "نعومة وترطيب", "لمسة عطرية تدوم"]
+    : ["تغذية الجذور", "تقليل التساقط", "نعومة ولمعان"];
+}
+
+function productUsage(p) {
+  const custom = Array.isArray(p && p.usage) ? p.usage.filter(Boolean) : [];
+  if (custom.length) return custom.slice(0, 4);
+  return p && p.cat === "body"
+    ? ["خذي كمية مناسبة", "دلّكي بلطف على البشرة", "اشطفي بالماء الفاتر"]
+    : ["خذي كمية مناسبة", "دلّكي فروة الرأس بلطف", "اتركيه 5–10 دقائق ثم اغسلي"];
+}
+
+function productPageExtras(p) {
+  const benefits = productBenefits(p);
+  const usage = productUsage(p);
+  return `
+      <div class="detail-benefits">
+        <h3>✨ الفوائد</h3>
+        <ul>${benefits.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+      </div>
+      <div class="detail-usage">
+        <h3>📋 طريقة الاستخدام</h3>
+        <ol>${usage.map(u => `<li>${esc(u)}</li>`).join("")}</ol>
+      </div>`;
+}
+
 function productCard(p) {
   const weights = getWeights(p);
   const cheapest = weights.length
@@ -339,9 +394,21 @@ function productCard(p) {
   const badge     = p.badge ? `<span class="badge">${esc(p.badge)}</span>` : "";
   const priceTxt  = weights.length > 1 ? `يبدأ من ${money(cardPrice)}` : money(cardPrice);
   const desc      = p.desc || "";
-  const images = getVisibleImages(p);
+  const images    = getVisibleImages(p);
+  const labels    = weights.map(w => w.label).filter(Boolean);
+  const weightChip = labels.length > 1
+    ? `${labels[0]} – ${labels[labels.length - 1]}`
+    : (labels[0] || "حجم واحد");
+  const rating    = productRatingInfo(p);
+  const stock     = productStockInfo(p);
+  const benefits  = productBenefits(p);
+  const usage     = productUsage(p);
+  const weightOptions = weights.length > 1
+    ? `<div class="p-weight-options" aria-label="اختر الوزن">${weights.map((w, i) => `<button type="button" class="p-weight-opt${i === 0 ? " active" : ""}" onclick="selectCardWeight(this,'${p.id}',${i})">${esc(w.label)}</button>`).join("")}</div>`
+    : "";
+  const waText = `مرحباً ميراد 👋 أرغب في الاستفسار عن: ${p.name}${weights.length ? ` - ${weightChip}` : ""}`;
   return `
-  <article class="p-card">
+  <article class="p-card" data-product-id="${esc(p.id)}" data-selected-weight="0">
     <a href="${ROOT}product.html?id=${p.id}" class="p-img">
       ${badge}
       ${images.length > 1
@@ -351,13 +418,25 @@ function productCard(p) {
     <div class="p-body">
       <span class="p-cat">${catName(p.cat)}</span>
       <h3><a href="${ROOT}product.html?id=${p.id}">${esc(p.name)}</a></h3>
+      <div class="p-rating" aria-label="تقييم المنتج">
+        <span class="stars">${rating.stars}</span>
+        <b>${esc(rating.text)}</b>
+      </div>
+      ${weightOptions}
       <p class="p-desc">${esc(desc.length > 78 ? desc.slice(0, 78) + "…" : desc)}</p>
+      <div class="p-meta-row">
+        <span class="p-weight-chip">⚖️ ${esc(weightChip)}</span>
+        <span class="p-stock ${stock.cls}">${esc(stock.label)}</span>
+      </div>
       ${giftPercentBadge(p, cardPrice)}
+      <div class="p-benefits"><h4>الفوائد</h4><ul>${benefits.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>
+      <div class="p-usage"><h4>طريقة الاستخدام</h4><ol>${usage.map(u => `<li>${esc(u)}</li>`).join("")}</ol></div>
       <div class="p-foot">
         <div class="p-price">${priceTxt} ${old}</div>
         <div class="p-actions">
           <a class="icon-link" href="${ROOT}product.html?id=${p.id}" title="تفاصيل">👁</a>
-          <button class="btn btn-sm" onclick="quickAdd('${p.id}')">+ أضف للسلة</button>
+          <a class="btn btn-sm btn-wa p-wa" href="${esc(waLink(waText))}" target="_blank" rel="noopener" title="تواصل واتساب">💬 واتساب</a>
+          <button class="btn btn-sm" onclick="quickAddCard(this,'${p.id}')">+ أضف للسلة</button>
         </div>
       </div>
     </div>
@@ -370,6 +449,36 @@ function quickAdd(id) {
   const w = getWeights(p)[0];
   addToCart(id, w ? w.label : "حجم واحد", w ? w.price : p.price, 1);
 }
+
+function selectCardWeight(btn, id, index) {
+  const p = getProduct(id);
+  const card = btn && btn.closest ? btn.closest(".p-card") : null;
+  if (!p || !card) return;
+  const weights = getWeights(p);
+  if (!weights.length) return;
+  const idx = Math.max(0, Math.min(weights.length - 1, Number(index) || 0));
+  const w = weights[idx];
+  card.dataset.selectedWeight = String(idx);
+  card.querySelectorAll(".p-weight-opt").forEach((opt, i) => opt.classList.toggle("active", i === idx));
+  const priceEl = card.querySelector(".p-price");
+  if (priceEl) {
+    const old = w.oldPrice ? `<span class="old-price">${money(w.oldPrice)}</span>` : "";
+    priceEl.innerHTML = `${money(w.price)} ${old}`;
+  }
+}
+
+function quickAddCard(btn, id) {
+  const p = getProduct(id);
+  if (!p) return;
+  const card = btn && btn.closest ? btn.closest(".p-card") : null;
+  const weights = getWeights(p);
+  const idx = card ? Math.max(0, Number(card.dataset.selectedWeight) || 0) : 0;
+  const w = weights[idx] || weights[0];
+  addToCart(id, w ? w.label : "حجم واحد", w ? w.price : p.price, 1);
+}
+
+window.selectCardWeight = selectCardWeight;
+window.quickAddCard = quickAddCard;
 
 function renderProducts(selector, filter = null, limit = 0) {
   const el = document.querySelector(selector);
@@ -631,6 +740,8 @@ function renderProductPage() {
   const galleryHTML = imgs.length > 1
     ? sliderHTML(imgs, p.name, '')
     : `<img src="${esc(_galleryOneSrc)}" alt="${esc(p.name)}">`;
+  const rating = productRatingInfo(p);
+  const stock = productStockInfo(p);
 
   wrap.innerHTML = `
     <div class="detail-gallery">
@@ -639,8 +750,14 @@ function renderProductPage() {
     <div class="detail-info">
       <span class="p-cat">${catName(p.cat)}</span>
       <h1>${esc(p.name)}</h1>
+      <div class="detail-rating" aria-label="تقييم المنتج">
+        <span class="stars">${rating.stars}</span>
+        <b>${esc(rating.text)}</b>
+        <span class="detail-stock ${stock.cls}">${esc(stock.label)}</span>
+      </div>
       <div class="detail-price"><span id="dPrice">${money(displayPrice)}</span> ${old}</div>
       <p class="detail-desc">${esc(p.desc || "")}</p>
+      ${productPageExtras(p)}
       ${variants ? `<div class="weight-title">اختر الوزن:</div><div class="variants" id="dVariants">${variants}</div>` : ""}
       <div class="qty-row">
         <span>الكمية:</span>
@@ -719,6 +836,26 @@ function renderStaticProductPage() {
   const priceBox = wrap.querySelector(".detail-price");
   const variantsBox = wrap.querySelector(".variants");
   if (!priceBox || !variantsBox) return;
+
+  const infoBox = wrap.querySelector(".detail-info");
+  if (infoBox) {
+    if (!infoBox.querySelector(".detail-rating")) {
+      const heading = infoBox.querySelector("h1");
+      const rating = productRatingInfo(p);
+      const stock = productStockInfo(p);
+      const ratingHtml = `<div class="detail-rating" aria-label="تقييم المنتج">
+        <span class="stars">${rating.stars}</span>
+        <b>${esc(rating.text)}</b>
+        <span class="detail-stock ${stock.cls}">${esc(stock.label)}</span>
+      </div>`;
+      if (heading) heading.insertAdjacentHTML("afterend", ratingHtml);
+      else infoBox.insertAdjacentHTML("afterbegin", ratingHtml);
+    }
+    if (!infoBox.querySelector(".detail-benefits")) {
+      const desc = infoBox.querySelector(".detail-desc");
+      if (desc) desc.insertAdjacentHTML("afterend", productPageExtras(p));
+    }
+  }
 
   const weights = getWeights(p);
   const selectedIndex = 0;
