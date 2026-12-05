@@ -32,10 +32,21 @@ try {
 } catch (e) { console.warn("site-skin-core.js not loaded; using built-in skin fallbacks.", e); }
 
 const elements = Array.from(document.querySelectorAll("[data-content]"));
+const placeholderElements = Array.from(document.querySelectorAll("[data-content-placeholder]"));
+
+function isFormControl(el) {
+  const tag = String(el.tagName || "").toUpperCase();
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+}
 
 // نحتفظ بالنص الافتراضي الموجود في الصفحة كنسخة احتياطية
 elements.forEach(function (el) {
-  el.dataset.contentDefault = el.textContent;
+  el.dataset.contentDefault = isFormControl(el)
+    ? (el.defaultValue != null ? String(el.defaultValue) : String(el.value != null ? el.value : el.textContent || ""))
+    : String(el.textContent || "");
+});
+placeholderElements.forEach(function (el) {
+  el.dataset.contentPlaceholderDefault = String(el.getAttribute("placeholder") || "");
 });
 
 let contentValues = {};
@@ -52,8 +63,9 @@ function applySettings() {
   const shipping = shippingSettings || {};
   const settings = window.MIRAD_SETTINGS || (window.MIRAD_SETTINGS = {});
 
-  // رقم الواتساب (أرقام فقط)
-  const whatsapp = String(values.store_whatsapp || "").replace(/\D/g, "");
+  // رقم الواتساب (أرقام فقط) — أولوية القراءة: settings/edits.wa.url > site_content.store_whatsapp > الافتراضي.
+  const editsWaSource = (editsSettings && editsSettings.wa && editsSettings.wa.url) || values.store_whatsapp || "";
+  const whatsapp = String(editsWaSource || "").replace(/\D/g, "");
   if (whatsapp) settings.whatsapp = whatsapp;
   else delete settings.whatsapp;
 
@@ -105,13 +117,40 @@ function applySettings() {
   applyEditsUi();
 }
 
+function setElementValue(el, value) {
+  const tag = String(el.tagName || "").toUpperCase();
+  const next = String(value == null ? "" : value);
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+    el.value = next;
+  } else {
+    el.textContent = next;
+  }
+}
+
+function resolveContentValue(key, el, isPlaceholder) {
+  const state = editsState();
+  const item = (state && state.map) ? state.map[key] : null;
+  const editsValue = item ? String(item.value == null ? "" : item.value).trim() : "";
+  const contentValue = String(contentValues[key] == null ? "" : contentValues[key]).trim();
+  const raw = editsValue || contentValue;
+  const fallback = isPlaceholder
+    ? (el.dataset.contentPlaceholderDefault != null ? String(el.dataset.contentPlaceholderDefault) : String(el.getAttribute("placeholder") || ""))
+    : (el.dataset.contentDefault != null ? String(el.dataset.contentDefault) : "");
+  let value = raw ? raw : fallback;
+  if (!raw && homeTextsValues[key]) value = String(homeTextsValues[key]);
+  return String(value == null ? "" : value);
+}
+
 function applyContentTexts() {
   elements.forEach(function (el) {
     const key = el.getAttribute("data-content");
-    const value = contentValues[key];
-    el.textContent = (typeof value === "string" && value.trim() !== "")
-      ? value
-      : el.dataset.contentDefault;
+    const value = resolveContentValue(key, el, false);
+    setElementValue(el, value);
+  });
+  placeholderElements.forEach(function (el) {
+    const key = el.getAttribute("data-content-placeholder");
+    const value = resolveContentValue(key, el, true);
+    el.setAttribute("placeholder", value);
   });
   // توافق خلفي: نصوص settings/home القديمة تُطبّق فقط لو لا توجد قيمة أحدث في site_content
   if (Object.keys(homeTextsValues).length) {
@@ -119,11 +158,13 @@ function applyContentTexts() {
       const key = el.getAttribute("data-content");
       if (contentValues[key]) return;
       const legacy = homeTextsValues[key];
-      if (typeof legacy === "string" && legacy.trim()) el.textContent = legacy;
+      if (typeof legacy === "string" && legacy.trim()) setElementValue(el, legacy);
     });
   }
   applyEditsOverrides();
 }
+
+window.applyContentTexts = applyContentTexts;
 
 onSnapshot(
   collection(db, "site_content"),
@@ -415,7 +456,18 @@ function applyEditsOverrides() {
     el.style.display = isHidden ? "none" : "";
     if (item && !isHidden && item.type !== "image") {
       const value = String(item.value || "").trim();
-      if (value) el.textContent = value;
+      setElementValue(el, value ? value : (el.dataset.contentDefault || ""));
+    }
+  });
+
+  document.querySelectorAll("[data-content-placeholder]").forEach(function (el) {
+    const key = el.getAttribute("data-content-placeholder");
+    const item = state.map[key];
+    const isHidden = state.hidden.has(key) || !!(item && item.hidden === true);
+    el.style.display = isHidden ? "none" : "";
+    if (item && !isHidden && item.type !== "image") {
+      const value = String(item.value || "").trim();
+      if (value) el.setAttribute("placeholder", value);
     }
   });
 

@@ -167,7 +167,11 @@ function updateCartBadge() {
   refreshCartReminder();
 }
 
-/* ---------- تنبيه سلة مش متبعتة (كل الصفحات) ---------- */
+/* ---------- رسالة تذكير السلة ---------- */
+function getMsg(key, fallback) {
+  return (window.MIRAD_STATIC_MESSAGES && window.MIRAD_STATIC_MESSAGES[key]) || fallback || "";
+}
+
 function refreshCartReminder() {
   const onCart = location.pathname.includes("cart");
   const n = cartCount();
@@ -179,8 +183,13 @@ function refreshCartReminder() {
     el.href = ROOT + "cart.html";
     document.body.appendChild(el);
   }
-  el.innerHTML = `🛒 عندك <b>${n} ${n === 1 ? "منتج" : "منتجات"}</b> في سلتك — لسه مبعتليش الأوردر! 👈` +
-    `<span class="rm-cta">أكمل الطلب</span>`;
+  const freeOver = freeOverLimit();
+  const freeEnabled = freeOverEnabled();
+  const remain = Math.max(0, freeOver - cartTotal());
+  const freeTxt = (freeEnabled && freeOver > 0 && remain > 0) ? ` 🍃 وفرت ${money(remain)} على الشحن المجاني` : "";
+  const msgBase = getMsg("main_cart_reminder", "🛒 عندك {n} منتج في سلتك — لسه مبعتليش الأوردر! 👈");
+  const msg = msgBase.replace("{n}", `<b>${n} ${n === 1 ? "منتج" : "منتجات"}</b>`);
+  el.innerHTML = `${msg}${freeTxt} <span class="rm-cta">أكمل الطلب</span>`;
 }
 
 function addToCart(id, size, price, qty = 1) {
@@ -203,7 +212,10 @@ function addToCart(id, size, price, qty = 1) {
 
   saveCart(cart);
   const weightTxt = sizeKey !== "حجم واحد" ? ` - ${sizeKey}` : "";
-  toast(`✅ تم إضافة «${p ? p.name : ""}${weightTxt}» للسلة`);
+  const cartBtnEl = document.querySelector(".cart-btn");
+  if (cartBtnEl) { cartBtnEl.classList.remove("bump"); void cartBtnEl.offsetWidth; cartBtnEl.classList.add("bump"); }
+  const msgBase = getMsg("main_toast_cart_add", "✅ تم إضافة «{product}» للسلة");
+  toast(msgBase.replace("{product}", `${p ? p.name : ""}${weightTxt}`));
 }
 
 function cartSize(size) {
@@ -246,28 +258,28 @@ function toast(msg) {
 async function applyCoupon() {
   const input = document.getElementById("couponInput");
   const code = input ? input.value.trim() : "";
-  if (!code) return toast("اكتب كود الخصم أولاً");
+  if (!code) return toast(getMsg("main_coupon_required", "اكتب كود الخصم أولاً"));
 
   if (typeof window.firebaseValidateCoupon !== "function") {
-    return toast("جارٍ تحميل نظام الخصم… حاول بعد لحظة");
+    return toast(getMsg("main_coupon_loading", "جارٍ تحميل نظام الخصم… حاول بعد لحظة"));
   }
 
   const result = await window.firebaseValidateCoupon(code);
   if (!result || !result.ok) {
     storeCoupon(null);
     renderCartPage();
-    return toast((result && result.message) || "كود الخصم غير صالح");
+    return toast((result && result.message) || getMsg("main_coupon_invalid", "كود الخصم غير صالح"));
   }
 
   storeCoupon(result.coupon);
   renderCartPage();
-  toast(`تم تطبيق كود الخصم ${result.coupon.code}`);
+  toast(getMsg("main_coupon_success", "تم تطبيق كود الخصم {code}").replace("{code}", result.coupon.code));
 }
 
 function removeCoupon() {
   storeCoupon(null);
   renderCartPage();
-  toast("تم إزالة كود الخصم");
+  toast(getMsg("main_coupon_removed", "تم إزالة كود الخصم"));
 }
 
 window.applyCoupon = applyCoupon;
@@ -292,7 +304,7 @@ function getVisibleImages(obj) {
 }
 function sliderHTML(images, alt, linkHref) {
   const imgs = (images && images.length ? images : ['images/logo-mirad.jpg']).slice(0, 8);
-  const inner = imgs.map((src, i) => { const s = String(src||''); const full = /^https?:\/\//i.test(s) ? s : (ROOT + s); return `<img src="${esc(full)}" alt="${esc(alt)}" class="slider-img ${i===0?'active':''}" loading="lazy" data-slide="${i}">`; }).join('');
+  const inner = imgs.map((src, i) => { const s = String(src||''); const full = /^https?:\/\//i.test(s) ? s : (ROOT + s); return `<img src="${esc(full)}" alt="${esc(alt)}" class="slider-img ${i===0?'active':''}" loading="lazy" decoding="async" fetchpriority="lazy" width="600" height="460" data-slide="${i}">`; }).join('');
   const dots = imgs.length > 1 ? `<div class="slider-dots">${imgs.map((_,i)=>`<button type="button" class="slider-dot ${i===0?'active':''}" data-slide-dot="${i}" aria-label="صورة ${i+1}"></button>`).join('')}</div>` : '';
   const nav = imgs.length > 1 ? `<button type="button" class="slider-nav prev" data-slide-prev aria-label="السابق">‹</button><button type="button" class="slider-nav next" data-slide-next aria-label="التالي">›</button>` : '';
   const wrap = `<div class="auto-slider" data-slider data-count="${imgs.length}">${inner}${nav}${dots}</div>`;
@@ -413,7 +425,7 @@ function productCard(p) {
       ${badge}
       ${images.length > 1
         ? `<div class="auto-slider" data-slider data-count="${images.length}">${images.map((src,i)=>`<img src="${ROOT}${esc(src)}" alt="${esc(p.name)}" class="slider-img ${i===0?'active':''}" loading="lazy" data-slide="${i}">`).join('')}<button type="button" class="slider-nav prev" data-slide-prev aria-label="السابق">‹</button><button type="button" class="slider-nav next" data-slide-next aria-label="التالي">›</button><div class="slider-dots">${images.map((_,i)=>`<button type="button" class="slider-dot ${i===0?'active':''}" data-slide-dot="${i}" aria-label="صورة ${i+1}"></button>`).join('')}</div></div>`
-        : `<img src="${ROOT}${esc(images[0] || p.image || 'images/logo-mirad.jpg')}" alt="${esc(p.name)}" loading="lazy">`}
+        : `<img src="${ROOT}${esc(images[0] || p.image || 'images/logo-mirad.jpg')}" alt="${esc(p.name)}" loading="lazy" decoding="async" fetchpriority="lazy" width="600" height="460">`}
     </a>
     <div class="p-body">
       <span class="p-cat">${catName(p.cat)}</span>
@@ -542,7 +554,7 @@ function bundleCard(b) {
       ${giftBadge}
       ${(() => { const imgs = getVisibleImages(b); return imgs.length > 1
         ? `<div class="auto-slider" data-slider data-count="${imgs.length}">${imgs.map((src,i)=>`<img src="${ROOT}${esc(src)}" alt="${esc(b.name||'باكدج')}" class="slider-img ${i===0?'active':''}" loading="lazy" data-slide="${i}">`).join('')}<button type="button" class="slider-nav prev" data-slide-prev aria-label="السابق">‹</button><button type="button" class="slider-nav next" data-slide-next aria-label="التالي">›</button><div class="slider-dots">${imgs.map((_,i)=>`<button type="button" class="slider-dot ${i===0?'active':''}" data-slide-dot="${i}" aria-label="صورة ${i+1}"></button>`).join('')}</div></div>`
-        : `<img src="${ROOT}${esc(imgs[0] || b.image || 'images/logo-mirad.jpg')}" alt="${esc(b.name || 'باكدج')}" loading="lazy">`; })()}
+        : `<img src="${ROOT}${esc(imgs[0] || b.image || 'images/logo-mirad.jpg')}" alt="${esc(b.name || 'باكدج')}" loading="lazy" decoding="async" fetchpriority="lazy" width="600" height="460">`; })()}
     </div>
     <div class="bundle-body">
       <span class="p-cat">باكدج / عرض مجمع</span>
@@ -739,7 +751,7 @@ function renderProductPage() {
   const _galleryOneSrc = /^https?:\/\//i.test(_galleryOne) ? _galleryOne : (ROOT + _galleryOne);
   const galleryHTML = imgs.length > 1
     ? sliderHTML(imgs, p.name, '')
-    : `<img src="${esc(_galleryOneSrc)}" alt="${esc(p.name)}">`;
+    : `<img src="${esc(_galleryOneSrc)}" alt="${esc(p.name)}" loading="lazy" decoding="async" width="600" height="430">`;
   const rating = productRatingInfo(p);
   const stock = productStockInfo(p);
 
@@ -1012,7 +1024,7 @@ function renderCartPage() {
 
     return `
     <div class="cart-item">
-      <img src="${esc(image)}" alt="${esc(name)}">
+      <img src="${esc(image)}" alt="${esc(name)}" loading="lazy" decoding="async" width="600" height="460">
       <div class="ci-info">
         <h4>${title}</h4>
         <span class="ci-size">${esc(size)}</span>
@@ -1085,7 +1097,7 @@ function renderCartPage() {
         return `
           <div class="upsell-item">
             <div class="meta">
-              <img src="${esc(p.image || '')}" alt="${esc(p.name || '')}">
+              <img src="${esc(p.image || '')}" alt="${esc(p.name || '')}" loading="lazy" decoding="async" width="600" height="460">
               <div>
                 <div class="name">${esc(p.name || '')}</div>
                 <div class="price">${money(price)}</div>
@@ -1113,7 +1125,7 @@ function renderCartPage() {
 function checkoutWA(ev) {
   ev.preventDefault();
   const cart = getCart();
-  if (!cart.length) return toast("سلتك فاضية 🙂");
+  if (!cart.length) return toast(getMsg("main_cart_empty", "سلتك فاضية 🙂"));
 
   const name    = document.getElementById("fName").value.trim();
   const phone   = document.getElementById("fPhone").value.replace(/[\s-]/g, "");
@@ -1130,13 +1142,13 @@ function checkoutWA(ev) {
   /* التحقق من البيانات */
   document.querySelectorAll("#checkoutForm .bad").forEach(e => e.classList.remove("bad"));
   const mark = id => { const e = document.getElementById(id); if (e) e.classList.add("bad"); return e; };
-  if (!name)  return toast("اكتب اسمك بالكامل 🙏") || mark("fName");
-  if (!/^01\d{9}$/.test(phone)) { mark("fPhone"); return toast("رقم الموبايل غير صحيح — 11 رقم يبدأ بـ 01"); }
-  if (!city)  return toast("اختر محافظتك 🙏");
-  if (!town)  return toast("اكتب المدينة / المركز 🙏") || mark("fTown");
-  if (!address) return toast("اكتب عنوانك بالتفصيل 🙏") || mark("fAddress");
-  if (pay === "تحويل مقدم" && !ref) { mark("fTransferRef"); return toast("اكتب رقم عملية التحويل بعد ما تعمل التحويل 💳"); }
-  if (!agreed) return toast("اعلم على مربع تأكيد صحة البيانات ✍️");
+  if (!name)  return toast(getMsg("main_checkout_err_name", "اكتب اسمك بالكامل 🙏")) || mark("fName");
+  if (!/^01\d{9}$/.test(phone)) { mark("fPhone"); return toast(getMsg("main_checkout_err_phone", "رقم الموبايل غير صحيح — 11 رقم يبدأ بـ 01")); }
+  if (!city)  return toast(getMsg("main_checkout_err_city", "اختر محافظتك 🙏"));
+  if (!town)  return toast(getMsg("main_checkout_err_town", "اكتب المدينة / المركز 🙏")) || mark("fTown");
+  if (!address) return toast(getMsg("main_checkout_err_address", "اكتب عنوانك بالتفصيل 🙏")) || mark("fAddress");
+  if (pay === "تحويل مقدم" && !ref) { mark("fTransferRef"); return toast(getMsg("main_checkout_err_ref", "اكتب رقم عملية التحويل بعد ما تعمل التحويل 💳")); }
+  if (!agreed) return toast(getMsg("main_checkout_err_agree", "اعلم على مربع تأكيد صحة البيانات ✍️"));
 
   const total = cartTotal();
   const discount = couponDiscount(total);

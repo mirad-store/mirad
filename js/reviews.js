@@ -27,11 +27,12 @@ const rvEmpty   = document.getElementById("reviewsEmpty");
 let rvBusy = false;
 
 /* ---------- رسائل الحالة ---------- */
-function setRvMsg(text, isError) {
+function setRvMsg(textKey, isError, fallback) {
   if (!rvMsgEl) return;
-  rvMsgEl.textContent = text || "";
+  const msg = (window.MIRAD_STATIC_MESSAGES && window.MIRAD_STATIC_MESSAGES[textKey]) || fallback || textKey;
+  rvMsgEl.textContent = msg || "";
   rvMsgEl.classList.toggle("err", !!isError);
-  rvMsgEl.classList.toggle("ok", !isError && !!text);
+  rvMsgEl.classList.toggle("ok", !isError && !!msg);
 }
 
 /* ---------- عرض التعليقات بأمان (بدون HTML خام) ---------- */
@@ -117,7 +118,7 @@ function loadReviews() {
       if (rvList && rvList.children.length) return;
       if (rvList) rvList.hidden = true;
       if (rvEmpty) {
-        rvEmpty.textContent = "تعذر تحميل التعليقات حالياً — حاولي تحديث الصفحة.";
+        rvEmpty.textContent = (window.MIRAD_STATIC_MESSAGES && window.MIRAD_STATIC_MESSAGES["review_msg_load_error"]) || "تعذر تحميل التعليقات حالياً — حاولي تحديث الصفحة.";
         rvEmpty.hidden = false;
       }
     }
@@ -136,12 +137,12 @@ if (rvForm) {
     const gov     = (rvGov.value || "").trim();
 
     if (name.length < 2 || name.length > 60) {
-      setRvMsg("الاسم لازم يكون من 2 إلى 60 حرف.", true);
+      setRvMsg("review_msg_name_error", true, "الاسم لازم يكون من 2 إلى 60 حرف.");
       rvName.focus();
       return;
     }
     if (comment.length < 3 || comment.length > 1000) {
-      setRvMsg("التعليق لازم يكون من 3 إلى 1000 حرف.", true);
+      setRvMsg("review_msg_comment_error", true, "التعليق لازم يكون من 3 إلى 1000 حرف.");
       rvComment.focus();
       return;
     }
@@ -149,8 +150,8 @@ if (rvForm) {
     rvBusy = true;
     const originalLabel = rvSubmit.textContent;
     rvSubmit.disabled = true;
-    rvSubmit.textContent = "جاري الإرسال...";
-    setRvMsg("");
+    rvSubmit.textContent = (window.MIRAD_STATIC_MESSAGES && window.MIRAD_STATIC_MESSAGES["review_msg_sending"]) || "جاري الإرسال...";
+    setRvMsg("", false);
 
     try {
       await addDoc(collection(db, "reviews"), {
@@ -163,10 +164,10 @@ if (rvForm) {
       });
 
       rvForm.reset();
-      setRvMsg("تسلم إيدك! تم إرسال تعليقك وهيظهر على طول بعد المراجعة 💚", false);
+      setRvMsg("review_msg_success", false, "تسلم إيدك! تم إرسال تعليقك وهيظهر على طول بعد المراجعة 💚");
     } catch (err) {
       console.error("تعذر إرسال التعليق:", err);
-      setRvMsg("حصلت مشكلة بسيطة في الاتصال، معلش جربي تبعتي تاني بعد ثواني 🙏", true);
+      setRvMsg("review_msg_error", true, "حصلت مشكلة بسيطة في الاتصال، معلش جربي تبعتي تاني بعد ثواني 🙏");
     } finally {
       rvBusy = false;
       rvSubmit.disabled = false;
