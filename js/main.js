@@ -274,6 +274,60 @@ window.applyCoupon = applyCoupon;
 window.removeCoupon = removeCoupon;
 
 /* ---------- كروت المنتجات ---------- */
+/* ---------- صور/تقليب تلقائي ---------- */
+function getVisibleImages(obj) {
+  const list = Array.isArray(obj && obj.images) ? obj.images : [];
+  const out = [];
+  const seen = new Set();
+  list.forEach(it => {
+    const url = typeof it === 'string' ? it : (it && (it.url || it.image || it.path));
+    const hidden = !!(it && typeof it === 'object' && it.hidden);
+    const clean = String(url || '').trim();
+    if (!clean || hidden) return;
+    const key = clean.toLowerCase(); if (seen.has(key)) return; seen.add(key); out.push(clean);
+  });
+  const main = String((obj && obj.image) || '').trim();
+  if (out.length) return out;
+  return main ? [main] : ['images/logo-mirad.jpg'];
+}
+function sliderHTML(images, alt, linkHref) {
+  const imgs = (images && images.length ? images : ['images/logo-mirad.jpg']).slice(0, 8);
+  const inner = imgs.map((src, i) => `<img src="${ROOT}${esc(src)}" alt="${esc(alt)}" class="slider-img ${i===0?'active':''}" loading="lazy" data-slide="${i}">`).join('');
+  const dots = imgs.length > 1 ? `<div class="slider-dots">${imgs.map((_,i)=>`<button type="button" class="slider-dot ${i===0?'active':''}" data-slide-dot="${i}" aria-label="صورة ${i+1}"></button>`).join('')}</div>` : '';
+  const nav = imgs.length > 1 ? `<button type="button" class="slider-nav prev" data-slide-prev aria-label="السابق">‹</button><button type="button" class="slider-nav next" data-slide-next aria-label="التالي">›</button>` : '';
+  const wrap = `<div class="auto-slider" data-slider data-count="${imgs.length}">${inner}${nav}${dots}</div>`;
+  return linkHref ? `<a href="${linkHref}" class="p-img">${wrap}</a>` : wrap;
+}
+function initAutoSliders(root=document) {
+  root.querySelectorAll('[data-slider]').forEach(slider => {
+    if (slider._miradInit) return;
+    slider._miradInit = true;
+    const imgs = Array.from(slider.querySelectorAll('.slider-img'));
+    const dots = Array.from(slider.querySelectorAll('[data-slide-dot]'));
+    if (imgs.length <= 1) return;
+    let idx = 0, timer = null;
+    const show = (n) => { idx = (n + imgs.length) % imgs.length; imgs.forEach((im,i)=>im.classList.toggle('active', i===idx)); dots.forEach((d,i)=>d.classList.toggle('active', i===idx)); };
+    const start = () => { stop(); const ms = Math.max(1500, Number((window.MIRAD_UI_SETTINGS&&window.MIRAD_UI_SETTINGS.sliderMs)||3500)); timer = setInterval(()=>show(idx+1), ms); };
+    const stop = () => { if(timer){ clearInterval(timer); timer=null; } };
+    slider.addEventListener('mouseenter', stop);
+    slider.addEventListener('mouseleave', start);
+    slider.addEventListener('touchstart', stop, {passive:true});
+    slider.addEventListener('touchend', start, {passive:true});
+    slider.querySelector('[data-slide-prev]')?.addEventListener('click', (e)=>{ e.preventDefault(); e.stopPropagation(); stop(); show(idx-1); start(); });
+    slider.querySelector('[data-slide-next]')?.addEventListener('click', (e)=>{ e.preventDefault(); e.stopPropagation(); stop(); show(idx+1); start(); });
+    dots.forEach((d,i)=>d.addEventListener('click',(e)=>{ e.preventDefault(); e.stopPropagation(); stop(); show(i); start(); }));
+    if (!(window.MIRAD_UI_SETTINGS && window.MIRAD_UI_SETTINGS.sliderEnabled === false)) start();
+  });
+}
+window.initAutoSliders = initAutoSliders;
+
+document.addEventListener('mirad:ui-settings', () => {
+  document.querySelectorAll('[data-slider]').forEach(slider => { slider._miradInit = false; });
+  initAutoSliders(document);
+});
+
+
+/* ---------- كرت المنتجات ---------- */
 function productCard(p) {
   const weights = getWeights(p);
   const cheapest = weights.length
@@ -285,11 +339,14 @@ function productCard(p) {
   const badge     = p.badge ? `<span class="badge">${esc(p.badge)}</span>` : "";
   const priceTxt  = weights.length > 1 ? `يبدأ من ${money(cardPrice)}` : money(cardPrice);
   const desc      = p.desc || "";
+  const images = getVisibleImages(p);
   return `
   <article class="p-card">
     <a href="${ROOT}product.html?id=${p.id}" class="p-img">
       ${badge}
-      <img src="${ROOT}${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">
+      ${images.length > 1
+        ? `<div class="auto-slider" data-slider data-count="${images.length}">${images.map((src,i)=>`<img src="${ROOT}${esc(src)}" alt="${esc(p.name)}" class="slider-img ${i===0?'active':''}" loading="lazy" data-slide="${i}">`).join('')}<button type="button" class="slider-nav prev" data-slide-prev aria-label="السابق">‹</button><button type="button" class="slider-nav next" data-slide-next aria-label="التالي">›</button><div class="slider-dots">${images.map((_,i)=>`<button type="button" class="slider-dot ${i===0?'active':''}" data-slide-dot="${i}" aria-label="صورة ${i+1}"></button>`).join('')}</div></div>`
+        : `<img src="${ROOT}${esc(images[0] || p.image || 'images/logo-mirad.jpg')}" alt="${esc(p.name)}" loading="lazy">`}
     </a>
     <div class="p-body">
       <span class="p-cat">${catName(p.cat)}</span>
@@ -320,6 +377,7 @@ function renderProducts(selector, filter = null, limit = 0) {
   let items = PRODUCTS.filter(filter || (() => true));
   if (limit) items = items.slice(0, limit);
   el.innerHTML = items.map(productCard).join("") || `<p class="empty">لا توجد منتجات حالياً 🙂</p>`;
+  initAutoSliders(el);
 }
 
 /* ---------- هدية بنسبة مئوية (giftPercent) ---------- */
@@ -373,7 +431,9 @@ function bundleCard(b) {
     <div class="bundle-img">
       ${free}
       ${giftBadge}
-      <img src="${ROOT}${esc(b.image || "images/logo-mirad.jpg")}" alt="${esc(b.name || "باكدج")}" loading="lazy">
+      ${(() => { const imgs = getVisibleImages(b); return imgs.length > 1
+        ? `<div class="auto-slider" data-slider data-count="${imgs.length}">${imgs.map((src,i)=>`<img src="${ROOT}${esc(src)}" alt="${esc(b.name||'باكدج')}" class="slider-img ${i===0?'active':''}" loading="lazy" data-slide="${i}">`).join('')}<button type="button" class="slider-nav prev" data-slide-prev aria-label="السابق">‹</button><button type="button" class="slider-nav next" data-slide-next aria-label="التالي">›</button><div class="slider-dots">${imgs.map((_,i)=>`<button type="button" class="slider-dot ${i===0?'active':''}" data-slide-dot="${i}" aria-label="صورة ${i+1}"></button>`).join('')}</div></div>`
+        : `<img src="${ROOT}${esc(imgs[0] || b.image || 'images/logo-mirad.jpg')}" alt="${esc(b.name || 'باكدج')}" loading="lazy">`; })()}
     </div>
     <div class="bundle-body">
       <span class="p-cat">باكدج / عرض مجمع</span>
@@ -408,6 +468,7 @@ function renderBundles() {
     }
     if (section) section.hidden = false;
     el.innerHTML = items.map(bundleCard).join("");
+    initAutoSliders(el);
   });
 }
 
@@ -768,7 +829,7 @@ function renderCartPage() {
     if (!p && !b) return "";
 
     const name = p ? p.name : (b.name || i.name || "باكدج");
-    const image = p ? p.image : (b.image || i.image || "images/logo-mirad.jpg");
+    const image = (p ? (getVisibleImages(p)[0] || p.image) : (getVisibleImages(b||{})[0] || b?.image || i.image || "images/logo-mirad.jpg"));
     const size = i.size || (isBundle ? "باكدج" : "حجم واحد");
     const sizeArg = encodeURIComponent(size).replace(/'/g, "%27");
     const qty = Number(i.qty) || 0;
