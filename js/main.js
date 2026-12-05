@@ -292,7 +292,7 @@ function getVisibleImages(obj) {
 }
 function sliderHTML(images, alt, linkHref) {
   const imgs = (images && images.length ? images : ['images/logo-mirad.jpg']).slice(0, 8);
-  const inner = imgs.map((src, i) => `<img src="${ROOT}${esc(src)}" alt="${esc(alt)}" class="slider-img ${i===0?'active':''}" loading="lazy" data-slide="${i}">`).join('');
+  const inner = imgs.map((src, i) => { const s = String(src||''); const full = /^https?:\/\//i.test(s) ? s : (ROOT + s); return `<img src="${esc(full)}" alt="${esc(alt)}" class="slider-img ${i===0?'active':''}" loading="lazy" data-slide="${i}">`; }).join('');
   const dots = imgs.length > 1 ? `<div class="slider-dots">${imgs.map((_,i)=>`<button type="button" class="slider-dot ${i===0?'active':''}" data-slide-dot="${i}" aria-label="صورة ${i+1}"></button>`).join('')}</div>` : '';
   const nav = imgs.length > 1 ? `<button type="button" class="slider-nav prev" data-slide-prev aria-label="السابق">‹</button><button type="button" class="slider-nav next" data-slide-next aria-label="التالي">›</button>` : '';
   const wrap = `<div class="auto-slider" data-slider data-count="${imgs.length}">${inner}${nav}${dots}</div>`;
@@ -625,9 +625,16 @@ function renderProductPage() {
         </label>`).join("")
     : "";
 
+  const imgs = getVisibleImages(p);
+  const _galleryOne = String(imgs[0] || p.image || 'images/logo-mirad.jpg');
+  const _galleryOneSrc = /^https?:\/\//i.test(_galleryOne) ? _galleryOne : (ROOT + _galleryOne);
+  const galleryHTML = imgs.length > 1
+    ? sliderHTML(imgs, p.name, '')
+    : `<img src="${esc(_galleryOneSrc)}" alt="${esc(p.name)}">`;
+
   wrap.innerHTML = `
     <div class="detail-gallery">
-      <img src="${esc(p.image)}" alt="${esc(p.name)}">
+      ${galleryHTML}
     </div>
     <div class="detail-info">
       <span class="p-cat">${catName(p.cat)}</span>
@@ -651,6 +658,8 @@ function renderProductPage() {
         🛡️ <b>ضمان الجودة والرضا 100%</b> &nbsp;·&nbsp; ✅ دفع عند الاستلام &nbsp;·&nbsp; 🚚 شحن يبدأ من 50 ج.م حسب محافظتك &nbsp;·&nbsp; 🔄 استرجاع خلال 14 يوم
       </div>
     </div>`;
+
+  initAutoSliders(wrap);
 
   const qtyInput = document.getElementById("dQtyInput");
   if (qtyInput) {
@@ -691,6 +700,21 @@ function renderStaticProductPage() {
   const id = staticProductId();
   const p = id ? getProduct(id) : null;
   if (!p) return;
+
+  // دعم تعدد الصور في صفحات المنتج الثابتة (products/*.html)
+  const gallery = wrap.querySelector('.detail-gallery');
+  const pImgs = getVisibleImages(p);
+  if (gallery && pImgs.length > 1) {
+    gallery.innerHTML = sliderHTML(pImgs, p.name, '');
+    initAutoSliders(gallery);
+  } else if (gallery && pImgs.length === 1) {
+    const img = gallery.querySelector('img');
+    if (img) {
+      const src = String(pImgs[0] || p.image || '');
+      if (src) img.src = (/^https?:\/\//i.test(src) ? '' : ROOT) + src;
+      img.alt = p.name || img.alt;
+    }
+  }
 
   const priceBox = wrap.querySelector(".detail-price");
   const variantsBox = wrap.querySelector(".variants");
