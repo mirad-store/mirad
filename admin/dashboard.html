@@ -483,11 +483,100 @@
         .audit-bad{color:#b42318;font-weight:700}
         .inline-edit{width:100%;padding:6px 8px;border:1px solid #ddd;border-radius:8px;font:inherit}
         .inline-edit.small{max-width:110px}
+
+        /* ===== أشكال الواجهة ===== */
+        .skin-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 18px}
+        .skin-summary-card{
+            background:linear-gradient(180deg,#fff,#faf8f2);border:1px solid #e8e2d6;
+            border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;
+        }
+        .skin-summary-card span{font-size:11.5px;font-weight:700;color:#8a7f6b}
+        .skin-summary-card b{font-size:15px;color:#1f4d3a;line-height:1.5}
+        .skin-summary-card small{font-size:11px;color:#777;line-height:1.6}
+        .skin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin-bottom:16px}
+        .skin-option{
+            display:flex;flex-direction:column;gap:7px;text-align:right;font-family:inherit;
+            background:#fff;border:2px solid #e9e3d8;border-radius:14px;padding:10px;
+            cursor:pointer;transition:.2s;color:#2d2a24;
+        }
+        .skin-option:hover{border-color:#c7bca6;transform:translateY(-2px)}
+        .skin-option.active{border-color:#1f4d3a;box-shadow:0 0 0 3px rgba(31,77,58,.12)}
+        .skin-option-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+        .skin-option-head b{font-size:13.5px;color:#1f4d3a}
+        .skin-option-head em{font-size:10.5px;font-style:normal;color:#a9853f;font-weight:700}
+        .skin-option-desc{font-size:11px;color:#777;line-height:1.7}
+        .skin-thumb{
+            height:92px;border-radius:8px;padding:7px;display:flex;flex-direction:column;gap:4px;
+            position:relative;overflow:hidden;border:1px solid rgba(0,0,0,.05);
+        }
+        .st-bar{height:6px;border-radius:3px;width:100%}
+        .st-img{height:34px;border-radius:4px;width:100%}
+        .st-line{height:5px;border-radius:2px;width:82%;background:rgba(0,0,0,.18)}
+        .st-line.short{width:58%;opacity:.7}
+        .st-btn{height:8px;width:46%;border-radius:999px;margin-top:auto}
+        .skin-thumb-1{background:#faf6ee}
+        .skin-thumb-1 .st-bar{background:#1f4d3a}
+        .skin-thumb-1 .st-img{background:linear-gradient(135deg,#e7f0ea,#efe4d3)}
+        .skin-thumb-1 .st-line{background:#69776e}
+        .skin-thumb-1 .st-btn{background:#1f4d3a}
+        .skin-thumb-2{background:#f2f7f4}
+        .skin-thumb-2 .st-bar{background:#0d4f43;border-radius:999px}
+        .skin-thumb-2 .st-img{background:linear-gradient(135deg,#dff1e9,#b9d9cc);border-radius:10px}
+        .skin-thumb-2 .st-line{background:#61736c}
+        .skin-thumb-2 .st-btn{background:#167a64;border-radius:4px}
+        .skin-thumb-3{background:#fdf6ee}
+        .skin-thumb-3 .st-bar{background:#b04a2f}
+        .skin-thumb-3 .st-img{background:linear-gradient(135deg,#fbe4d3,#f3c7ae)}
+        .skin-thumb-3 .st-line{background:#7c655b}
+        .skin-thumb-3 .st-btn{background:#b04a2f;border-radius:2px}
+        .skin-thumb-4{background:#f8f2ea}
+        .skin-thumb-4 .st-bar{background:#4a2436}
+        .skin-thumb-4 .st-img{background:linear-gradient(135deg,#f1e2e7,#e2c9cf)}
+        .skin-thumb-4 .st-line{background:#78646a}
+        .skin-thumb-4 .st-btn{background:#b3863f;border-radius:1px}
+        .skin-thumb-5{background:#f2f0e9;flex-direction:row;flex-wrap:wrap;align-content:flex-start}
+        .skin-thumb-5 .st-bar{background:#0f2637;width:100%;height:7px}
+        .skin-thumb-5 .st-img{background:linear-gradient(135deg,#173a52,#d99a2b);width:42%;height:52px;border-radius:3px}
+        .skin-thumb-5 .st-line{width:44%;height:5px;background:#64707c}
+        .skin-thumb-5 .st-line.short{width:32%}
+        .skin-thumb-5 .st-btn{background:#d99a2b;width:44%;height:7px;border-radius:2px;margin-top:0}
+        .skin-schedule{background:#fbf8f1;border:1px dashed #ded3bd;border-radius:12px;padding:12px 14px}
+        .skin-toggle{display:flex;align-items:center;gap:9px;font-weight:700;font-size:13px;color:#1f4d3a;cursor:pointer}
+        .skin-toggle input{width:17px;height:17px;accent-color:#1f4d3a}
+        .skin-schedule .hint{margin:7px 0 0}
+        @media (max-width: 800px){
+          .skin-summary{grid-template-columns:1fr}
+          .skin-grid{grid-template-columns:1fr 1fr}
+        }
+        @media (max-width: 520px){
+          .skin-grid{grid-template-columns:1fr}
+        }
         @media (max-width: 800px){
           .img-item{grid-template-columns:56px 1fr}
           .img-actions{grid-column:1/-1}
           .msg-row-grid,.home-row-grid{grid-template-columns:1fr}
         }
+
+        /* ===== قسم تعديلات ===== */
+        .edits-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+        .edits-card h4{margin:0 0 10px;color:var(--primary);font-size:15px}
+        .edits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 12px;align-items:end}
+        .edits-card .form-group{margin:0}
+        .edit-preview{width:64px;height:64px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#f7f7f4;padding:4px}
+        .edit-preview[hidden]{display:none}
+        .edits-add-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+        .edits-add-row select,.edits-add-row input{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-family:inherit;background:#fff;color:var(--text)}
+        .edits-add-row input{flex:1;min-width:170px}
+        .edits-items{display:flex;flex-direction:column;gap:10px;max-height:560px;overflow:auto;padding-inline-end:4px}
+        .edits-group-title{font-weight:800;color:var(--primary);font-size:13px;margin:6px 0 0;border-bottom:1px dashed var(--line);padding-bottom:5px}
+        .edit-item{background:var(--beige);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+        .edit-item-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+        .edit-item-head b{font-size:13px}
+        .edit-key{font-size:11px;color:var(--muted);direction:ltr}
+        .edit-item .edit-value{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;font-family:inherit;background:#fff;color:var(--text)}
+        .edit-item-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:12px}
+        .edit-hide-label{display:flex;align-items:center;gap:5px;font-weight:700;cursor:pointer}
+        .edit-hide-label input{accent-color:var(--primary)}
 
     </style>
 </head>
@@ -509,7 +598,7 @@
         <div class="quick-bar">
             <button class="quick-btn primary" onclick="quickGo('pos')">🧾 الكاشير</button>
             <button class="quick-btn gold" onclick="quickAddProduct()">➕ منتج جديد</button>
-            <button class="quick-btn" onclick="quickGo('content')">✏️ نصوص الموقع</button>
+            <button class="quick-btn" onclick="quickGo('edits')">🧩 تعديلات الموقع</button>
             <span class="quick-spacer"></span>
             <a class="quick-btn" href="../index.html" target="_blank" rel="noopener">🌐 فتح الموقع</a>
         </div>
@@ -550,9 +639,10 @@
             <button class="tab-btn" data-tab="expenses" onclick="switchTab('expenses', this)">💸 المصروفات</button>
             <button class="tab-btn" data-tab="reviews" onclick="switchTab('reviews', this)">💬 التعليقات <span id="pendingReviewsBadge" class="badge" hidden></span></button>
             <button class="tab-btn" data-tab="messages" onclick="switchTab('messages', this)">✉️ الرسائل <span id="unreadMessagesBadge" class="badge" hidden></span></button>
-            <button class="tab-btn" data-tab="content" onclick="switchTab('content', this)">✏️ نصوص الموقع</button>
+            <button class="tab-btn" data-tab="edits" onclick="switchTab('edits', this)">🧩 تعديلات</button>
             <button class="tab-btn" data-tab="siteMessages" onclick="switchTab('siteMessages', this)">💬 الرسائل الثابتة</button>
             <button class="tab-btn" data-tab="homeControl" onclick="switchTab('homeControl', this)">🏠 الصفحة الرئيسية</button>
+            <button class="tab-btn" data-tab="skins" onclick="switchTab('skins', this)">🎨 أشكال الواجهة</button>
             <button class="tab-btn" data-tab="imageAudit" onclick="switchTab('imageAudit', this)">🖼️ فحص الصور</button>
         </div>
 
@@ -1085,17 +1175,77 @@
             </div>
         </div>
 
-        <!-- ===== نصوص الموقع ===== -->
-        <div id="contentSection" class="content-section">
-            <h3 class="section-title">✏️ تعديل نصوص الموقع</h3>
-            <p class="hint">اترك الحقل فارغًا لاستخدام النص الافتراضي الموجود في الصفحة. الحفظ يتم في مجموعة site_content ويظهر في الموقع فورًا.</p>
-            <form id="contentForm">
-                <div id="contentGroups"></div>
-                <div class="form-actions">
-                    <button type="submit" class="btn btn-add">حفظ كل النصوص</button>
-                    <span id="contentMsg" class="hint"></span>
+        <!-- ===== تعديلات (مركز موحد للنصوص والصور والعناصر) ===== -->
+        <div id="editsSection" class="content-section">
+            <h3 class="section-title">🧩 تعديلات</h3>
+            <p class="hint">مركز موحد لكل ما يمكن تعديله في واجهة المتجر: النصوص والصور والعناصر، زر الواتساب، السلة، وصورة السدر في الصفحة الرئيسية. الحفظ في <code>settings/edits</code> و<code>site_content</code> ويظهر في الموقع فورًا.</p>
+
+            <!-- زر الواتساب -->
+            <div class="edits-card">
+                <h4>💬 زر الواتساب</h4>
+                <div class="edits-grid">
+                    <div class="form-group checkbox-group"><label><input type="checkbox" id="editWaEnabled" checked> إظهار زر الواتساب العائم</label></div>
+                    <div class="form-group"><label>نص/تلميح الزر (aria-label)</label><input id="editWaLabel" type="text" placeholder="تواصل واتساب"></div>
+                    <div class="form-group"><label>رابط مخصص (اختياري — يُستخدم بدل رابط الرقم)</label><input id="editWaUrl" type="text" dir="ltr" placeholder="https://wa.me/201107125799"></div>
+                    <div class="form-group"><label>لوجو/أيقونة الواتساب (رابط)</label><input id="editWaLogo" type="text" dir="ltr" placeholder="images/whatsapp.png"></div>
+                    <div class="form-group"><label>أو ارفع صورة للوجو</label><input id="editWaLogoFile" type="file" accept="image/*" onchange="uploadEditImageField(this,'editWaLogo','editWaLogoPreview')"></div>
+                    <div class="form-group"><label>معاينة اللوجو</label><img id="editWaLogoPreview" class="edit-preview" alt="" hidden></div>
                 </div>
-            </form>
+                <div class="filter-row" style="margin:10px 0 0">
+                    <button type="button" class="btn btn-sm" onclick="resetEditWaLogo()">↩️ استعادة الأيقونة الافتراضية</button>
+                </div>
+            </div>
+
+            <!-- السلة -->
+            <div class="edits-card">
+                <h4>🛒 السلة</h4>
+                <div class="edits-grid">
+                    <div class="form-group checkbox-group"><label><input type="checkbox" id="editCartEnabled" checked> إظهار زر السلة والعداد</label></div>
+                    <div class="form-group"><label>لوجو/أيقونة السلة (رابط)</label><input id="editCartLogo" type="text" dir="ltr" placeholder="images/cart.png"></div>
+                    <div class="form-group"><label>أو ارفع صورة للأيقونة</label><input id="editCartLogoFile" type="file" accept="image/*" onchange="uploadEditImageField(this,'editCartLogo','editCartLogoPreview')"></div>
+                    <div class="form-group"><label>معاينة الأيقونة</label><img id="editCartLogoPreview" class="edit-preview" alt="" hidden></div>
+                </div>
+                <p class="hint" style="margin:8px 0 0">إخفاء السلة يخفي زر <code>.cart-btn</code> في كل الصفحات التي تحتويه فقط — منطق السلة والعداد <code>#cartCount</code> وصفحة <code>cart.html</code> يظل يعمل كما هو.</p>
+                <div class="filter-row" style="margin:10px 0 0">
+                    <button type="button" class="btn btn-sm" onclick="resetEditCartLogo()">↩️ استعادة الأيقونة الافتراضية</button>
+                </div>
+            </div>
+
+            <!-- صورة السدر -->
+            <div class="edits-card">
+                <h4>🌿 صورة السدر في الصفحة الرئيسية</h4>
+                <div class="edits-grid">
+                    <div class="form-group"><label>رابط الصورة</label><input id="editHeaderImageUrl" type="text" dir="ltr" placeholder="images/sidr.jpg"></div>
+                    <div class="form-group"><label>أو ارفع صورة جديدة</label><input id="editHeaderImageFile" type="file" accept="image/*" onchange="uploadEditImageField(this,'editHeaderImageUrl','editHeaderImagePreview')"></div>
+                    <div class="form-group checkbox-group"><label><input type="checkbox" id="editHeaderHidden"> إخفاء صورة السدر مؤقتًا</label></div>
+                    <div class="form-group"><label>معاينة الصورة</label><img id="editHeaderImagePreview" class="edit-preview" alt="" hidden></div>
+                </div>
+                <div class="filter-row" style="margin:10px 0 0">
+                    <button type="button" class="btn btn-sm" onclick="resetEditHeaderImage()">↩️ إزالة/إعادة ضبط الصورة</button>
+                </div>
+            </div>
+
+            <!-- البند الموحد للنصوص والصور والعناصر -->
+            <div class="edits-card">
+                <h4>✏️ النصوص والصور والعناصر — البند الموحد</h4>
+                <p class="hint">كل عناصر المحتوى القابلة للتعديل في مكان واحد: عدّل القيمة، أخفِ العنصر مؤقتًا (مع إمكانية الإظهار)، أو أعد ضبطه. لإضافة عنصر جديد اكتب مفتاحًا من القائمة أو مفتاحًا مخصصًا.</p>
+                <div class="edits-add-row">
+                    <select id="editNewType" aria-label="نوع العنصر">
+                        <option value="text">نص</option>
+                        <option value="image">صورة</option>
+                    </select>
+                    <input id="editNewKey" list="editKeyOptions" placeholder="المفتاح key" dir="ltr">
+                    <input id="editNewValue" placeholder="القيمة أو رابط الصورة" dir="ltr">
+                    <button type="button" class="btn btn-add btn-sm" onclick="addEditItem()">+ إضافة</button>
+                </div>
+                <datalist id="editKeyOptions"></datalist>
+                <div id="editsItemsList" class="edits-items"></div>
+            </div>
+
+            <div class="filter-row" style="margin-top:14px">
+                <button type="button" class="btn btn-add" onclick="saveEditsSection()">💾 حفظ التعديلات</button>
+                <span id="editsStatus" class="count-hint"></span>
+            </div>
         </div>
     </div>
 
@@ -1135,9 +1285,7 @@
                 <span id="homeControlStatus" class="count-hint"></span>
             </div>
             <div id="homeSectionsList" class="weights-list"></div>
-            <hr style="margin:16px 0;border:none;border-top:1px solid #eee">
-            <h4 style="margin-bottom:8px">نصوص/عناصر إضافية بالصفحة الرئيسية</h4>
-            <div id="homeTextsList" class="weights-list"></div>
+            <p class="hint" style="margin-top:10px">تعديل نصوص الصفحة الرئيسية أصبح في تبويب <b>«تعديلات»</b> (البند الموحد للنصوص والصور) لتجنب التكرار.</p>
             <hr style="margin:16px 0;border:none;border-top:1px solid #eee">
             <h4 style="margin-bottom:8px">إعدادات تقليب الصور (السلايدر)</h4>
             <div class="msg-row">
@@ -1146,6 +1294,47 @@
                     <div><label>المدة بين الصور (ثانية)</label><input id="uiSliderSeconds" type="number" min="1.5" step="0.5" value="3.5" class="inline-edit small"></div>
                     <div><button type="button" class="btn btn-sm" onclick="saveUiSettings()">حفظ إعدادات السلايدر</button> <span id="uiSettingsStatus" class="mini-muted"></span></div>
                 </div>
+            </div>
+        </div>
+
+        <!-- ===== أشكال الواجهة ===== -->
+        <div id="skinsSection" class="content-section">
+            <h3 class="section-title">🎨 أشكال الواجهة (ميراد 1 – 5)</h3>
+            <p class="hint">اختر شكلًا يدويًا أو فعّل التبديل الأسبوعي التلقائي. يُحفظ الاختيار في <code>settings/ui</code> ويُطبّق على كل صفحات المتجر فورًا دون التأثير على السلة أو واتساب أو السلايدر أو بيانات Firestore.</p>
+
+            <div class="skin-summary">
+                <div class="skin-summary-card">
+                    <span>الشكل الحالي</span>
+                    <b id="skinCurrentName">ميراد 1</b>
+                    <small id="skinCurrentMode">يدوي</small>
+                </div>
+                <div class="skin-summary-card">
+                    <span>التبديل القادم</span>
+                    <b id="skinNextSwitch">—</b>
+                    <small>كل خميس 00:00 بتوقيت القاهرة</small>
+                </div>
+                <div class="skin-summary-card">
+                    <span>دورة التبديل</span>
+                    <b>1 ← 2 ← 3 ← 4 ← 5 ← 2 …</b>
+                    <small>بدون تكرار متتالٍ وبدون عودة إلى 1</small>
+                </div>
+            </div>
+
+            <div id="skinCards" class="skin-grid"></div>
+
+            <div class="skin-schedule">
+                <label class="skin-toggle">
+                    <input type="checkbox" id="skinAutoEnabled" onchange="updateSkinScheduleUi()">
+                    <span>تفعيل التبديل الأسبوعي التلقائي كل خميس 00:00</span>
+                </label>
+                <p class="hint" id="skinScheduleNote">التبديل التلقائي متوقف حاليًا — سيُطبّق الشكل المختار يدويًا فقط.</p>
+            </div>
+
+            <div class="filter-row" style="margin-top:14px">
+                <button type="button" class="btn btn-primary" onclick="saveSkinSettings()">💾 حفظ الشكل</button>
+                <button type="button" class="btn btn-sm" onclick="previewSkinSite()">👁️ معاينة في الموقع</button>
+                <a class="btn btn-sm" href="../index.html" target="_blank" rel="noopener">🌐 فتح الموقع</a>
+                <span id="skinSettingsStatus" class="mini-muted"></span>
             </div>
         </div>
 
@@ -1226,6 +1415,11 @@
             writeBatch, setDoc
         } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
         import { SITE_CONTENT_GROUPS } from '../js/site-content-config.js';
+        import {
+            SKINS, DEFAULT_SKIN_ID, normalizeSkinId, getSkinMeta,
+            computeEffectiveSkin, mostRecentThursday, nextThursdayMidnight,
+            formatSkinDateTime
+        } from '../js/site-skin-core.js';
 
         /* ================= أدوات مساعدة ================= */
         const $ = (id) => document.getElementById(id);
@@ -2306,6 +2500,7 @@ function ghSafeFileName(name) {
             listenMessages();
             loadShippingSettings();
             loadSiteContent();
+            loadEditsSettings();
         }
 
         /* ================= التبويبات ================= */
@@ -4829,60 +5024,312 @@ function ghSafeFileName(name) {
             } catch (err) {
                 console.warn('تعذر تحميل نصوص الموقع:', err);
             }
-            renderContentForm();
+            renderEditsItems();
         }
 
-        function renderContentForm() {
-            const wrap = $('contentGroups');
+        /* ===== البند الموحد للنصوص والصور (قسم تعديلات) ===== */
+        let editsData = {
+            items: [],
+            hidden: [],
+            wa: {},
+            cart: {},
+            headerImage: {}
+        };
+        let legacyHomeTexts = {};
+
+        function editsKnownTextFields() {
+            const out = [];
+            SITE_CONTENT_GROUPS.forEach(group => {
+                (group.fields || []).forEach(field => out.push(Object.assign({ group: group.title }, field)));
+            });
+            return out;
+        }
+
+        function editsKnownImageHooks() {
+            return [{ key: 'home_hero_image', label: 'صورة السدر في الصفحة الرئيسية' }];
+        }
+
+        function setEditPreview(id, url) {
+            const el = $(id);
+            if (!el) return;
+            const src = url ? imgSrc(url) : '';
+            if (src) { el.src = src; el.hidden = false; }
+            else { el.removeAttribute('src'); el.hidden = true; }
+        }
+
+        function renderEditKeyOptions() {
+            const list = $('editKeyOptions');
+            if (!list) return;
+            const opts = [];
+            editsKnownTextFields().forEach(f => opts.push(`<option value="${escapeHtml(f.key)}">${escapeHtml(f.label)}</option>`));
+            editsKnownImageHooks().forEach(h => opts.push(`<option value="${escapeHtml(h.key)}">${escapeHtml(h.label)}</option>`));
+            list.innerHTML = opts.join('');
+        }
+
+        function editCustomRowHtml(item) {
+            const it = item || {};
+            const key = String(it.key || '');
+            return `
+                <div class="edit-item" data-key="${escapeHtml(key)}" data-source="custom" data-type="${it.type === 'image' ? 'image' : 'text'}">
+                    <div class="edit-item-head">
+                        <b>${it.type === 'image' ? '🖼️ صورة مضافة' : '✏️ نص مضاف'}</b>
+                        <code class="edit-key">${escapeHtml(key)}</code>
+                    </div>
+                    <input class="edit-value" type="text" dir="ltr" value="${escapeHtml(it.value || '')}" placeholder="القيمة أو رابط الصورة">
+                    <div class="edit-item-actions">
+                        <label class="edit-hide-label"><input type="checkbox" class="edit-hidden" ${it.hidden ? 'checked' : ''}> إخفاء مؤقت</label>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="removeEditItem(this)">🗑 حذف</button>
+                    </div>
+                </div>`;
+        }
+
+        function renderEditsItems() {
+            const wrap = $('editsItemsList');
             if (!wrap) return;
+            renderEditKeyOptions();
 
-            wrap.innerHTML = SITE_CONTENT_GROUPS.map(group => `
-                <fieldset class="content-group">
-                    <legend>${escapeHtml(group.title)}</legend>
-                    ${group.fields.map(field => {
-                        const value = contentValues[field.key] || '';
-                        const input = field.multiline
-                            ? `<textarea id="sc_${field.key}" data-key="${field.key}" data-fallback="${escapeHtml(field.fallback)}" rows="3" placeholder="${escapeHtml(field.fallback)}">${escapeHtml(value)}</textarea>`
-                            : `<input id="sc_${field.key}" data-key="${field.key}" data-fallback="${escapeHtml(field.fallback)}" type="${field.type || 'text'}" value="${escapeHtml(value)}" placeholder="${escapeHtml(field.fallback)}">`;
-                        return `
-                            <div class="form-group">
-                                <label for="sc_${field.key}">${escapeHtml(field.label)}</label>
-                                ${input}
-                                <p class="hint">الافتراضي: ${escapeHtml(field.fallback)}</p>
-                            </div>`;
-                    }).join('')}
-                </fieldset>
-            `).join('');
+            const hidden = new Set(Array.isArray(editsData.hidden) ? editsData.hidden : []);
+            let html = '';
+
+            SITE_CONTENT_GROUPS.forEach(group => {
+                html += `<div class="edits-group-title">${escapeHtml(group.title)}</div>`;
+                (group.fields || []).forEach(field => {
+                    const value = contentValues[field.key] || legacyHomeTexts[field.key] || '';
+                    const isHidden = hidden.has(field.key);
+                    const input = field.multiline
+                        ? `<textarea class="edit-value" rows="2" placeholder="${escapeHtml(field.fallback)}">${escapeHtml(value)}</textarea>`
+                        : `<input class="edit-value" type="${field.type || 'text'}" value="${escapeHtml(value)}" placeholder="${escapeHtml(field.fallback)}">`;
+                    html += `
+                        <div class="edit-item" data-key="${escapeHtml(field.key)}" data-source="site_content" data-type="text" data-fallback="${escapeHtml(field.fallback)}">
+                            <div class="edit-item-head">
+                                <b>${escapeHtml(field.label)}</b>
+                                <code class="edit-key">${escapeHtml(field.key)}</code>
+                            </div>
+                            ${input}
+                            <div class="edit-item-actions">
+                                <label class="edit-hide-label"><input type="checkbox" class="edit-hidden" ${isHidden ? 'checked' : ''}> إخفاء مؤقت</label>
+                                <span class="mini-muted">الافتراضي: ${escapeHtml(field.fallback)}</span>
+                                <button type="button" class="btn btn-sm" onclick="resetEditItem(this)">↩️ إعادة ضبط</button>
+                            </div>
+                        </div>`;
+                });
+            });
+
+            const custom = (Array.isArray(editsData.items) ? editsData.items : []).filter(it => it && it.key);
+            if (custom.length) {
+                html += `<div class="edits-group-title">عناصر مضافة</div>`;
+                html += custom.map(editCustomRowHtml).join('');
+            }
+
+            wrap.innerHTML = html;
         }
 
-        $('contentForm').onsubmit = async (e) => {
-            e.preventDefault();
-            const msg = $('contentMsg');
-            msg.textContent = 'جارٍ الحفظ...';
+        function renderEditsSpecial() {
+            const wa = editsData.wa || {};
+            const cart = editsData.cart || {};
+            const header = editsData.headerImage || {};
+            if ($('editWaEnabled')) $('editWaEnabled').checked = wa.enabled !== false;
+            if ($('editWaLabel')) $('editWaLabel').value = wa.label || '';
+            if ($('editWaUrl')) $('editWaUrl').value = wa.url || '';
+            if ($('editWaLogo')) $('editWaLogo').value = wa.logo || '';
+            setEditPreview('editWaLogoPreview', wa.logo);
+            if ($('editCartEnabled')) $('editCartEnabled').checked = cart.enabled !== false;
+            if ($('editCartLogo')) $('editCartLogo').value = cart.logo || '';
+            setEditPreview('editCartLogoPreview', cart.logo);
+            if ($('editHeaderImageUrl')) $('editHeaderImageUrl').value = header.url || '';
+            if ($('editHeaderHidden')) $('editHeaderHidden').checked = header.hidden === true;
+            setEditPreview('editHeaderImagePreview', header.url || 'images/sidr.jpg');
+        }
 
+        window.resetEditItem = (btn) => {
+            const row = btn ? btn.closest('.edit-item') : null;
+            if (!row) return;
+            const valueEl = row.querySelector('.edit-value');
+            const hiddenEl = row.querySelector('.edit-hidden');
+            if (valueEl) valueEl.value = '';
+            if (hiddenEl) hiddenEl.checked = false;
+        };
+
+        window.removeEditItem = (btn) => {
+            const row = btn ? btn.closest('.edit-item') : null;
+            if (!row) return;
+            if (!confirm('حذف هذا العنصر المضاف؟')) return;
+            const key = row.dataset.key;
+            editsData.items = (editsData.items || []).filter(it => !it || it.key !== key);
+            row.remove();
+        };
+
+        window.addEditItem = () => {
+            const type = $('editNewType') ? $('editNewType').value : 'text';
+            const key = (($('editNewKey') && $('editNewKey').value) || '').trim();
+            const value = (($('editNewValue') && $('editNewValue').value) || '').trim();
+            if (!key) { showToast('اكتب مفتاح العنصر أولاً', true); return; }
+
+            if (editsKnownTextFields().some(f => f.key === key)) {
+                const row = Array.from(document.querySelectorAll('#editsItemsList .edit-item'))
+                    .find(r => r.dataset.key === key && r.dataset.source === 'site_content');
+                if (row) {
+                    const input = row.querySelector('.edit-value');
+                    if (input && value) input.value = value;
+                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if (input) input.focus();
+                }
+                if ($('editNewKey')) $('editNewKey').value = '';
+                if ($('editNewValue')) $('editNewValue').value = '';
+                return;
+            }
+
+            if (key === 'home_hero_image') {
+                if ($('editHeaderImageUrl') && value) $('editHeaderImageUrl').value = value;
+                if ($('editHeaderImageUrl')) $('editHeaderImageUrl').focus();
+                if ($('editNewKey')) $('editNewKey').value = '';
+                if ($('editNewValue')) $('editNewValue').value = '';
+                return;
+            }
+
+            if ((editsData.items || []).some(it => it && it.key === key)) {
+                showToast('هذا المفتاح مضاف مسبقًا', true);
+                return;
+            }
+
+            const item = { key, type: type === 'image' ? 'image' : 'text', value, hidden: false };
+            editsData.items = editsData.items || [];
+            editsData.items.push(item);
+
+            const wrap = $('editsItemsList');
+            if (wrap) {
+                let groupTitle = Array.from(wrap.querySelectorAll('.edits-group-title')).find(el => el.textContent === 'عناصر مضافة');
+                if (!groupTitle) {
+                    groupTitle = document.createElement('div');
+                    groupTitle.className = 'edits-group-title';
+                    groupTitle.textContent = 'عناصر مضافة';
+                    wrap.appendChild(groupTitle);
+                }
+                groupTitle.insertAdjacentHTML('afterend', editCustomRowHtml(item));
+            }
+            if ($('editNewKey')) $('editNewKey').value = '';
+            if ($('editNewValue')) $('editNewValue').value = '';
+        };
+
+        window.uploadEditImageField = async (input, urlId, previewId) => {
+            const files = Array.from((input && input.files) || []);
+            if (!files.length) return;
+            const token = ($('ghToken') && $('ghToken').value.trim()) || readStoredGitHubToken();
+            if (!token) { showToast('أدخل GitHub Token من تبويب المنتجات أولاً لرفع الصور', true); input.value = ''; return; }
+            try {
+                const path = await uploadOneImageFile(files[0], 'edits');
+                if ($(urlId)) $(urlId).value = path;
+                setEditPreview(previewId, path);
+                showToast('تم رفع الصورة ✅');
+            } catch (e) {
+                showToast('فشل رفع الصورة: ' + (e.message || e), true);
+            }
+            input.value = '';
+        };
+
+        window.resetEditWaLogo = () => { if ($('editWaLogo')) $('editWaLogo').value = ''; setEditPreview('editWaLogoPreview', ''); };
+        window.resetEditCartLogo = () => { if ($('editCartLogo')) $('editCartLogo').value = ''; setEditPreview('editCartLogoPreview', ''); };
+        window.resetEditHeaderImage = () => {
+            if ($('editHeaderImageUrl')) $('editHeaderImageUrl').value = '';
+            if ($('editHeaderHidden')) $('editHeaderHidden').checked = false;
+            setEditPreview('editHeaderImagePreview', 'images/sidr.jpg');
+        };
+
+        async function loadEditsSettings() {
+            try {
+                const [snap, homeSnap] = await Promise.all([
+                    getDoc(doc(db, 'settings', 'edits')),
+                    getDoc(doc(db, 'settings', 'home'))
+                ]);
+                if (snap.exists()) {
+                    const d = snap.data() || {};
+                    editsData = {
+                        items: Array.isArray(d.items) ? d.items : [],
+                        hidden: Array.isArray(d.hidden) ? d.hidden : [],
+                        wa: d.wa && typeof d.wa === 'object' ? d.wa : {},
+                        cart: d.cart && typeof d.cart === 'object' ? d.cart : {},
+                        headerImage: d.headerImage && typeof d.headerImage === 'object' ? d.headerImage : {}
+                    };
+                }
+                // توافق خلفي: نصوص settings/home القديمة تظهر هنا لتسهيل نقلها إلى البند الموحد
+                legacyHomeTexts = {};
+                if (homeSnap.exists()) {
+                    const hd = homeSnap.data() || {};
+                    (Array.isArray(hd.texts) ? hd.texts : []).forEach(ti => {
+                        if (ti && ti.key && String(ti.value || '').trim()) legacyHomeTexts[ti.key] = String(ti.value);
+                    });
+                }
+            } catch (e) {
+                console.warn('loadEditsSettings', e);
+            }
+            renderEditsSpecial();
+            renderEditsItems();
+        }
+
+        window.saveEditsSection = async () => {
+            const status = $('editsStatus');
+            if (status) status.textContent = 'جارٍ الحفظ...';
             try {
                 const batch = writeBatch(db);
-                document.querySelectorAll('#contentGroups [data-key]').forEach(el => {
-                    const key = el.dataset.key;
-                    const value = el.value.trim();
-                    const fallback = el.dataset.fallback || '';
+                const hiddenKeys = [];
+                const customItems = [];
 
-                    if (!value || value === fallback) {
-                        batch.delete(doc(db, 'site_content', key));
-                    } else {
-                        batch.set(doc(db, 'site_content', key), {
-                            value,
-                            updatedAt: serverTimestamp()
-                        });
+                document.querySelectorAll('#editsItemsList .edit-item').forEach(row => {
+                    const key = row.dataset.key;
+                    const source = row.dataset.source;
+                    const valueEl = row.querySelector('.edit-value');
+                    const hiddenEl = row.querySelector('.edit-hidden');
+                    const value = valueEl ? valueEl.value.trim() : '';
+                    const isHidden = !!(hiddenEl && hiddenEl.checked);
+                    if (source === 'site_content') {
+                        const fallback = row.dataset.fallback || '';
+                        if (!value || value === fallback) batch.delete(doc(db, 'site_content', key));
+                        else batch.set(doc(db, 'site_content', key), { value, updatedAt: serverTimestamp() });
+                        if (isHidden) hiddenKeys.push(key);
+                    } else if (key) {
+                        customItems.push({ key, type: row.dataset.type || 'text', value, hidden: isHidden });
                     }
                 });
 
+                const payload = {
+                    items: customItems,
+                    hidden: hiddenKeys,
+                    wa: {
+                        enabled: $('editWaEnabled') ? $('editWaEnabled').checked : true,
+                        logo: ($('editWaLogo') && $('editWaLogo').value.trim()) || '',
+                        label: ($('editWaLabel') && $('editWaLabel').value.trim()) || '',
+                        url: ($('editWaUrl') && $('editWaUrl').value.trim()) || ''
+                    },
+                    cart: {
+                        enabled: $('editCartEnabled') ? $('editCartEnabled').checked : true,
+                        logo: ($('editCartLogo') && $('editCartLogo').value.trim()) || ''
+                    },
+                    headerImage: {
+                        url: ($('editHeaderImageUrl') && $('editHeaderImageUrl').value.trim()) || '',
+                        hidden: !!($('editHeaderHidden') && $('editHeaderHidden').checked)
+                    },
+                    updatedAt: serverTimestamp()
+                };
+
                 await batch.commit();
-                await loadSiteContent();
-                msg.textContent = 'تم حفظ النصوص ✅';
-            } catch (err) {
-                console.error(err);
-                msg.textContent = 'تعذر الحفظ: ' + err.message;
+                await setDoc(doc(db, 'settings', 'edits'), payload, { merge: true });
+
+                editsData = Object.assign({}, editsData, payload);
+
+                document.querySelectorAll('#editsItemsList .edit-item[data-source="site_content"]').forEach(row => {
+                    const key = row.dataset.key;
+                    const valueEl = row.querySelector('.edit-value');
+                    const value = valueEl ? valueEl.value.trim() : '';
+                    if (!value || value === (row.dataset.fallback || '')) delete contentValues[key];
+                    else contentValues[key] = value;
+                });
+
+                if (status) status.textContent = 'تم الحفظ ✅';
+                showToast('تم حفظ التعديلات في الموقع ✅');
+            } catch (e) {
+                console.error(e);
+                if (status) status.textContent = 'تعذر الحفظ';
+                showToast('تعذر حفظ التعديلات: ' + (e.message || e), true);
             }
         };
     
@@ -5172,18 +5619,8 @@ function ghSafeFileName(name) {
             { id:'about', label:'من نحن (مختصر)', enabled:true, order:9 },
             { id:'newsletter', label:'النشرة البريدية', enabled:true, order:10 },
         ];
-        const DEFAULT_HOME_TEXTS = [
-            { key:'home_hero_eyebrow', label:'نص صغير فوق عنوان الهيرو', value:'' },
-            { key:'home_hero_title_1', label:'عنوان الهيرو (سطر 1)', value:'' },
-            { key:'home_hero_highlight', label:'كلمة الهيرو المميزة', value:'' },
-            { key:'home_banner_title', label:'عنوان البانر', value:'' },
-            { key:'home_banner_text', label:'نص البانر', value:'' },
-            { key:'home_reviews_title', label:'عنوان قسم التقييمات', value:'' },
-        ];
         let homeSections = JSON.parse(JSON.stringify(DEFAULT_HOME_SECTIONS));
         window.homeSections = homeSections;
-        let homeTexts = JSON.parse(JSON.stringify(DEFAULT_HOME_TEXTS));
-        window.homeTexts = homeTexts;
 
         function renderHomeControl(){
             const sBox = $('homeSectionsList');
@@ -5203,15 +5640,6 @@ function ghSafeFileName(name) {
                         </div>
                     </div>`).join('');
             }
-            const tBox = $('homeTextsList');
-            if (tBox) {
-                tBox.innerHTML = homeTexts.map((tItem, idx) => `
-                    <div class="msg-row">
-                        <label>${escapeHtml(tItem.label||tItem.key)}</label>
-                        <input class="inline-edit" value="${escapeHtml(tItem.value||'')}" placeholder="اتركه فارغًا لاستخدام الافتراضي من الصفحة" oninput="window._setHomeText(${idx}, this.value)">
-                        <div class="mini-muted">${escapeHtml(tItem.key)}</div>
-                    </div>`).join('');
-            }
         }
         window.setHomeSection = (id, key, value) => { const s = homeSections.find(x=>x.id===id); if(!s) return; s[key]=value; renderHomeControl(); };
         window.moveHomeSection = (id, dir) => {
@@ -5220,10 +5648,10 @@ function ghSafeFileName(name) {
             const [it]=list.splice(idx,1); list.splice(ni,0,it);
             list.forEach((s,i)=>s.order=i+1); homeSections = list; window.homeSections = homeSections; renderHomeControl();
         };
-        window.resetHomeControlDefaults = () => { if(!confirm('استعادة الإعدادات الافتراضية للصفحة الرئيسية؟')) return; homeSections = JSON.parse(JSON.stringify(DEFAULT_HOME_SECTIONS)); homeTexts = JSON.parse(JSON.stringify(DEFAULT_HOME_TEXTS)); window.homeSections=homeSections; window.homeTexts=homeTexts; renderHomeControl(); };
+        window.resetHomeControlDefaults = () => { if(!confirm('استعادة الإعدادات الافتراضية للصفحة الرئيسية؟')) return; homeSections = JSON.parse(JSON.stringify(DEFAULT_HOME_SECTIONS)); window.homeSections=homeSections; renderHomeControl(); };
         window.saveHomeControl = async () => {
             try {
-                await setDoc(doc(db,'settings','home'), { sections: homeSections, texts: homeTexts, updatedAt: serverTimestamp() }, { merge:true });
+                await setDoc(doc(db,'settings','home'), { sections: homeSections, updatedAt: serverTimestamp() }, { merge:true });
                 $('homeControlStatus').textContent = 'تم الحفظ ✅';
                 showToast('تم حفظ إعدادات الصفحة الرئيسية ✅');
             } catch(e){ console.error(e); showToast('تعذر حفظ إعدادات الصفحة الرئيسية: '+(e.message||e), true); }
@@ -5237,11 +5665,6 @@ function ghSafeFileName(name) {
                         const byId = new Map(DEFAULT_HOME_SECTIONS.map(s=>[s.id,{...s}]));
                         d.sections.forEach(s=>{ if(!s||!s.id) return; const base = byId.get(s.id)||{id:s.id,label:s.label||s.id,enabled:true,order:99}; byId.set(s.id,{...base, ...s, id:base.id, label:base.label||s.label||s.id}); });
                         homeSections = Array.from(byId.values()).sort((a,b)=>(a.order||0)-(b.order||0)); window.homeSections = homeSections;
-                    }
-                    if (Array.isArray(d.texts) && d.texts.length) {
-                        const byKey = new Map(DEFAULT_HOME_TEXTS.map(ti=>[ti.key,{...ti}]));
-                        d.texts.forEach(ti=>{ if(!ti||!ti.key) return; const base = byKey.get(ti.key)||{key:ti.key,label:ti.label||ti.key,value:''}; byKey.set(ti.key,{...base, value: String(ti.value??'')}); });
-                        homeTexts = Array.from(byKey.values()); window.homeTexts = homeTexts;
                     }
                 }
             } catch(e){ console.warn('loadHomeControl', e); }
@@ -5268,10 +5691,144 @@ function ghSafeFileName(name) {
             } catch(e){ console.error(e); showToast('تعذر حفظ إعدادات السلايدر: '+(e.message||e), true); }
         };
 
+        /* ================= أشكال الواجهة (ميراد 1 – 5) ================= */
+        let skinState = {
+            skin: DEFAULT_SKIN_ID,
+            autoSkinEnabled: false,
+            autoSkinBase: DEFAULT_SKIN_ID,
+            autoSkinAnchorAt: null,
+            skinUpdatedAt: null
+        };
+        let selectedSkinId = DEFAULT_SKIN_ID;
+
+        function skinPreviewState() {
+            const autoEnabled = $('skinAutoEnabled') ? $('skinAutoEnabled').checked : skinState.autoSkinEnabled;
+            const now = new Date();
+            const sameBase = selectedSkinId === normalizeSkinId(skinState.autoSkinBase);
+            const reuseAnchor = autoEnabled && skinState.autoSkinEnabled && sameBase && skinState.autoSkinAnchorAt;
+            return computeEffectiveSkin({
+                now,
+                skin: selectedSkinId,
+                autoSkinEnabled: autoEnabled,
+                autoSkinBase: reuseAnchor ? skinState.autoSkinBase : selectedSkinId,
+                autoSkinAnchorAt: reuseAnchor ? skinState.autoSkinAnchorAt : mostRecentThursday(now)
+            });
+        }
+
+        function renderSkinCards() {
+            const box = $('skinCards');
+            if (!box) return;
+            box.innerHTML = SKINS.map(function (skin, index) {
+                const active = skin.id === selectedSkinId ? ' active' : '';
+                return `<button type="button" class="skin-option${active}" data-skin="${skin.id}" onclick="selectSkinOption('${skin.id}')">
+                    <span class="skin-thumb skin-thumb-${index + 1}" aria-hidden="true">
+                        <span class="st-bar"></span><span class="st-img"></span>
+                        <span class="st-line"></span><span class="st-line short"></span><span class="st-btn"></span>
+                    </span>
+                    <span class="skin-option-head"><b>${escapeHtml(skin.name)}</b><em>${escapeHtml(skin.tagline)}</em></span>
+                    <span class="skin-option-desc">${escapeHtml(skin.description)}</span>
+                </button>`;
+            }).join('');
+        }
+
+        function updateSkinSummary() {
+            const state = skinPreviewState();
+            const current = getSkinMeta(state.skinId);
+            const base = getSkinMeta(state.baseSkin);
+            const nameEl = $('skinCurrentName');
+            const modeEl = $('skinCurrentMode');
+            const nextEl = $('skinNextSwitch');
+            if (nameEl) nameEl.textContent = current.name;
+            if (modeEl) {
+                modeEl.textContent = state.autoEnabled
+                    ? 'تلقائي — الأساس ' + base.name + (state.steps > 0 ? ' · بعد ' + state.steps + ' أسبوع' : ' · هذا الأسبوع')
+                    : 'يدوي — يُطبّق حتى تغييره';
+            }
+            if (nextEl) {
+                nextEl.textContent = state.autoEnabled && state.nextSwitchAt
+                    ? formatSkinDateTime(state.nextSwitchAt)
+                    : 'غير مفعّل';
+            }
+        }
+
+        window.selectSkinOption = (id) => {
+            selectedSkinId = normalizeSkinId(id);
+            renderSkinCards();
+            updateSkinSummary();
+        };
+
+        window.updateSkinScheduleUi = () => {
+            const autoEnabled = $('skinAutoEnabled') ? $('skinAutoEnabled').checked : false;
+            const note = $('skinScheduleNote');
+            if (note) {
+                note.textContent = autoEnabled
+                    ? 'سيتم عند الحفظ تثبيت نقطة البداية على ' + formatSkinDateTime(mostRecentThursday(new Date())) + ' ثم يتبدّل الشكل تلقائيًا كل خميس 00:00 بتوقيت القاهرة.'
+                    : 'التبديل التلقائي متوقف حاليًا — سيُطبّق الشكل المختار يدويًا فقط.';
+            }
+            updateSkinSummary();
+        };
+
+        async function loadSkinSettings() {
+            try {
+                const snap = await getDoc(doc(db,'settings','ui'));
+                if (snap.exists()) {
+                    const d = snap.data() || {};
+                    skinState = {
+                        skin: normalizeSkinId(d.skin),
+                        autoSkinEnabled: d.autoSkinEnabled === true,
+                        autoSkinBase: normalizeSkinId(d.autoSkinBase || d.skin),
+                        autoSkinAnchorAt: d.autoSkinAnchorAt || null,
+                        skinUpdatedAt: d.skinUpdatedAt || null
+                    };
+                    selectedSkinId = skinState.skin;
+                }
+            } catch(e){ console.warn('loadSkinSettings', e); }
+            if ($('skinAutoEnabled')) $('skinAutoEnabled').checked = skinState.autoSkinEnabled;
+            renderSkinCards();
+            updateSkinScheduleUi();
+        }
+
+        window.saveSkinSettings = async () => {
+            try {
+                const autoEnabled = $('skinAutoEnabled') ? $('skinAutoEnabled').checked : false;
+                const now = new Date();
+                const anchor = mostRecentThursday(now);
+                await setDoc(doc(db,'settings','ui'), {
+                    skin: selectedSkinId,
+                    autoSkinEnabled: autoEnabled,
+                    autoSkinBase: selectedSkinId,
+                    autoSkinAnchorAt: anchor,
+                    skinUpdatedAt: serverTimestamp(),
+                    updatedAt: serverTimestamp()
+                }, { merge: true });
+                skinState = {
+                    skin: selectedSkinId,
+                    autoSkinEnabled: autoEnabled,
+                    autoSkinBase: selectedSkinId,
+                    autoSkinAnchorAt: anchor,
+                    skinUpdatedAt: now
+                };
+                try { localStorage.setItem('mirad_skin_v1', selectedSkinId); } catch(e){ /* تجاهل */ }
+                if ($('skinSettingsStatus')) $('skinSettingsStatus').textContent = 'تم الحفظ ✅';
+                showToast('تم حفظ شكل الواجهة ✅');
+                updateSkinScheduleUi();
+            } catch(e){
+                console.error(e);
+                showToast('تعذر حفظ شكل الواجهة: ' + (e.message || e), true);
+            }
+        };
+
+        window.previewSkinSite = () => {
+            const url = new URL('../index.html', location.href);
+            url.searchParams.set('skin', selectedSkinId);
+            window.open(url.toString(), '_blank', 'noopener');
+        };
+
         // init new panels
         loadStaticMessages();
         loadHomeControl();
         loadUiSettings();
+        loadSkinSettings();
         renderImageManager('product');
         renderImageManager('bundle');
 
