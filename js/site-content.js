@@ -18,12 +18,18 @@ import {
   doc,
   onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import {
-  DEFAULT_SKIN_ID,
-  computeEffectiveSkin,
-  getSkinMeta,
-  normalizeSkinId
-} from "./site-skin-core.js";
+// Safe dynamic load: a missing/broken site-skin-core.js must not abort the rest of site-content.js.
+let DEFAULT_SKIN_ID = "mirad1";
+let computeEffectiveSkin = function (o) { return { skinId: DEFAULT_SKIN_ID, manualSkin: DEFAULT_SKIN_ID, baseSkin: DEFAULT_SKIN_ID, autoEnabled: false, nextSwitchAt: null }; };
+let getSkinMeta = function () { return { id: DEFAULT_SKIN_ID, name: "ميراد 1", tagline: "", description: "" }; };
+let normalizeSkinId = function (v) { const s = String(v || "").trim().toLowerCase(); return /^mirad[1-5]$/.test(s) ? s : DEFAULT_SKIN_ID; };
+try {
+  const __skin = await import("./site-skin-core.js");
+  if (__skin.DEFAULT_SKIN_ID) DEFAULT_SKIN_ID = __skin.DEFAULT_SKIN_ID;
+  if (typeof __skin.computeEffectiveSkin === "function") computeEffectiveSkin = __skin.computeEffectiveSkin;
+  if (typeof __skin.getSkinMeta === "function") getSkinMeta = __skin.getSkinMeta;
+  if (typeof __skin.normalizeSkinId === "function") normalizeSkinId = __skin.normalizeSkinId;
+} catch (e) { console.warn("site-skin-core.js not loaded; using built-in skin fallbacks.", e); }
 
 const elements = Array.from(document.querySelectorAll("[data-content]"));
 
