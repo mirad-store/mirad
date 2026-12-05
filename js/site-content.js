@@ -126,3 +126,77 @@ onSnapshot(
     console.warn("تعذر تحميل إعدادات الشحن:", err);
   }
 );
+
+
+// ===== إعدادات الصفحة الرئيسية (settings/home) =====
+const HOME_SECTION_SELECTORS = {
+  hero: '.hero',
+  manifesto: '.manifesto, .manifesto-section',
+  products: '#products, .products-section, [data-home-section="products"]',
+  bundles: '[data-bundles-section], #bundles',
+  steps: '.steps, [data-home-section="steps"]',
+  banner: '.banner, [data-home-section="banner"]',
+  reviews: '.reviews, [data-home-section="reviews"]',
+  guarantee: '.guarantee, [data-home-section="guarantee"]',
+  about: '.about, [data-home-section="about"]',
+  newsletter: '.newsletter, [data-home-section="newsletter"]'
+};
+function applyHomeSettings(data){
+  const d = data || {};
+  const sections = Array.isArray(d.sections) ? d.sections : [];
+  const texts = Array.isArray(d.texts) ? d.texts : [];
+  texts.forEach(item => {
+    if (!item || !item.key) return;
+    const val = String(item.value || '').trim();
+    if (!val) return;
+    document.querySelectorAll('[data-content="'+item.key+'"]').forEach(el => { el.textContent = val; });
+  });
+  const ordered = sections.slice().sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
+  ordered.forEach((s, index) => {
+    const sel = HOME_SECTION_SELECTORS[s.id];
+    if (!sel) return;
+    document.querySelectorAll(sel).forEach(el => {
+      el.style.display = (s.enabled === false) ? 'none' : '';
+      el.style.order = String(index+1);
+    });
+  });
+  if (ordered.length) {
+    const main = document.querySelector('main');
+    if (main) { main.style.display = 'flex'; main.style.flexDirection = 'column'; main.style.gap = main.style.gap || '0'; }
+  }
+}
+onSnapshot(
+  doc(db, "settings", "home"),
+  function(snap){ applyHomeSettings(snap.exists() ? snap.data() : null); },
+  function(err){ console.warn("home settings load error:", err); }
+);
+
+// ===== الرسائل الثابتة (settings/messages) =====
+window.MIRAD_STATIC_MESSAGES = window.MIRAD_STATIC_MESSAGES || {};
+function applyStaticMessages(data){
+  const list = Array.isArray(data && data.list) ? data.list : [];
+  const map = {};
+  list.forEach(m => { if(m && m.id && m.enabled !== false) map[m.id] = String(m.text || ''); });
+  window.MIRAD_STATIC_MESSAGES = map;
+  document.dispatchEvent(new CustomEvent('mirad:static-messages', { detail: map }));
+}
+onSnapshot(
+  doc(db, "settings", "messages"),
+  function(snap){ applyStaticMessages(snap.exists() ? snap.data() : null); },
+  function(err){ console.warn("static messages load error:", err); }
+);
+
+// ===== إعدادات واجهة المتجر (settings/ui) للسلادير =====
+window.MIRAD_UI_SETTINGS = window.MIRAD_UI_SETTINGS || { sliderEnabled: true, sliderMs: 3500 };
+onSnapshot(
+  doc(db, "settings", "ui"),
+  function(snap){
+    const d = snap.exists() ? snap.data() : {};
+    window.MIRAD_UI_SETTINGS = {
+      sliderEnabled: d.sliderEnabled !== false,
+      sliderMs: Math.max(1500, Number(d.sliderMs) || 3500)
+    };
+    document.dispatchEvent(new CustomEvent('mirad:ui-settings', { detail: window.MIRAD_UI_SETTINGS }));
+  },
+  function(err){ console.warn("ui settings load error:", err); }
+);
